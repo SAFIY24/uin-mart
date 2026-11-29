@@ -43,12 +43,13 @@ class SellerApplicationController extends Controller
                 ->lockForUpdate()
                 ->findOrFail($application->id);
 
-            // Hanya pengajuan menunggu yang dapat disetujui.
+            // Disetujui hanya dari pengajuan pending,
+            // atau dari penjual yang sedang ditangguhkan (batal tangguhkan).
             if (
                 $data['status'] === 'approved'
-                && $application->status !== 'pending'
+                && !in_array($application->status, ['pending', 'suspended'], true)
             ) {
-                abort(422, 'Hanya pengajuan pending yang dapat disetujui.');
+                abort(422, 'Hanya pengajuan pending atau penjual yang ditangguhkan yang dapat disetujui.');
             }
 
             $application->update([

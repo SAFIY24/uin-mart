@@ -1,4 +1,3 @@
-
 @extends('layouts.admin')
 
 @section('admin_content')
@@ -333,6 +332,31 @@
                                         class="seller-admin-btn suspend"
                                     >
                                         Tangguhkan
+                                    </button>
+                                </form>
+
+                            @elseif($application->status === 'suspended')
+
+                                <form
+                                    class="seller-action-form"
+                                    action="{{ route('admin.sellers.update', $application->id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Batalkan penangguhan dan aktifkan kembali penjual ini?')"
+                                >
+                                    @csrf
+                                    @method('PATCH')
+
+                                    <input
+                                        type="hidden"
+                                        name="status"
+                                        value="approved"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="seller-admin-btn approve"
+                                    >
+                                        Batal Tangguhkan
                                     </button>
                                 </form>
 
