@@ -32,12 +32,13 @@
 
     <p>
         Status pembayaran:
-        <strong>{{ $paymentTransaction->status }}</strong>
+        <strong id="qris-status">{{ $paymentTransaction->status }}</strong>
     </p>
 
-    <p>
+    <p id="qris-message">
         Silakan lakukan pembayaran melalui aplikasi
-        yang mendukung QRIS.
+        yang mendukung QRIS. Halaman ini akan berubah otomatis
+        setelah pembayaran diterima.
     </p>
 
     <a class="btn uin-back-home" href="{{ route('home') }}">
@@ -45,4 +46,52 @@
     </a>
 
 </section>
+
+<script>
+    (function() {
+        var statusUrl = @json(route('checkout.qris.status', $order));
+        var statusEl = document.getElementById('qris-status');
+        var messageEl = document.getElementById('qris-message');
+        var timer = null;
+
+        var finalMessages = {
+            expire: 'QRIS sudah kedaluwarsa. Silakan hubungi admin atau buat pesanan baru.',
+            cancel: 'Pembayaran dibatalkan.',
+            deny: 'Pembayaran ditolak.',
+            failure: 'Pembayaran gagal.'
+        };
+
+        function check() {
+            fetch(statusUrl, {
+                    headers: {
+                        'Accept': 'application/json'
+                    },
+                    credentials: 'same-origin'
+                })
+                .then(function(r) {
+                    return r.json();
+                })
+                .then(function(data) {
+                    statusEl.textContent = data.paid ? 'paid (lunas)' : data.status;
+
+                    if (data.paid) {
+                        clearInterval(timer);
+                        messageEl.textContent = 'Pembayaran diterima! Mengalihkan...';
+                        setTimeout(function() {
+                            window.location.href = data.redirect;
+                        }, 1500);
+                    } else if (finalMessages[data.status]) {
+                        clearInterval(timer);
+                        messageEl.textContent = finalMessages[data.status];
+                    }
+                })
+                .catch(function() {
+                    /* abaikan, akan dicoba lagi pada putaran berikutnya */
+                });
+        }
+
+        timer = setInterval(check, 4000);
+        check();
+    })();
+</script>
 @endsection

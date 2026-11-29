@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Order;
 use Midtrans\Config;
 use Midtrans\CoreApi;
+use Midtrans\Transaction;
 use RuntimeException;
 
 class MidtransService
@@ -126,5 +127,22 @@ class MidtransService
             'transaction_time' => $response->transaction_time ?? null,
             'response_data' => $responseData,
         ];
+    }
+
+    /**
+     * Mengecek status transaksi langsung ke Midtrans.
+     * Tidak membutuhkan URL publik, jadi cocok untuk localhost.
+     */
+    public function getStatus(string $orderNumber): object
+    {
+        $response = Transaction::status($orderNumber);
+
+        if (!is_object($response) || empty($response->transaction_status)) {
+            throw new RuntimeException(
+                'Respons status Midtrans tidak valid.'
+            );
+        }
+
+        return $response;
     }
 }

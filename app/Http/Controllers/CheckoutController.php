@@ -67,6 +67,37 @@ class CheckoutController extends Controller
     }
 
     /**
+     * Membuat transaksi QRIS di Midtrans dan menyimpannya.
+     */
+    private function createQrisTransaction(
+        Order $order,
+        MidtransService $midtransService
+    ): object {
+        $qris = $midtransService->createQris($order);
+
+        DB::table('payment_transactions')->insert([
+            'order_id' => $order->id,
+            'provider' => 'midtrans',
+            'provider_order_id' => $qris['order_id'],
+            'provider_transaction_id' => $qris['transaction_id'],
+            'payment_type' => $qris['payment_type'],
+            'status' => $qris['transaction_status'],
+            'gross_amount' => (int) $qris['gross_amount'],
+            'currency' => $qris['currency'],
+            'qr_url' => $qris['qr_url'],
+            'response_data' => json_encode($qris['response_data']),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return DB::table('payment_transactions')
+            ->where('order_id', $order->id)
+            ->where('provider', 'midtrans')
+            ->latest('id')
+            ->first();
+    }
+
+    /**
      * BELI SEKARANG
      */
     public function buyNow(Request $request)
@@ -504,22 +535,7 @@ class CheckoutController extends Controller
         // Jika pembayaran menggunakan QRIS, hubungkan ke Midtrans.
         if ($order->payment_method === 'qris') {
             try {
-                $qris = $midtransService->createQris($order);
-
-                DB::table('payment_transactions')->insert([
-                    'order_id' => $order->id,
-                    'provider' => 'midtrans',
-                    'provider_order_id' => $qris['order_id'],
-                    'provider_transaction_id' => $qris['transaction_id'],
-                    'payment_type' => $qris['payment_type'],
-                    'status' => $qris['transaction_status'],
-                    'gross_amount' => (int) $qris['gross_amount'],
-                    'currency' => $qris['currency'],
-                    'qr_url' => $qris['qr_url'],
-                    'response_data' => json_encode($qris['response_data']),
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
+                $this->createQrisTransaction($order, $midtransService);
 
                 return redirect()->route('checkout.qris', $order);
             } catch (Throwable $exception) {
@@ -529,7 +545,7 @@ class CheckoutController extends Controller
                     ->route('checkout.success', $order)
                     ->with(
                         'payment_error',
-                        'Pesanan berhasil dibuat, tetapi QRIS belum berhasil dibuat. Silakan hubungi admin untuk pemeriksaan pembayaran.'
+                        'Pesanan berhasil dibuat, tetapi QRIS belum berhasil dibuat. Silakan coba buat ulang QRIS atau hubungi admin.'
                     );
             }
         }
@@ -555,12 +571,24 @@ class CheckoutController extends Controller
             ->latest('id')
             ->first();
 
+        // Belum ada transaksi (mis. pembuatan pertama gagal): coba buat ulang.
+        if (!$paymentTransaction && $order->payment_status === 'pending') {
+            try {
+                $paymentTransaction = $this->createQrisTransaction(
+                    $order,
+                    app(MidtransService::class)
+                );
+            } catch (Throwable $exception) {
+                report($exception);
+            }
+        }
+
         if (!$paymentTransaction) {
             return redirect()
                 ->route('checkout.success', $order)
                 ->with(
                     'payment_error',
-                    'Data transaksi QRIS belum tersedia. Silakan hubungi admin.'
+                    'QRIS belum berhasil dibuat. Periksa Server Key Midtrans di file .env lalu coba lagi.'
                 );
         }
 
@@ -568,6 +596,100 @@ class CheckoutController extends Controller
             'order',
             'paymentTransaction'
         ));
+    }
+
+    /**
+     * CEK STATUS PEMBAYARAN QRIS (dipanggil otomatis oleh halaman QRIS).
+     */
+    public function qrisStatus(Request $request, Order $order)
+    {
+        abort_unless(
+            $order->user_id === $request->user()->id,
+            403
+        );
+
+        abort_unless($order->payment_method === 'qris', 404);
+
+        if ($order->payment_status === 'paid') {
+            return response()->json([
+                'status' => 'settlement',
+                'paid' => true,
+                'redirect' => route('checkout.success', $order),
+            ]);
+        }
+
+        $transaction = DB::table('payment_transactions')
+            ->where('order_id', $order->id)
+            ->where('provider', 'midtrans')
+            ->latest('id')
+            ->first();
+
+        if (!$transaction) {
+            return response()->json(['status' => 'none', 'paid' => false]);
+        }
+
+        try {
+            $midtrans = app(MidtransService::class)
+                ->getStatus($transaction->provider_order_id);
+        } catch (Throwable $exception) {
+            report($exception);
+
+            // Gagal menghubungi Midtrans: tampilkan status terakhir.
+            return response()->json([
+                'status' => $transaction->status,
+                'paid' => false,
+            ]);
+        }
+
+        $status = (string) $midtrans->transaction_status;
+        $isPaid = in_array($status, ['settlement', 'capture'], true);
+
+        DB::transaction(function () use ($order, $transaction, $status, $isPaid) {
+            DB::table('payment_transactions')
+                ->where('id', $transaction->id)
+                ->update([
+                    'status' => $status,
+                    'paid_at' => $isPaid
+                        ? ($transaction->paid_at ?? now())
+                        : $transaction->paid_at,
+                    'updated_at' => now(),
+                ]);
+
+            if (!$isPaid) {
+                return;
+            }
+
+            $currentOrder = Order::query()
+                ->whereKey($order->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($currentOrder->payment_status !== 'pending') {
+                return;
+            }
+
+            // Pembayaran QRIS masuk lewat Midtrans, jadi seluruh
+            // tagihan (admin dan penjual) otomatis lunas.
+            DB::table('order_payment_allocations')
+                ->where('order_id', $currentOrder->id)
+                ->where('status', 'pending')
+                ->update([
+                    'status' => 'paid',
+                    'confirmed_at' => now(),
+                    'updated_at' => now(),
+                ]);
+
+            $currentOrder->payment_status = 'paid';
+            $currentOrder->save();
+        });
+
+        return response()->json([
+            'status' => $status,
+            'paid' => $isPaid,
+            'redirect' => $isPaid
+                ? route('checkout.success', $order)
+                : null,
+        ]);
     }
 
     /**
