@@ -54,6 +54,7 @@ class CartController extends Controller
         $pricing = app(ProductPricing::class);
 
         // Ambil hanya produk yang boleh dijual.
+        /** @var \Illuminate\Database\Eloquent\Collection<int, Product> $products */
         $products = Product::with('discount')
             ->whereIn('id', array_keys($cart))
             ->where('status', 'active')

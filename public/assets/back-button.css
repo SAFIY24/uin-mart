@@ -1,0 +1,125 @@
+/* =====================================
+   UIN MART - GLOBAL BACK TO HOME BUTTON
+   ===================================== */
+
+body.mart-body a.uin-back-home {
+    position: fixed !important;
+    top: 110px !important;
+    right: 24px !important;
+    left: auto !important;
+    bottom: auto !important;
+
+    z-index: 1000 !important;
+
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 11px 17px !important;
+
+    background: #800e19 !important;
+    color: #ffffff !important;
+
+    border: none !important;
+    border-radius: 9px !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.13);
+
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+body.mart-body a.uin-back-home:hover {
+    background: #650b14 !important;
+    color: #ffffff !important;
+}
+
+@media (max-width: 650px) {
+    body.mart-body a.uin-back-home {
+        top: 100px !important;
+        right: 12px !important;
+        padding: 9px 13px !important;
+        font-size: 12px !important;
+    }
+}
+
+/* =========================================
+   GLOBAL AUTO-HIDE HEADER
+   ========================================= */
+
+body.mart-body .mart-header {
+    position: sticky !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1100 !important;
+
+    transform: translateY(0);
+    transition: transform 0.3s ease;
+    will-change: transform;
+}
+
+/* Header disembunyikan ketika scroll ke bawah */
+body.mart-body .mart-header.header-hidden {
+    transform: translateY(-100%);
+}
+
+/* Hormati preferensi reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    body.mart-body .mart-header {
+        transition: none;
+    }
+}
+
+/* =========================================
+   FIX NAVBAR DAN TOMBOL KEMBALI
+   Mengikuti alur scroll halaman normal
+   ========================================= */
+
+/* Navbar tidak lagi menempel di atas */
+body.mart-body .mart-header {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    z-index: auto !important;
+}
+
+/* Tombol kembali tidak lagi menempel di layar */
+body.mart-body a.uin-back-home {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+}
+
+
+/* =========================================
+   FIX NAVBAR DAN TOMBOL KEMBALI
+   Mengikuti alur scroll halaman normal
+   ========================================= */
+
+/* Navbar tidak lagi menempel di atas */
+body.mart-body .mart-header {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    z-index: auto !important;
+}
+
+/* Tombol kembali tidak lagi menempel di layar */
+body.mart-body a.uin-back-home {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+}
+

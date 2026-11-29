@@ -40,7 +40,7 @@
         yang mendukung QRIS.
     </p>
 
-    <a class="btn" href="{{ route('home') }}">
+    <a class="btn uin-back-home" href="{{ route('home') }}">
         Kembali ke Beranda
     </a>
 

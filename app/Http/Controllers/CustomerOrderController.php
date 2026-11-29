@@ -43,7 +43,7 @@ class CustomerOrderController extends Controller
 
         $sellerIds = $order->items
             ->pluck('seller_id')
-            ->filter(fn ($id) => $id !== null)
+            ->filter(fn($id) => $id !== null)
             ->unique()
             ->values()
             ->all();
@@ -72,8 +72,14 @@ class CustomerOrderController extends Controller
     |--------------------------------------------------------------------------
     */
 
+
     private function completeOrderIfAllReceived(Order $order): void
     {
+        // Pesanan belum dapat diselesaikan jika belum lunas.
+        if ($order->payment_status !== 'paid') {
+            return;
+        }
+
         $items = $order->items()
             ->select('seller_id')
             ->get();
@@ -83,19 +89,17 @@ class CustomerOrderController extends Controller
         }
 
         $hasAdminItems = $items->contains(
-            fn ($item) => $item->seller_id === null
+            fn($item) => $item->seller_id === null
         );
 
         $sellerIds = $items
             ->pluck('seller_id')
-            ->filter(fn ($id) => $id !== null)
+            ->filter(fn($id) => $id !== null)
             ->unique()
             ->values();
 
         // Periksa seluruh pengiriman Seller.
-        $completedSellerIds = DB::table(
-            'seller_order_fulfillments'
-        )
+        $completedSellerIds = DB::table('seller_order_fulfillments')
             ->where('order_id', $order->id)
             ->whereIn('seller_id', $sellerIds->all())
             ->where('status', 'completed')
@@ -105,8 +109,7 @@ class CustomerOrderController extends Controller
         $allSellersCompleted =
             $completedSellerIds->count() === $sellerIds->count();
 
-        // Jika ada produk Admin, Customer juga harus
-        // mengonfirmasi penerimaan produk Admin.
+        // Periksa pengiriman produk Admin.
         $adminCompleted = true;
 
         if ($hasAdminItems) {
@@ -121,15 +124,8 @@ class CustomerOrderController extends Controller
                 'order_status' => 'completed',
             ]);
         }
-
-        // Jangan ubah payment_status di sini.
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | CUSTOMER KONFIRMASI BARANG SELLER DITERIMA
-    |--------------------------------------------------------------------------
-    */
 
     public function confirmReceived(
         Request $request,
@@ -164,7 +160,7 @@ class CustomerOrderController extends Controller
             )) {
                 throw ValidationException::withMessages([
                     'delivery' =>
-                        'Pesanan sudah dibatalkan atau selesai.',
+                    'Pesanan sudah dibatalkan atau selesai.',
                 ]);
             }
 
@@ -187,14 +183,14 @@ class CustomerOrderController extends Controller
             if (!$fulfillment) {
                 throw ValidationException::withMessages([
                     'delivery' =>
-                        'Data pengiriman tidak ditemukan.',
+                    'Data pengiriman tidak ditemukan.',
                 ]);
             }
 
             if ($fulfillment->status !== 'handed_over') {
                 throw ValidationException::withMessages([
                     'delivery' =>
-                        'Barang belum dapat dikonfirmasi diterima.',
+                    'Barang belum dapat dikonfirmasi diterima.',
                 ]);
             }
 
@@ -265,14 +261,14 @@ class CustomerOrderController extends Controller
             if (!$adminFulfillment) {
                 throw ValidationException::withMessages([
                     'delivery' =>
-                        'Data pengiriman Admin belum tersedia.',
+                    'Data pengiriman Admin belum tersedia.',
                 ]);
             }
 
             if ($adminFulfillment->status !== 'handed_over') {
                 throw ValidationException::withMessages([
                     'delivery' =>
-                        'Produk Admin belum diserahkan.',
+                    'Produk Admin belum diserahkan.',
                 ]);
             }
 

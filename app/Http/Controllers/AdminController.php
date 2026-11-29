@@ -39,15 +39,15 @@ class AdminController extends Controller
         $allProducts = Product::with('discount')->get();
 
         $discountedProducts = $allProducts->filter(
-            fn ($product) =>
-                $product->status === 'active'
+            fn($product) =>
+            $product->status === 'active'
                 && $pricing->discountPercentage($product) > 0
         );
 
         $allVouchers = Promotion::all();
 
         $activeVouchers = $allVouchers->filter(
-            fn ($voucher) => $voucher->isCurrentlyActive()
+            fn($voucher) => $voucher->isCurrentlyActive()
         );
 
         $stats = [
@@ -272,7 +272,6 @@ class AdminController extends Controller
                     ]);
                 }
             });
-
         } catch (\Throwable $e) {
             // Bersihkan file baru jika penyimpanan gagal
             if (!empty($uploadedPaths)) {
@@ -362,6 +361,7 @@ class AdminController extends Controller
                 foreach ($newExtraPaths as $index => $path) {
                     $position = $index + 1;
 
+                    /** @var \App\Models\ProductImage|null $existingImage */
                     $existingImage = $product->images()
                         ->where('sort_order', $position)
                         ->first();
@@ -380,7 +380,6 @@ class AdminController extends Controller
                     }
                 }
             });
-
         } catch (\Throwable $e) {
             // Hapus file baru apabila transaksi gagal
             if (!empty($uploadedPaths)) {
@@ -475,7 +474,7 @@ class AdminController extends Controller
             );
     }
 
-  
+
     /*
     |--------------------------------------------------------------------------
     | MANAJEMEN PESANAN
@@ -512,8 +511,8 @@ class AdminController extends Controller
 
         // Tagihan khusus produk yang dijual Admin.
         $adminPayment = $paymentAllocations->first(
-            fn ($payment) =>
-                $payment->recipient_type === 'admin'
+            fn($payment) =>
+            $payment->recipient_type === 'admin'
                 && (int) $payment->recipient_id === 0
         );
 
@@ -541,7 +540,7 @@ class AdminController extends Controller
     {
         $data = $request->validate([
             'order_status' =>
-                'required|in:pending,processing,shipped,completed,cancelled',
+            'required|in:pending,processing,shipped,completed,cancelled',
         ]);
 
         DB::transaction(function () use ($order, $data) {
@@ -572,7 +571,7 @@ class AdminController extends Controller
             ) {
                 throw ValidationException::withMessages([
                     'order_status' =>
-                        'Pengiriman Seller belum semuanya selesai.',
+                    'Pengiriman Seller belum semuanya selesai.',
                 ]);
             }
 
@@ -583,7 +582,7 @@ class AdminController extends Controller
             ) {
                 throw ValidationException::withMessages([
                     'order_status' =>
-                        'Pesanan selesai tidak dapat dibuka kembali.',
+                    'Pesanan selesai tidak dapat dibuka kembali.',
                 ]);
             }
 
@@ -595,7 +594,7 @@ class AdminController extends Controller
             ) {
                 throw ValidationException::withMessages([
                     'order_status' =>
-                        'Pesanan dibatalkan tidak dapat dibuka kembali.',
+                    'Pesanan dibatalkan tidak dapat dibuka kembali.',
                 ]);
             }
 
@@ -622,7 +621,7 @@ class AdminController extends Controller
                 ) {
                     throw ValidationException::withMessages([
                         'order_status' =>
-                            'Pesanan yang sudah diterima atau dibayar memerlukan proses penanganan khusus.',
+                        'Pesanan yang sudah diterima atau dibayar memerlukan proses penanganan khusus.',
                     ]);
                 }
             }
@@ -667,7 +666,7 @@ class AdminController extends Controller
             if ($currentOrder->order_status === 'cancelled') {
                 throw ValidationException::withMessages([
                     'payment' =>
-                        'Pesanan sudah dibatalkan.',
+                    'Pesanan sudah dibatalkan.',
                 ]);
             }
 
@@ -675,7 +674,7 @@ class AdminController extends Controller
             if ($currentOrder->payment_status !== 'pending') {
                 throw ValidationException::withMessages([
                     'payment' =>
-                        'Status pembayaran pesanan tidak mengizinkan konfirmasi.',
+                    'Status pembayaran pesanan tidak mengizinkan konfirmasi.',
                 ]);
             }
 
@@ -687,7 +686,7 @@ class AdminController extends Controller
             if (!$hasAdminItems) {
                 throw ValidationException::withMessages([
                     'payment' =>
-                        'Pesanan tidak memiliki produk Admin.',
+                    'Pesanan tidak memiliki produk Admin.',
                 ]);
             }
 
@@ -699,15 +698,15 @@ class AdminController extends Controller
                 ->get();
 
             $adminPayment = $payments->first(
-                fn ($payment) =>
-                    $payment->recipient_type === 'admin'
+                fn($payment) =>
+                $payment->recipient_type === 'admin'
                     && (int) $payment->recipient_id === 0
             );
 
             if (!$adminPayment) {
                 throw ValidationException::withMessages([
                     'payment' =>
-                        'Tagihan Admin tidak ditemukan.',
+                    'Tagihan Admin tidak ditemukan.',
                 ]);
             }
 
@@ -715,13 +714,13 @@ class AdminController extends Controller
             if ($adminPayment->status !== 'pending') {
                 throw ValidationException::withMessages([
                     'payment' =>
-                        'Pembayaran Admin sudah dikonfirmasi sebelumnya.',
+                    'Pembayaran Admin sudah dikonfirmasi sebelumnya.',
                 ]);
             }
 
             // Validasi total seluruh tagihan.
             $totalAllocated = $payments->sum(
-                fn ($payment) => (int) $payment->amount_due
+                fn($payment) => (int) $payment->amount_due
             );
 
             $orderTotal = (int) round(
@@ -734,7 +733,7 @@ class AdminController extends Controller
             ) {
                 throw ValidationException::withMessages([
                     'payment' =>
-                        'Total alokasi pembayaran tidak sesuai.',
+                    'Total alokasi pembayaran tidak sesuai.',
                 ]);
             }
 
@@ -770,74 +769,70 @@ class AdminController extends Controller
     }
 
 
-/*
+    /*
 |--------------------------------------------------------------------------
 | ADMIN - KONFIRMASI BARANG SUDAH DISERAHKAN
 |--------------------------------------------------------------------------
 */
 
-public function handoverAdminOrder(Request $request, Order $order)
-{
-    DB::transaction(function () use ($order) {
-        $currentOrder = Order::query()
-            ->whereKey($order->id)
-            ->lockForUpdate()
-            ->firstOrFail();
+    public function handoverAdminOrder(Request $request, Order $order)
+    {
+        DB::transaction(function () use ($order) {
+            $currentOrder = Order::query()
+                ->whereKey($order->id)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        if (in_array(
-            $currentOrder->order_status,
-            ['cancelled', 'completed'],
-            true
-        )) {
-            throw ValidationException::withMessages([
-                'delivery' =>
+            if (in_array(
+                $currentOrder->order_status,
+                ['cancelled', 'completed'],
+                true
+            )) {
+                throw ValidationException::withMessages([
+                    'delivery' =>
                     'Pesanan sudah ditutup.',
-            ]);
-        }
+                ]);
+            }
 
-        $hasAdminItems = $currentOrder->items()
-            ->whereNull('seller_id')
-            ->exists();
+            $hasAdminItems = $currentOrder->items()
+                ->whereNull('seller_id')
+                ->exists();
 
-        abort_unless($hasAdminItems, 404);
+            abort_unless($hasAdminItems, 404);
 
-        $fulfillment = DB::table('admin_order_fulfillments')
-            ->where('order_id', $currentOrder->id)
-            ->lockForUpdate()
-            ->first();
+            $fulfillment = DB::table('admin_order_fulfillments')
+                ->where('order_id', $currentOrder->id)
+                ->lockForUpdate()
+                ->first();
 
-        if (!$fulfillment) {
-            throw ValidationException::withMessages([
-                'delivery' =>
+            if (!$fulfillment) {
+                throw ValidationException::withMessages([
+                    'delivery' =>
                     'Data pengiriman Admin tidak ditemukan.',
-            ]);
-        }
+                ]);
+            }
 
-        if ($fulfillment->status !== 'pending') {
-            throw ValidationException::withMessages([
-                'delivery' =>
+            if ($fulfillment->status !== 'pending') {
+                throw ValidationException::withMessages([
+                    'delivery' =>
                     'Produk Admin sudah ditangani sebelumnya.',
-            ]);
-        }
+                ]);
+            }
 
-        DB::table('admin_order_fulfillments')
-            ->where('id', $fulfillment->id)
-            ->update([
-                'status' => 'handed_over',
-                'handed_over_at' => now(),
-                'updated_at' => now(),
-            ]);
-    });
+            DB::table('admin_order_fulfillments')
+                ->where('id', $fulfillment->id)
+                ->update([
+                    'status' => 'handed_over',
+                    'handed_over_at' => now(),
+                    'updated_at' => now(),
+                ]);
+        });
 
-    return redirect()
-        ->route('admin.orders.show', $order)
-        ->with(
-            'success',
-            'Produk Admin sudah diserahkan. Menunggu konfirmasi pembeli.'
-        );
+        return redirect()
+            ->route('admin.orders.show', $order)
+            ->with(
+                'success',
+                'Produk Admin sudah diserahkan. Menunggu konfirmasi pembeli.'
+            );
+    }
 }
-
-
-}
-
-

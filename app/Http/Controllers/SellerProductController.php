@@ -114,7 +114,6 @@ class SellerProductController extends Controller
                     ]);
                 }
             });
-
         } catch (\Throwable $e) {
             if (!empty($uploadedPaths)) {
                 Storage::disk('public')->delete($uploadedPaths);
@@ -257,6 +256,7 @@ class SellerProductController extends Controller
                 foreach ($newExtraPaths as $index => $path) {
                     $position = $index + 1;
 
+                    /** @var \App\Models\ProductImage|null $existingImage */
                     $existingImage = $product->images()
                         ->where('sort_order', $position)
                         ->first();
@@ -275,7 +275,6 @@ class SellerProductController extends Controller
                     }
                 }
             });
-
         } catch (\Throwable $e) {
             // Hapus file baru jika penyimpanan gagal
             if (!empty($uploadedPaths)) {

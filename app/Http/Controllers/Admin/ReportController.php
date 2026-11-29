@@ -56,13 +56,14 @@ class ReportController extends Controller
         $totalProducts = Product::count();
 
         // Jumlah pesanan per bulan dalam 12 bulan terakhir
+        // Jumlah pesanan per bulan dalam 12 bulan terakhir
         $monthlyOrders = Order::query()
-            ->selectRaw("YEAR(created_at) as tahun")
-            ->selectRaw("MONTH(created_at) as bulan")
+            ->selectRaw("CAST(strftime('%Y', created_at) AS INTEGER) as tahun")
+            ->selectRaw("CAST(strftime('%m', created_at) AS INTEGER) as bulan")
             ->selectRaw("COUNT(*) as jumlah")
             ->where('created_at', '>=', now()->startOfMonth()->subMonths(11))
-            ->groupByRaw("YEAR(created_at), MONTH(created_at)")
-            ->orderByRaw("YEAR(created_at), MONTH(created_at)")
+            ->groupByRaw("strftime('%Y', created_at), strftime('%m', created_at)")
+            ->orderByRaw("strftime('%Y', created_at), strftime('%m', created_at)")
             ->get();
 
         return view('admin.reports.index', compact(
