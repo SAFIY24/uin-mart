@@ -218,6 +218,11 @@ Route::middleware('auth')->group(function () {
         'showQris'
     ])->name('checkout.qris');
 
+    Route::get('/pesanan/{order}/status-pembayaran', [
+        CheckoutController::class,
+        'qrisStatus'
+    ])->middleware('throttle:60,1')->name('checkout.qris.status');
+
     Route::get('/pesanan/{order}', [
         CheckoutController::class,
         'success'
