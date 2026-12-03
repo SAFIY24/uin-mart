@@ -5,6 +5,7 @@
 
 @section('admin_content')
 
+
 @php
     $pricing = app(\App\Services\ProductPricing::class);
 

@@ -27,6 +27,7 @@ class Order extends Model
 
         // Thanh toán và trạng thái
         'payment_method',
+        'payment_bank',
         'payment_status',
         'order_status',
     ];

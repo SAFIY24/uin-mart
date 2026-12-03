@@ -655,6 +655,17 @@ class AdminController extends Controller
 
     public function confirmAdminPayment(Request $request, Order $order)
     {
+
+// Pembayaran Midtrans tidak dapat dikonfirmasi secara manual
+if (in_array($order->payment_method, [
+    'qris',
+    'virtual_account',
+], true)) {
+    return back()->withErrors([
+        'payment' =>
+            'Pembayaran harus diverifikasi otomatis melalui Midtrans.',
+    ]);
+}
         DB::transaction(function () use ($order, $request) {
 
             $currentOrder = Order::query()
@@ -754,10 +765,14 @@ class AdminController extends Controller
                 ->count();
 
             // Semua penerima telah mengonfirmasi.
-            if ($remaining === 0) {
-                $currentOrder->payment_status = 'paid';
-                $currentOrder->save();
-            }
+  if ($remaining === 0) {
+    $currentOrder->payment_status = 'paid';
+    $currentOrder->save();
+
+    // Sinkronisasi status setelah pembayaran diterima.
+    app(\App\Services\OrderCompletionService::class)
+        ->sync($currentOrder);
+}
         });
 
         return redirect()

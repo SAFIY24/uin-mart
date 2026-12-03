@@ -367,6 +367,17 @@ class SellerOrderController extends Controller
 
     public function confirmPayment(Request $request, Order $order)
     {
+
+ // Mencegah konfirmasi pembayaran Midtrans secara manual
+if (in_array($order->payment_method, [
+    'qris',
+    'virtual_account',
+], true)) {
+    return back()->withErrors([
+        'payment' =>
+            'Pembayaran harus diverifikasi otomatis oleh Midtrans.',
+    ]);
+}
         $this->ensureApprovedSeller($request);
 
         $sellerId = (int) $request->user()->id;
@@ -494,10 +505,14 @@ class SellerOrderController extends Controller
                 ->where('status', '!=', 'paid')
                 ->count();
 
-            if ($remaining === 0) {
-                $currentOrder->payment_status = 'paid';
-                $currentOrder->save();
-            }
+   if ($remaining === 0) {
+    $currentOrder->payment_status = 'paid';
+    $currentOrder->save();
+
+    // Sinkronisasi status setelah pembayaran diterima.
+    app(\App\Services\OrderCompletionService::class)
+        ->sync($currentOrder);
+}
         });
 
         return redirect()

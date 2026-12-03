@@ -25,6 +25,150 @@
 
 <link rel="stylesheet" href="{{ asset('assets/uin-checkout-discount.css') }}?v=3">
 
+<style>
+/* Pilihan bank Virtual Account */
+
+#va-bank-field {
+    margin: 20px 0;
+}
+
+.va-bank-heading {
+    margin-bottom: 15px;
+}
+
+.va-bank-heading strong {
+    display: block;
+    color: #252525;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.va-bank-heading small {
+    color: #777;
+    font-size: 12px;
+}
+
+.va-bank-list {
+    display: grid;
+    gap: 10px;
+}
+
+.va-bank-option {
+    display: block;
+    position: relative;
+    cursor: pointer;
+    margin: 0 !important;
+}
+
+.va-bank-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.va-bank-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px;
+    background: #fff;
+    border: 1.5px solid #e5e5e5;
+    border-radius: 12px;
+    transition: all .18s ease;
+}
+
+.va-bank-content:hover {
+    border-color: #b96c76;
+    background: #fffafa;
+}
+
+.va-bank-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    min-height: 40px;
+    background: #fff;
+    border: 1px solid #eeeeee;
+    border-radius: 7px;
+    font-size: 18px;
+    font-weight: 900;
+    font-style: italic;
+    flex-shrink: 0;
+}
+
+.va-bank-info {
+    flex: 1;
+}
+
+.va-bank-info strong {
+    display: block;
+    color: #292929;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.va-bank-info small {
+    color: #888;
+    font-size: 12px;
+}
+
+.va-bank-check {
+    width: 19px;
+    height: 19px;
+    border: 2px solid #cfcfcf;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.va-bank-option input:checked + .va-bank-content {
+    background: #fcf0f1;
+    border-color: #800e19;
+    box-shadow: 0 0 0 1px #800e19;
+}
+
+.va-bank-option input:checked
++ .va-bank-content .va-bank-check {
+    border: 5px solid #800e19;
+    background: #ffffff;
+}
+
+.va-bank-option input:focus-visible + .va-bank-content {
+    outline: 2px solid #800e19;
+    outline-offset: 3px;
+}
+
+.va-bank-notice {
+    margin-top: 15px;
+    padding: 13px;
+    background: #fff5dd;
+    border: 1px solid #efdfb2;
+    color: #896000;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 500px) {
+    .va-bank-content {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .va-bank-logo {
+        width: 65px;
+        font-size: 15px;
+    }
+
+    .va-bank-info strong {
+        font-size: 13px;
+    }
+}
+</style>
+
+
 <div class="um-checkout-page">
 
     <!-- HEADER -->
@@ -347,67 +491,128 @@
 
                 </div>
 
-                <div class="um-checkout-field">
+  <div class="um-checkout-field">
 
-                    <label for="payment_method">
+    <label for="payment_method">
+        Metode Pembayaran <span>*</span>
+    </label>
 
-                        Metode Pembayaran <span>*</span>
+    <select
+        id="payment_method"
+        name="payment_method"
+        required
+    >
 
-                    </label>
+        <option value="cod"
+            @selected(old('payment_method', 'cod') === 'cod')>
+            COD — Bayar di Tempat
+        </option>
 
-                    <select
+        <option value="qris"
+            @selected(old('payment_method') === 'qris')>
+            QRIS — Pembayaran melalui QR Code
+        </option>
 
-                        id="payment_method"
+        @if(app()->environment('local', 'testing')
+            && config('services.midtrans.is_production') === false)
 
-                        name="payment_method"
+            <option value="virtual_account"
+                @selected(old('payment_method') === 'virtual_account')>
+                Bank Transfer — Virtual Account
+            </option>
 
-                        required
+        @endif
 
-                    >
+    </select>
 
-                        <option
+    @error('payment_method')
+        <small class="um-checkout-field-error">
+            {{ $message }}
+        </small>
+    @enderror
 
-                            value="cod"
+</div>
 
-                            @selected(old('payment_method', 'cod') === 'cod')
+@if(app()->environment('local', 'testing')
+    && config('services.midtrans.is_production') === false)
 
-                        >
+<div id="va-bank-field" style="display:none;">
 
-                            COD — Bayar di Tempat
+    <div class="va-bank-heading">
+        <strong>Pilih Bank Pembayaran</strong>
+        <small>Pembayaran diverifikasi otomatis oleh Midtrans.</small>
+    </div>
 
-                        </option>
+    @php
+        $vaBanks = [
+            ['bca', 'BCA', 'Bank Central Asia', '#0055a5'],
+            ['bni', 'BNI', 'Bank Negara Indonesia', '#00867e'],
+            ['bri', 'BRI', 'Bank Rakyat Indonesia', '#00529c'],
+            ['mandiri', 'mandiri', 'Bank Mandiri', '#153e70'],
+            ['permata', 'Permata', 'Permata Bank', '#08794c'],
+            ['cimb', 'CIMB', 'CIMB Niaga', '#b91c24'],
+        ];
+    @endphp
 
-                        <option
+    <div class="va-bank-list">
 
-                            value="bank_transfer"
+        @foreach($vaBanks as [$code, $logo, $name, $color])
 
-                            @selected(old('payment_method', 'cod') === 'bank_transfer')
+            <label class="va-bank-option">
 
-                        >
+                <input
+                    type="radio"
+                    name="payment_bank"
+                    value="{{ $code }}"
+                    @checked(old('payment_bank', 'bca') === $code)
+                    disabled
+                >
 
-                            Transfer Bank (Konfirmasi Manual)
+                <div class="va-bank-content">
 
-                        </option>
+                    <span class="va-bank-logo"
+                          style="color:{{ $color }}">
 
-                        <option
-                            value="qris"
-                            @selected(old('payment_method')==='qris' )>
-                            QRIS — Pembayaran melalui QR Code
-                        </option>
+                        {{ $logo }}
 
-                    </select>
+                    </span>
 
-                    @error('payment_method')
+                    <div class="va-bank-info">
 
-                        <small class="um-checkout-field-error">
+                        <strong>{{ $name }}</strong>
 
-                            {{ $message }}
-
+                        <small>
+                            {{ $code === 'mandiri'
+                                ? 'Bill Payment'
+                                : 'Virtual Account' }}
                         </small>
 
-                    @enderror
+                    </div>
+
+                    <span class="va-bank-check"></span>
 
                 </div>
+
+            </label>
+
+        @endforeach
+
+    </div>
+
+    @error('payment_bank')
+        <small class="um-checkout-field-error">
+            {{ $message }}
+        </small>
+    @enderror
+
+    <div class="va-bank-notice">
+        Mode Sandbox — Pembayaran simulasi.
+        Jangan melakukan transfer uang nyata.
+    </div>
+
+</div>
+
+@endif
 
                 <div class="um-checkout-payment-notice">
 
@@ -736,5 +941,51 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<script>
+(function () {
+
+    const paymentMethod = document.getElementById(
+        'payment_method'
+    );
+
+    const bankField = document.getElementById(
+        'va-bank-field'
+    );
+
+    if (!paymentMethod || !bankField) {
+        return;
+    }
+
+    const bankInputs = bankField.querySelectorAll(
+        'input[name="payment_bank"]'
+    );
+
+    function updatePaymentFields() {
+
+        const isVA =
+            paymentMethod.value === 'virtual_account';
+
+        bankField.style.display = isVA
+            ? 'block'
+            : 'none';
+
+        bankInputs.forEach(function (input) {
+
+            input.disabled = !isVA;
+            input.required = isVA;
+
+        });
+
+    }
+
+    paymentMethod.addEventListener(
+        'change',
+        updatePaymentFields
+    );
+
+    updatePaymentFields();
+
+})();
+</script>
 
 @endsection

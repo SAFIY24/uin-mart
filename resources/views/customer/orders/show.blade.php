@@ -65,9 +65,10 @@ $paymentStatusLabels = [
 ];
 
 $paymentMethodLabels = [
-'cod' => 'COD — Bayar di Tempat',
-'bank_transfer' => 'Transfer Bank',
-'qris' => 'QRIS',
+    'cod' => 'COD — Bayar di Tempat',
+    'bank_transfer' => 'Transfer Bank',
+    'qris' => 'QRIS',
+    'virtual_account' => 'Virtual Account',
 ];
 
 $orderStatus = $order->order_status ?? 'pending';
@@ -760,6 +761,43 @@ true
             box-sizing: border-box;
         }
     }
+
+/* Tombol detail pembayaran */
+
+.order-payment-detail-action {
+    margin-top: 20px;
+}
+
+.order-payment-detail-action .order-payment-detail-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 18px;
+    box-sizing: border-box;
+    background: #800e19 !important;
+    color: #ffffff !important;
+    border: 1px solid #800e19;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all .2s ease;
+}
+
+.order-payment-detail-action .order-payment-detail-btn:hover {
+    background: #650b13 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(128,14,25,.15);
+}
+
+.order-payment-detail-btn svg {
+    flex-shrink: 0;
+    stroke: currentColor;
+}
+
 </style>
 
 <div class="co-page">
@@ -822,13 +860,51 @@ true
                 </strong>
             </div>
 
-            <div class="co-row">
-                <span>Metode Pembayaran</span>
-                <strong>
-                    {{ $paymentMethodLabels[$order->payment_method]
-                        ?? strtoupper(str_replace('_', ' ', $order->payment_method)) }}
-                </strong>
-            </div>
+   <div class="co-row">
+    <span>Metode Pembayaran</span>
+
+    <strong>
+        {{ $paymentMethodLabels[$order->payment_method]
+            ?? strtoupper(str_replace('_', ' ', $order->payment_method)) }}
+    </strong>
+</div>
+
+{{-- Tombol detail pembayaran --}}
+<div class="order-payment-detail-action">
+
+    <a href="{{ route('checkout.success', $order) }}"
+       class="order-payment-detail-btn">
+
+        <svg width="19" height="19"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M5 3l2 2 3-2 2 2 3-2 2 2 2-2v18l-2-2-3 2-2-2-3 2-2-2-2 2z"/>
+            <path d="M9 9h6M9 13h6M9 17h3"/>
+
+        </svg>
+
+        Lihat Detail Pembayaran
+
+        <svg width="17" height="17"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M5 12h14m-6-6 6 6-6 6"/>
+
+        </svg>
+
+    </a>
+
+</div>
             @if ($order->payment_method === 'qris' && $order->payment_status === 'pending')
             <div class="co-qris-payment">
                 <div class="co-qris-content">

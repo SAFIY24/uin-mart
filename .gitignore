@@ -54,3 +54,16 @@ Thumbs.db
 /first()
 /password)
 /.findstr
+# Keamanan dan backup
+/backup-payment/
+/backups/
+/backup-*/
+/get()
+*.backup
+*.sqlite*
+*.db
+*.pem
+*.key
+*.p12
+*.pfx
+*.zip

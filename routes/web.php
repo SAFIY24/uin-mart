@@ -593,11 +593,135 @@ Route::middleware(['auth'])->group(function () {
     )->name('seller.orders.schedule.propose');
 
     
-    // SELLER - Konfirmasi uang telah diterima
+      // SELLER - Konfirmasi uang telah diterima
     Route::post(
         '/toko-saya/pesanan/{order}/konfirmasi-pembayaran',
         [SellerOrderController::class, 'confirmPayment']
     )->name('seller.orders.payment.confirm');
 
+}); // Penutup grup route sebelumnya
+
+
+// Halaman keuangan seller
+Route::middleware('auth')->get(
+    '/seller/keuangan',
+    [\App\Http\Controllers\SellerWalletController::class, 'index']
+)->name('seller.wallet.index');
+
+
+// Pengelolaan rekening bank seller
+Route::middleware('auth')->group(function () {
+
+    Route::get(
+        '/seller/rekening-bank',
+        [\App\Http\Controllers\SellerBankAccountController::class, 'index']
+    )->name('seller.bank-accounts.index');
+
+    Route::post(
+        '/seller/rekening-bank',
+        [\App\Http\Controllers\SellerBankAccountController::class, 'store']
+    )->name('seller.bank-accounts.store');
+
+    // ADMIN - Verifikasi rekening bank seller
+Route::middleware(['auth', 'admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+
+        Route::get(
+            '/rekening-seller',
+            [
+                \App\Http\Controllers\Admin\SellerBankAccountController::class,
+                'index'
+            ]
+        )->name('bank-accounts.index');
+
+        Route::post(
+            '/rekening-seller/{account}/verifikasi',
+            [
+                \App\Http\Controllers\Admin\SellerBankAccountController::class,
+                'verify'
+            ]
+        )->name('bank-accounts.verify');
+
+        Route::post(
+            '/rekening-seller/{account}/tolak',
+            [
+                \App\Http\Controllers\Admin\SellerBankAccountController::class,
+                'reject'
+            ]
+        )->name('bank-accounts.reject');
+
+    });
+
+    // SELLER - Penarikan dana
+Route::middleware('auth')->group(function () {
+
+    Route::get(
+        '/seller/tarik-dana',
+        [\App\Http\Controllers\SellerWithdrawalController::class, 'index']
+    )->name('seller.withdrawals.index');
+
+    Route::post(
+        '/seller/tarik-dana',
+        [\App\Http\Controllers\SellerWithdrawalController::class, 'store']
+    )->name('seller.withdrawals.store');
+
+});
+
+// ADMIN - Pencairan dana seller
+Route::middleware(['auth', 'admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+
+        Route::get(
+            '/pencairan-dana',
+            [
+                \App\Http\Controllers\Admin\SellerWithdrawalController::class,
+                'index'
+            ]
+        )->name('withdrawals.index');
+
+        Route::post(
+            '/pencairan-dana/{withdrawal}/setujui',
+            [
+                \App\Http\Controllers\Admin\SellerWithdrawalController::class,
+                'approve'
+            ]
+        )->name('withdrawals.approve');
+
+        Route::post(
+            '/pencairan-dana/{withdrawal}/tolak',
+            [
+                \App\Http\Controllers\Admin\SellerWithdrawalController::class,
+                'reject'
+            ]
+        )->name('withdrawals.reject');
+
+        Route::post(
+            '/pencairan-dana/{withdrawal}/selesai',
+            [
+                \App\Http\Controllers\Admin\SellerWithdrawalController::class,
+                'complete'
+            ]
+        )->name('withdrawals.complete');
+
+    });
+
+    // Halaman pembayaran Virtual Account Midtrans
+Route::get(
+    '/pesanan/{order}/virtual-account',
+    [\App\Http\Controllers\CheckoutController::class, 'showVa']
+)->middleware('auth')->name('checkout.va');
+
+// Memeriksa status pembayaran Virtual Account
+Route::get(
+    '/pesanan/{order}/status-virtual-account',
+    [\App\Http\Controllers\CheckoutController::class, 'vaStatus']
+)->middleware([
+    'auth',
+    'throttle:20,1',
+])->name('checkout.va.status');
 
 });

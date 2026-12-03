@@ -155,7 +155,7 @@ class OrderPaymentAllocationService
 
             if (!in_array(
                 $paymentMethod,
-                ['cod', 'bank_transfer', 'qris'],
+                ['cod', 'bank_transfer', 'qris', 'virtual_account'],
                 true
             )) {
                 throw ValidationException::withMessages([

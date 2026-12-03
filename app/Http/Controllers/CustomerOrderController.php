@@ -71,60 +71,65 @@ class CustomerOrderController extends Controller
     | PERIKSA APAKAH SEMUA BARANG SUDAH DITERIMA
     |--------------------------------------------------------------------------
     */
+private function syncCompletedOrderWallet(Order $order): void
+{
+    // Sinkronisasi saldo hanya untuk Sandbox
+    if (
+        !app()->environment('local', 'testing')
+        || config('services.midtrans.is_production')
+    ) {
+        return;
+    }
 
+    try {
 
-    private function completeOrderIfAllReceived(Order $order): void
-    {
-        // Pesanan belum dapat diselesaikan jika belum lunas.
-        if ($order->payment_status !== 'paid') {
+        $currentOrder = Order::query()
+            ->whereKey($order->id)
+            ->firstOrFail();
+
+        if (
+   !in_array($currentOrder->payment_method, [
+    'qris',
+    'virtual_account',
+], true)
+            || $currentOrder->payment_status !== 'paid'
+            || $currentOrder->order_status !== 'completed'
+        ) {
             return;
         }
 
-        $items = $order->items()
-            ->select('seller_id')
-            ->get();
-
-        if ($items->isEmpty()) {
-            return;
-        }
-
-        $hasAdminItems = $items->contains(
-            fn($item) => $item->seller_id === null
+        $walletService = app(
+            \App\Services\SellerWalletService::class
         );
 
-        $sellerIds = $items
-            ->pluck('seller_id')
-            ->filter(fn($id) => $id !== null)
-            ->unique()
-            ->values();
+        // Memastikan pendapatan telah tercatat
+        $walletService->holdOrderIncome(
+            (int) $currentOrder->id
+        );
 
-        // Periksa seluruh pengiriman Seller.
-        $completedSellerIds = DB::table('seller_order_fulfillments')
-            ->where('order_id', $order->id)
-            ->whereIn('seller_id', $sellerIds->all())
-            ->where('status', 'completed')
-            ->pluck('seller_id')
-            ->unique();
+        // Melepaskan saldo tertahan
+        $walletService->releaseOrderIncome(
+            (int) $currentOrder->id
+        );
 
-        $allSellersCompleted =
-            $completedSellerIds->count() === $sellerIds->count();
+    } catch (\Throwable $exception) {
 
-        // Periksa pengiriman produk Admin.
-        $adminCompleted = true;
+        report($exception);
 
-        if ($hasAdminItems) {
-            $adminCompleted = DB::table('admin_order_fulfillments')
-                ->where('order_id', $order->id)
-                ->where('status', 'completed')
-                ->exists();
-        }
-
-        if ($allSellersCompleted && $adminCompleted) {
-            $order->update([
-                'order_status' => 'completed',
-            ]);
-        }
+        \Illuminate\Support\Facades\Log::warning(
+            'Sinkronisasi saldo pesanan selesai gagal.',
+            [
+                'order_id' => $order->id,
+            ]
+        );
     }
+}
+
+private function completeOrderIfAllReceived(Order $order): void
+{
+    app(\App\Services\OrderCompletionService::class)
+        ->sync($order);
+}
 
 
     public function confirmReceived(
@@ -202,8 +207,11 @@ class CustomerOrderController extends Controller
                     'updated_at' => now(),
                 ]);
 
-            $this->completeOrderIfAllReceived($currentOrder);
+              $this->completeOrderIfAllReceived($currentOrder);
         });
+
+        // Sinkronisasi saldo setelah transaksi database selesai
+        $this->syncCompletedOrderWallet($order);
 
         return redirect()
             ->route('customer.orders.show', $order)
@@ -280,8 +288,11 @@ class CustomerOrderController extends Controller
                     'updated_at' => now(),
                 ]);
 
-            $this->completeOrderIfAllReceived($currentOrder);
+              $this->completeOrderIfAllReceived($currentOrder);
         });
+
+        // Sinkronisasi saldo setelah transaksi database selesai
+        $this->syncCompletedOrderWallet($order);
 
         return redirect()
             ->route('customer.orders.show', $order)

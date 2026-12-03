@@ -117,8 +117,69 @@
     <span>Diskon & Promo</span>
 </a>
 
+<!-- VERIFIKASI REKENING SELLER -->
+@if(app()->environment('local', 'testing') && !config('services.midtrans.is_production'))
 
+<a
+    class="ua-nav-item {{ request()->routeIs('admin.bank-accounts.*') ? 'active' : '' }}"
+    href="{{ route('admin.bank-accounts.index') }}"
+>
+    <span class="ua-nav-icon" aria-hidden="true">
+
+        <svg width="19" height="19"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="m3 10 9-7 9 7"/>
+            <path d="M4 10h16"/>
+            <path d="M6 10v7M10 10v7M14 10v7M18 10v7"/>
+            <path d="M3 21h18M4 17h16"/>
+
+        </svg>
+
+    </span>
+
+    <span>Verifikasi Rekening</span>
+</a>
+
+@endif
   
+<!-- PENCAIRAN DANA SELLER -->
+@if(app()->environment('local', 'testing') && config('services.midtrans.is_production') === false)
+
+<a
+    class="ua-nav-item {{ request()->routeIs('admin.withdrawals.*') ? 'active' : '' }}"
+    href="{{ route('admin.withdrawals.index') }}"
+>
+    <span class="ua-nav-icon" aria-hidden="true">
+
+        <svg width="19" height="19"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <rect x="3" y="5"
+                  width="18" height="15" rx="3"/>
+
+            <path d="M16 12h5"/>
+            <path d="M16 16h2"/>
+
+        </svg>
+
+    </span>
+
+    <span>Pencairan Dana</span>
+</a>
+
+@endif
+
 <!-- LAPORAN -->
 <a
     href="{{ route('admin.reports.index') }}"
@@ -163,12 +224,7 @@
                     Halo, {{ auth()->user()?->username ?? 'Admin' }}
                 </span>
 
-                <a
-                    class="ua-store-link"
-                    href="{{ route('home') }}"
-                >
-                    Lihat Toko
-                </a>
+
 
                 <form
                     action="{{ route('logout') }}"

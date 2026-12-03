@@ -114,6 +114,27 @@
             </svg>
             <span>Pesanan Masuk</span>
             <b>&rsaquo;</b>
+                    @if(app()->environment('local', 'testing') && !config('services.midtrans.is_production'))
+        <a href="{{ route('seller.wallet.index') }}"
+           class="mart-side-item {{ request()->routeIs('seller.wallet.*') ? 'active' : '' }}">
+
+            <svg class="mart-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <path d="M20 8V6a2 2 0 0 0-2-2H6a3 3 0 0 0 0 6h14"/>
+                <path d="M6 10h14v10H6a3 3 0 0 1-3-3V7"/>
+                <path d="M20 12h-4a2 2 0 0 0 0 4h4"/>
+            </svg>
+
+            <span>Keuangan Seller</span>
+            <b>&rsaquo;</b>
+        </a>
+        @endif
         </a>
 
         @else
