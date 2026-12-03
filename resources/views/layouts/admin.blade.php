@@ -15,7 +15,11 @@
     <link rel="stylesheet"
           href="{{ asset('assets/uin-admin-v3.css') }}?v=3">
 
-    @stack('styles')
+    <!-- CSS SMOOTH NAVIGATION ADMIN -->
+<link rel="stylesheet"
+      href="{{ asset('assets/uin-smooth.css') }}?v=1">
+
+@stack('styles')
 </head>
 
 <body class="ua-admin-body">

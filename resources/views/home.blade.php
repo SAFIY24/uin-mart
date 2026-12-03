@@ -195,7 +195,7 @@
     <!-- NỘI DUNG CHÍNH -->
     <div class="mart-content">
 
-        @if(!request('q') && !request('category'))
+        @if(!request('q'))
 
             <!-- =========================
                  BANNER SLIDER UIN MART
@@ -213,7 +213,7 @@
                          aria-label="Banner 1 dari 3">
 
                         <img
-                            src="{{ asset('assets/uinbarubanner.png') }}"
+                            src="{{ asset('assets/axx1.png') }}?v=4"
                             alt="Selamat datang di UIN Mart"
                             draggable="false"
                             fetchpriority="high"
@@ -491,6 +491,196 @@
 </div>
 
 
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    let activeRequest = null;
+
+    // Menjaga posisi scroll halaman
+    history.scrollRestoration = 'manual';
+
+    async function updateProducts(url, updateHistory = true) {
+
+        if (activeRequest) {
+            activeRequest.abort();
+        }
+
+        const controller = new AbortController();
+        activeRequest = controller;
+
+        const products = document.getElementById('produk');
+        const categories = document.getElementById('kategori');
+
+        if (!products || !categories) {
+            window.location.href = url;
+            return;
+        }
+
+        const scrollPosition = window.scrollY;
+
+        // Menjaga tinggi konten saat produk dimuat
+        products.style.minHeight =
+            products.offsetHeight + 'px';
+
+        products.setAttribute('aria-busy', 'true');
+
+        try {
+
+            const response = await fetch(url, {
+                signal: controller.signal,
+                credentials: 'same-origin'
+            });
+
+            if (!response.ok) {
+                throw new Error('Gagal memuat produk');
+            }
+
+            const html = await response.text();
+
+            if (controller.signal.aborted) return;
+
+            const doc = new DOMParser()
+                .parseFromString(html, 'text/html');
+
+            const newProducts = doc.getElementById('produk');
+            const newCategories = doc.getElementById('kategori');
+
+            if (!newProducts || !newCategories) {
+                window.location.href = url;
+                return;
+            }
+
+            // Hanya memperbarui daftar produk
+            products.innerHTML = newProducts.innerHTML;
+
+            // Memperbarui kategori aktif
+            categories.innerHTML = newCategories.innerHTML;
+
+            // Memperbarui status menu sidebar
+            const sidebar = document.querySelector(
+                '.mart-sidebar-items'
+            );
+
+            const newSidebar = doc.querySelector(
+                '.mart-sidebar-items'
+            );
+
+            if (sidebar && newSidebar) {
+                sidebar.innerHTML = newSidebar.innerHTML;
+            }
+
+            // Mengubah URL tanpa reload
+            if (updateHistory) {
+                history.pushState(
+                    { martFilter: true },
+                    '',
+                    url
+                );
+            }
+
+            // Mempertahankan posisi scroll
+            window.scrollTo({
+                top: scrollPosition,
+                behavior: 'instant'
+            });
+
+        } catch (error) {
+
+            if (error.name !== 'AbortError') {
+                console.error(error);
+                window.location.href = url;
+            }
+
+        } finally {
+
+            if (activeRequest === controller) {
+
+                products.removeAttribute('aria-busy');
+                products.style.minHeight = '';
+
+                window.scrollTo({
+                    top: scrollPosition,
+                    behavior: 'instant'
+                });
+
+                activeRequest = null;
+            }
+        }
+    }
+
+    // Navigasi kategori tanpa reload
+    document.addEventListener('click', function (event) {
+
+        if (
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.altKey
+        ) return;
+
+        const link = event.target.closest(
+            '.mart-category, ' +
+            '.mart-sidebar-items a:first-child, ' +
+            '.mart-products-heading a, ' +
+            '.mart-empty a, ' +
+            '.mart-pagination a'
+        );
+
+        if (!link) return;
+
+        const url = new URL(
+            link.href,
+            window.location.href
+        );
+
+        if (
+            url.origin !== location.origin ||
+            url.pathname !== location.pathname
+        ) return;
+
+        if (!document.getElementById('umBannerSlider')) return;
+
+        if (url.searchParams.has('q')) return;
+
+        event.preventDefault();
+
+        url.hash = '';
+
+        // Memberikan respons langsung ketika kategori diklik
+        if (link.classList.contains('mart-category')) {
+
+            document.querySelectorAll('.mart-category')
+                .forEach(function (item) {
+                    item.classList.remove('active');
+                });
+
+            link.classList.add('active');
+        }
+
+        updateProducts(url.href);
+    });
+
+    // Mendukung tombol Back dan Forward
+    window.addEventListener('popstate', function () {
+
+        if (
+            !document.getElementById('umBannerSlider') ||
+            new URLSearchParams(location.search).has('q')
+        ) {
+            window.location.reload();
+            return;
+        }
+
+        updateProducts(window.location.href, false);
+    });
+
+});
+</script>
+
+
+
 <!-- JAVASCRIPT BANNER SLIDER -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -626,6 +816,39 @@ document.addEventListener('DOMContentLoaded', function () {
     text-decoration: line-through;
 }
 .mart-price-sale { color: #800e19; }
+
+/* Transisi kategori yang halus */
+.mart-category-circle {
+    transition:
+        background-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s ease;
+}
+
+.mart-category:active .mart-category-circle {
+    transform: scale(0.94);
+}
+
+.mart-category.active .mart-category-circle {
+    background-color: #800e19;
+    color: #ffffff;
+}
+
+/* Mencegah pergeseran layout akibat scrollbar */
+html {
+    scrollbar-gutter: auto;
+}
+/* Mencegah scroll otomatis saat konten berubah */
+#produk {
+    overflow-anchor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mart-category-circle {
+        transition: none;
+    }
+}
+
 </style>
 
 @endsection

@@ -1,0 +1,121 @@
+/* Transisi halaman UIN Mart */
+@view-transition {
+    navigation: auto;
+}
+
+/* Mencegah perubahan lebar halaman */
+html {
+    scrollbar-gutter: auto;
+    scroll-behavior: auto;
+    margin: 0;
+    padding: 0;
+}
+}
+
+/* Menjaga header tetap stabil */
+body.mart-body .mart-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transform: none !important;
+    transition: none !important;
+}
+
+/* Memisahkan komponen saat transisi */
+.mart-header {
+    view-transition-name: mart-header;
+}
+
+.ua-sidebar {
+    view-transition-name: mart-admin-sidebar;
+}
+
+.ua-topbar {
+    view-transition-name: mart-admin-topbar;
+}
+
+#main-content,
+.ua-main {
+    view-transition-name: mart-main;
+}
+
+/* Durasi transisi halaman */
+::view-transition-group(*) {
+    animation-duration: 120ms;
+}
+
+/* Menghilangkan efek kedip pada header dan sidebar */
+::view-transition-old(root),
+::view-transition-old(mart-header),
+::view-transition-old(mart-admin-sidebar),
+::view-transition-old(mart-admin-topbar) {
+    animation: none;
+    opacity: 0;
+}
+
+::view-transition-new(root),
+::view-transition-new(mart-header),
+::view-transition-new(mart-admin-sidebar),
+::view-transition-new(mart-admin-topbar) {
+    animation: none;
+    opacity: 1;
+}
+
+/* Transisi konten utama */
+::view-transition-old(mart-main) {
+    animation: none;
+    opacity: 0;
+}
+
+::view-transition-new(mart-main) {
+    animation: mart-enter 120ms ease-out both;
+}
+
+@keyframes mart-enter {
+    from {
+        opacity: 0.92;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Menjaga posisi scroll saat filter produk */
+#produk {
+    overflow-anchor: none;
+}
+
+/* Aksesibilitas pengguna */
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+/* Memastikan header memenuhi lebar halaman */
+body.mart-body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+body.mart-body .mart-header {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    left: 0;
+    right: 0;
+    box-sizing: border-box;
+}
+
+/* Warna latar belakang scrollbar */
+html {
+    scrollbar-color: #a6a6a6 #f5f6f8;
+}

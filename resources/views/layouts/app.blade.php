@@ -25,8 +25,11 @@
     <link rel="stylesheet"
         href="{{ asset('assets/back-button.css') }}?v=1">
 
-    @stack('styles')
+    <!-- CSS SMOOTH NAVIGATION -->
+<link rel="stylesheet"
+      href="{{ asset('assets/uin-smooth.css') }}?v=1">
 
+@stack('styles')
 </head>
 
 <body class="mart-body">
@@ -207,7 +210,7 @@
 
 
     <!-- GLOBAL HEADER SCROLL -->
-    <script src="{{ asset('assets/header-scroll.js') }}?v=1" defer></script>
+    <script src="{{ asset('assets/header-scroll.js') }}?v=2" defer></script>
 
 
 </body>

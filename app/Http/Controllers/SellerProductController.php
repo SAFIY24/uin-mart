@@ -48,6 +48,7 @@ class SellerProductController extends Controller
         $this->ensureApprovedSeller($request);
 
         $data = $request->validate([
+    'submission_token' => 'required|uuid',
             'name' => 'required|string|max:200',
             'category_id' => 'required|exists:categories,id',
             'description' => 'nullable|string|max:5000',
@@ -60,7 +61,23 @@ class SellerProductController extends Controller
             'photos.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
-        unset($data['photo'], $data['photos']);
+        $submissionToken = $data['submission_token'];
+
+unset(
+    $data['photo'],
+    $data['photos'],
+    $data['submission_token']
+);
+
+// Mencegah penyimpanan produk berulang
+if (Product::where('seller_id', $request->user()->id)
+    ->where('submission_token', $submissionToken)
+    ->exists()) {
+
+    return redirect()
+        ->route('seller.dashboard')
+        ->with('success', 'Produk sudah berhasil disimpan.');
+}
 
         $uploadedPaths = [];
 
@@ -91,12 +108,15 @@ class SellerProductController extends Controller
                 $extraPaths[] = $path;
             }
 
-            DB::transaction(function () use (
-                $request,
-                $data,
-                $extraPaths
-            ) {
-                $product = new Product($data);
+DB::transaction(function () use (
+    $request,
+    $data,
+    $extraPaths,
+    $submissionToken
+) {
+$product = new Product($data);
+
+$product->submission_token = $submissionToken;
 
                 $product->seller_id = $request->user()->id;
 
@@ -119,7 +139,18 @@ class SellerProductController extends Controller
                 Storage::disk('public')->delete($uploadedPaths);
             }
 
-            throw $e;
+// Menangani permintaan duplikat secara bersamaan
+if ($e instanceof \Illuminate\Database\QueryException
+    && Product::where('seller_id', $request->user()->id)
+        ->where('submission_token', $submissionToken)
+        ->exists()) {
+
+    return redirect()
+        ->route('seller.dashboard')
+        ->with('success', 'Produk sudah berhasil disimpan.');
+}
+
+throw $e;
         }
 
         return redirect()

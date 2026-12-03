@@ -320,6 +320,10 @@
                 enctype="multipart/form-data">
                 @csrf
 
+<input type="hidden"
+       name="submission_token"
+       value="{{ old('submission_token', (string) \Illuminate\Support\Str::uuid()) }}">
+
                 <!-- NAMA PRODUK -->
                 <div class="sp-field">
                     <label for="name">Nama Produk *</label>
@@ -474,9 +478,11 @@
         </div>
 
         <!-- SIMPAN -->
-        <button class="sp-submit" type="submit">
-            Simpan Produk
-        </button>
+<button class="sp-submit"
+        id="btnSimpanProduk"
+        type="submit">
+    Simpan Produk
+</button>
 
         </form>
 
@@ -571,5 +577,57 @@
         });
     });
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const button = document.getElementById('btnSimpanProduk');
+
+    if (!button) return;
+
+    const form = button.closest('form');
+
+    if (!form) return;
+
+    let isSubmitting = false;
+
+    // Mencegah pengiriman formulir berulang
+    form.addEventListener('submit', function (event) {
+
+        if (isSubmitting) {
+            event.preventDefault();
+            return;
+        }
+
+        isSubmitting = true;
+
+        button.disabled = true;
+        button.textContent = 'Menyimpan produk...';
+        button.style.opacity = '0.7';
+        button.style.cursor = 'wait';
+
+    });
+
+    // Mengaktifkan kembali tombol saat kembali ke halaman
+    window.addEventListener('pageshow', function () {
+
+        isSubmitting = false;
+
+        button.disabled = false;
+        button.textContent = 'Simpan Produk';
+        button.style.opacity = '';
+        button.style.cursor = '';
+
+    });
+
+});
+</script>
+
+<style>
+.sp-submit:disabled {
+    pointer-events: none;
+    cursor: wait;
+}
+</style>
 
 @endsection
