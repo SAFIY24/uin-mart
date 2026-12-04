@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use App\Models\SellerApplication;
 use App\Services\ProductPricing;
+use App\Services\CartService;
 use Illuminate\Http\Request;
 
 class CartController extends Controller
@@ -45,7 +46,8 @@ class CartController extends Controller
 
     public static function items(Request $request)
     {
-   $cart = $request->session()->get('cart', []);
+   $cart = CartService::get($request);
+$originalCart = $cart;
 
 // Hapus produk milik sendiri dari keranjang.
 if ($request->user() && !empty($cart)) {
@@ -60,7 +62,7 @@ if ($request->user() && !empty($cart)) {
     }
 
     if ($ownProductIds->isNotEmpty()) {
-        $request->session()->put('cart', $cart);
+        CartService::saveChanges($request, $originalCart, $cart);
     }
 }
 
@@ -131,77 +133,59 @@ if (empty($cart)) {
     */
 
 
-    public function add(Request $request)
-    {
-        $data = $request->validate([
-            'product_id' => 'required|integer|exists:products,id',
-            'quantity' => 'required|integer|min:1|max:999',
-        ]);
+public function add(Request $request)
+{
+    $data = $request->validate([
+        'product_id' => 'required|integer|exists:products,id',
+        'quantity' => 'required|integer|min:1|max:999',
+    ]);
 
-        $product = Product::findOrFail($data['product_id']);
+    $product = Product::findOrFail($data['product_id']);
 
-        // Mencegah pembelian produk milik sendiri.
-        if (
-            $request->user() &&
-            $product->seller_id !== null &&
-            (int) $product->seller_id === (int) $request->user()->id
-        ) {
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Anda tidak dapat membeli produk milik sendiri.',
-                ], 422);
-            }
-
-            return back()->withErrors([
-                'product_id' => 'Anda tidak dapat membeli produk milik sendiri.',
-            ]);
-        }
-
-        // Memeriksa ketersediaan produk.
-        abort_unless(self::isAvailable($product), 404);
-
-        $cart = $request->session()->get('cart', []);
-
-        $newQuantity = (int) ($cart[$product->id] ?? 0)
-            + (int) $data['quantity'];
-
-        // Memeriksa jumlah stok.
-        if ($newQuantity > $product->stock) {
-
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Stok tidak mencukupi.',
-                ], 422);
-            }
-
-            return back()->withErrors([
-                'stock' => 'Stok tidak mencukupi.',
-            ]);
-        }
-
-        // Menyimpan produk ke keranjang.
-        $cart[$product->id] = $newQuantity;
-
-        $request->session()->put('cart', $cart);
-
-        // Respons JSON untuk AJAX.
+    // Mencegah pembelian produk milik sendiri.
+    if (
+        $request->user() &&
+        $product->seller_id !== null &&
+        (int) $product->seller_id === (int) $request->user()->id
+    ) {
         if ($request->expectsJson()) {
             return response()->json([
-                'success' => true,
-                'message' => 'Produk berhasil ditambahkan ke keranjang.',
-                'cart_count' => array_sum($cart),
-            ]);
+                'success' => false,
+                'message' => 'Anda tidak dapat membeli produk milik sendiri.',
+            ], 422);
         }
 
-        // Respons untuk permintaan biasa.
-        return back()->with(
-            'success',
-            'Produk berhasil ditambahkan ke keranjang.'
-        );
+        return back()->withErrors([
+            'product_id' => 'Anda tidak dapat membeli produk milik sendiri.',
+        ]);
     }
 
+    // Memeriksa ketersediaan produk.
+    abort_unless(self::isAvailable($product), 404);
+
+    // Menyimpan keranjang ke database berdasarkan akun pengguna.
+    $cart = CartService::add(
+        $request,
+        (int) $product->id,
+        (int) $data['quantity'],
+        (int) $product->stock
+    );
+
+    // Respons JSON untuk AJAX.
+    if ($request->expectsJson()) {
+        return response()->json([
+            'success' => true,
+            'message' => 'Produk berhasil ditambahkan ke keranjang.',
+            'cart_count' => array_sum($cart),
+        ]);
+    }
+
+    // Respons untuk permintaan biasa.
+    return back()->with(
+        'success',
+        'Produk berhasil ditambahkan ke keranjang.'
+    );
+}
 
 
     /*
@@ -217,7 +201,8 @@ if (empty($cart)) {
             'quantities.*' => 'required|integer|min:0|max:999',
         ]);
 
-        $cart = $request->session()->get('cart', []);
+        $cart = CartService::get($request);
+$originalCart = $cart;
 
         foreach ($data['quantities'] as $id => $quantity) {
 
@@ -256,7 +241,7 @@ if (
             $cart[$id] = (int) $quantity;
         }
 
-        $request->session()->put('cart', $cart);
+        CartService::saveChanges($request, $originalCart, $cart);
 
         return back()->with(
             'success',
@@ -272,11 +257,12 @@ if (
 
     public function remove(Request $request, Product $product)
     {
-        $cart = $request->session()->get('cart', []);
+        $cart = CartService::get($request);
+$originalCart = $cart;
 
         unset($cart[$product->id]);
 
-        $request->session()->put('cart', $cart);
+        CartService::saveChanges($request, $originalCart, $cart);
 
         return back();
     }

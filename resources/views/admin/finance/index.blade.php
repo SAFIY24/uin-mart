@@ -367,7 +367,8 @@
 
             <h2>Distribusi Pembayaran</h2>
 
-            @foreach($methodLabels as $key => $label)
+@foreach($methodLabels as $key => $label)
+    @continue($key === 'bank_transfer' && $stats['bank_transfer'] == 0)
 
                 @php
                     $percentage = $stats['total'] > 0
@@ -420,13 +421,15 @@
                 </strong>
             </div>
 
-            <div class="af-summary-row">
-                <span>Transfer Bank</span>
+@if($stats['bank_transfer'] != 0)
+    <div class="af-summary-row">
+        <span>Transfer Bank (Metode Lama)</span>
 
-                <strong class="af-money">
-                    {{ $rupiah($stats['bank_transfer']) }}
-                </strong>
-            </div>
+        <strong class="af-money">
+            {{ $rupiah($stats['bank_transfer']) }}
+        </strong>
+    </div>
+@endif
 
             <div class="af-summary-row">
                 <span>Lunas &amp; Produk Admin Diterima</span>

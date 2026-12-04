@@ -9,6 +9,7 @@ use App\Models\SellerApplication;
 use App\Services\MidtransService;
 use App\Services\OrderPaymentAllocationService;
 use App\Services\ProductPricing;
+use App\Services\CartService;
 use App\Services\VoucherService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -30,7 +31,7 @@ class CheckoutController extends Controller
             return $request->session()->get('buy_now', []);
         }
 
-        return $request->session()->get('cart', []);
+       return CartService::get($request);
     }
 
     /**
@@ -636,12 +637,17 @@ if (
         // Membuat alokasi pembayaran untuk admin dan penjual.
         $allocationService->createForOrder($order);
 
-        // Keranjang dikosongkan setelah pesanan berhasil dibuat.
-        if ($request->session()->get('checkout_source') === 'buy_now') {
-            $request->session()->forget('buy_now');
-        } else {
-            $request->session()->forget('cart');
-        }
+// Kurangi keranjang setelah pesanan berhasil dibuat.
+if ($request->session()->get('checkout_source') === 'buy_now') {
+    $request->session()->forget('buy_now');
+} else {
+    CartService::consumeOrder(
+        $request,
+        (int) $order->id
+    );
+
+    $request->session()->forget('cart');
+}
 
         $request->session()->forget([
             'checkout_source',

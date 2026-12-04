@@ -125,7 +125,7 @@
                     </svg>
 
                     <span class="mart-cart-count">
-                        {{ array_sum(session('cart', [])) }}
+{{ \App\Services\CartService::count(request()) }}
                     </span>
                 </a>
 

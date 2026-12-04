@@ -356,6 +356,16 @@
     }
 }
 
+.lr-stats.lr-stats-admin {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 768px) {
+    .lr-stats.lr-stats-admin {
+        grid-template-columns: 1fr;
+    }
+}
+
 </style>
 
 <div class="lr-page" id="uinAdminReportsPage">
@@ -560,8 +570,10 @@
             'Pembayaran Admin' => $salesFinance['admin'],
             'Pembayaran Seller' => $salesFinance['seller'],
             'Pembayaran COD' => $salesFinance['cod'],
-            'Pembayaran Online' => $salesFinance['online'],
-            'Transfer Bank' => $salesFinance['bank']
+'Pembayaran Online' => $salesFinance['online'],
+...($salesFinance['bank'] != 0
+    ? ['Transfer Bank (Metode Lama)' => $salesFinance['bank']]
+    : []),
         ] as $label => $amount)
 
             <div class="lr-card">
@@ -639,13 +651,15 @@
 
     </div>
 
-    <div class="lr-stats">
+<div class="lr-stats lr-stats-admin">
 
         @foreach([
             'Pendapatan COD' => $adminFinance['cod'],
             'Pendapatan QRIS' => $adminFinance['qris'],
-            'Virtual Account' => $adminFinance['va'],
-            'Transfer Bank' => $adminFinance['bank']
+'Virtual Account' => $adminFinance['va'],
+...($adminFinance['bank'] != 0
+    ? ['Transfer Bank (Metode Lama)' => $adminFinance['bank']]
+    : []),
         ] as $label => $amount)
 
             <div class="lr-card">
@@ -665,17 +679,17 @@
     </div>
 
     <section class="lr-panel">
+ <h2>Distribusi Pembayaran Admin</h2>
 
-        <h2>Distribusi Pembayaran Admin</h2>
-
-        <p>Pembayaran khusus produk resmi UIN Mart.</p>
-
-        @foreach([
-            'COD' => $adminFinance['cod'],
-            'QRIS' => $adminFinance['qris'],
-            'Virtual Account' => $adminFinance['va'],
-            'Transfer Bank' => $adminFinance['bank']
-        ] as $label => $amount)
+    <p>Pembayaran khusus produk resmi UIN Mart.</p>
+@foreach([
+    'COD' => $adminFinance['cod'],
+    'QRIS' => $adminFinance['qris'],
+    'Virtual Account' => $adminFinance['va'],
+    ...($adminFinance['bank'] != 0
+        ? ['Transfer Bank (Metode Lama)' => $adminFinance['bank']]
+        : [])
+] as $label => $amount)
 
             @php
                 $percentage = $adminFinance['total'] > 0
@@ -772,8 +786,10 @@
             'Total Pembayaran Seller' => $sellerFinance['total'],
             'COD Langsung' => $sellerFinance['cod'],
             'QRIS' => $sellerFinance['qris'],
-            'Virtual Account' => $sellerFinance['va'],
-            'Transfer Bank' => $sellerFinance['bank']
+  'Virtual Account' => $sellerFinance['va'],
+...($sellerFinance['bank'] != 0
+    ? ['Transfer Bank (Metode Lama)' => $sellerFinance['bank']]
+    : []),
         ] as $label => $amount)
 
             <div class="lr-finance-row lr-summary-line">
