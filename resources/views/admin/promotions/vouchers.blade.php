@@ -174,7 +174,7 @@
         </div>
 
         <div class="uv-pagination">
-            {{ $vouchers->links() }}
+            @include('components.order-pagination', ['orders' => $vouchers, 'paginationLabel' => 'voucher'])
         </div>
     </section>
 

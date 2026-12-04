@@ -310,7 +310,7 @@ $paymentLabels = [
 ];
 @endphp
 
-<div class="sod-page">
+<div class="sod-page" id="uinSellerOrderPage">
 
     <!-- HEADER -->
     <div class="sod-header">
@@ -570,10 +570,11 @@ $paymentLabels = [
 
         @if($scheduleEditable)
 
-        <form
-            method="POST"
-            action="{{ route('seller.orders.schedule.propose', $order) }}"
-            style="margin-top:20px;">
+ <form
+    method="POST"
+    action="{{ route('seller.orders.schedule.propose', $order) }}"
+    data-order-ajax="true"
+    style="margin-top:20px;">
             @csrf
 
             <div style="margin-bottom:15px;">
@@ -701,7 +702,22 @@ $paymentLabels = [
             @endif
         </div>
 
-        @elseif(
+      @elseif(in_array($order->payment_method, ['qris', 'virtual_account'], true))
+
+<div class="sod-delivery-alert"
+    style="margin-top:18px;background:#eaf2ff;color:#205caa;">
+
+    <strong>Verifikasi Pembayaran Otomatis</strong>
+
+    <p style="margin:8px 0 0;">
+        Pembayaran melalui QRIS atau Virtual Account
+        diverifikasi secara otomatis oleh Midtrans.
+        Seller tidak perlu mengonfirmasi pembayaran secara manual.
+    </p>
+
+</div>
+
+@elseif(
         $order->order_status !== 'cancelled'
         && $order->payment_status === 'pending'
         && $fulfillment
@@ -720,7 +736,7 @@ $paymentLabels = [
 
         <form
             action="{{ route('seller.orders.payment.confirm', $order) }}"
-            method="POST"
+    method="POST" data-order-ajax="true"
             onsubmit="return confirm('Apakah Anda benar-benar sudah menerima pembayaran?')"
             style="margin-top:18px;">
             @csrf
@@ -906,9 +922,9 @@ $paymentLabels = [
 
     <div class="sod-delivery-action">
 
-        <form
-            action="{{ route($currentAction['route'], $order) }}"
-            method="POST">
+ <form
+    action="{{ route($currentAction['route'], $order) }}"
+    method="POST" data-order-ajax="true">
             @csrf
 
             <button
@@ -945,3 +961,7 @@ $paymentLabels = [
 </div>
 
 @endsection
+
+@push('scripts')
+<script src="{{ asset('assets/uin-order-ajax.js') }}?v=1" defer></script>
+@endpush

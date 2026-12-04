@@ -542,7 +542,7 @@
 
     @endforelse
 
-    {{ $withdrawals->links() }}
+    @include('components.order-pagination', ['orders' => $withdrawals, 'paginationLabel' => 'penarikan'])
 
 </div>
 

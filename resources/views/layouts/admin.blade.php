@@ -60,16 +60,15 @@
                 <span>Dashboard</span>
             </a>
 
-            <!-- MANAJEMEN PRODUK -->
-            <a
-                class="ua-nav-item {{ request()->routeIs('admin.products.*') ? 'active' : '' }}"
-                href="{{ route('admin.products.index') }}"
-            >
-                <span class="ua-nav-icon" aria-hidden="true">▣</span>
-                <span>Produk</span>
-            </a>
 
-           
+<!-- MANAJEMEN PRODUK -->
+<a
+    class="ua-nav-item {{ request()->routeIs('admin.products.*') ? 'active' : '' }}"
+    href="{{ route('admin.products.index', ['owner' => 'all']) }}"
+>
+    <span class="ua-nav-icon" aria-hidden="true">▣</span>
+    <span>Produk</span>
+</a>
 <!-- MANAJEMEN PESANAN -->
 <a
     class="ua-nav-item {{ request()->routeIs('admin.orders*') ? 'active' : '' }}"
@@ -97,7 +96,7 @@
     <span>Persetujuan Produk</span>
 </a>
 
- 
+
 <!-- MANAJEMEN MAHASISWA -->
 <a
     class="ua-nav-item {{ request()->routeIs('admin.users.*') ? 'active' : '' }}"
@@ -108,13 +107,42 @@
 </a>
 
             <!-- DISKON & PROMOSI -->
-            
+
 <a
     class="ua-nav-item {{ request()->routeIs('admin.promotions.*') ? 'active' : '' }}"
     href="{{ route('admin.promotions.index') }}"
 >
     <span class="ua-nav-icon">%</span>
     <span>Diskon & Promo</span>
+</a>
+
+<!-- KEUANGAN ADMIN -->
+<a
+    class="ua-nav-item {{ request()->routeIs('admin.finance.*') ? 'active' : '' }}"
+    href="{{ route('admin.finance.index') }}"
+>
+    <span class="ua-nav-icon" aria-hidden="true">
+
+        <svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        >
+            <rect x="3" y="5" width="18" height="15" rx="3"/>
+            <path d="M3 9h18"/>
+            <path d="M16 14h2"/>
+            <path d="M7 5V3"/>
+            <path d="M17 5V3"/>
+        </svg>
+
+    </span>
+
+    <span>Keuangan Admin</span>
 </a>
 
 <!-- VERIFIKASI REKENING SELLER -->
@@ -147,7 +175,7 @@
 </a>
 
 @endif
-  
+
 <!-- PENCAIRAN DANA SELLER -->
 @if(app()->environment('local', 'testing') && config('services.midtrans.is_production') === false)
 

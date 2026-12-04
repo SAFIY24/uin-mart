@@ -1,0 +1,146 @@
+
+/* Notifikasi keranjang AJAX */
+
+.uin-cart-toast {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+    padding: 16px;
+
+    background: #ffffff;
+    border: 1px solid #cce7d6;
+    border-left: 5px solid #16834b;
+    border-radius: 12px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .13);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(25px);
+
+    transition: opacity .2s ease,
+                transform .2s ease,
+                visibility .2s ease;
+}
+
+.uin-cart-toast.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.uin-cart-toast-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #e6f5ec;
+    color: #16834b;
+
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.uin-cart-toast-content {
+    flex: 1;
+}
+
+.uin-cart-toast-content strong {
+    display: block;
+    color: #17683f;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.uin-cart-toast-content p {
+    margin: 0;
+    color: #60646c;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.uin-cart-toast-close {
+    align-self: flex-start;
+
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+
+    font-size: 22px;
+    line-height: 1;
+    color: #888888;
+}
+
+/* Notifikasi gagal */
+
+.uin-cart-toast.is-error {
+    border-color: #efc8cb;
+    border-left-color: #800e19;
+}
+
+.uin-cart-toast.is-error .uin-cart-toast-icon {
+    background: #fcebec;
+    color: #800e19;
+}
+
+.uin-cart-toast.is-error strong {
+    color: #800e19;
+}
+
+/* Animasi jumlah keranjang */
+
+.mart-cart-count.cart-count-pop {
+    animation: uinCartPop .3s ease;
+}
+
+@keyframes uinCartPop {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+.is-cart-loading {
+    cursor: wait !important;
+    opacity: .65;
+}
+
+@media (max-width: 600px) {
+    .uin-cart-toast {
+        top: 12px;
+        right: 16px;
+        left: 16px;
+        width: auto;
+        max-width: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .uin-cart-toast {
+        transition: none;
+    }
+
+    .mart-cart-count.cart-count-pop {
+        animation: none;
+    }
+}

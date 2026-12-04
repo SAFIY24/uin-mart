@@ -482,7 +482,7 @@
 
     @endforelse
 
-    {{ $accounts->links() }}
+    @include('components.order-pagination', ['orders' => $accounts, 'paginationLabel' => 'rekening'])
 
 </div>
 

@@ -99,32 +99,41 @@
             <b>&rsaquo;</b>
         </a>
 
-        <a href="{{ route('seller.orders.index') }}" class="mart-side-item {{ request()->routeIs('seller.orders.*') ? 'active' : '' }}">
-            <svg class="mart-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round">
-                <rect x="3" y="5" width="18" height="15" rx="2" />
-                <path d="M3 9h18" />
-                <path d="M7 14h6" />
-                <path d="m15 15 2 2 3-3" />
-            </svg>
-            <span>Pesanan Masuk</span>
-            <b>&rsaquo;</b>
-                    @if(app()->environment('local', 'testing') && !config('services.midtrans.is_production'))
-        <a href="{{ route('seller.wallet.index') }}"
-           class="mart-side-item {{ request()->routeIs('seller.wallet.*') ? 'active' : '' }}">
+          <!-- PESANAN MASUK SELLER -->
+        <a href="{{ route('seller.orders.index') }}"
+           class="mart-side-item {{ request()->routeIs('seller.orders.*') ? 'active' : '' }}">
 
             <svg class="mart-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round">
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <rect x="3" y="5" width="18" height="15" rx="2"/>
+                <path d="M3 9h18"/>
+                <path d="M7 14h6"/>
+                <path d="m15 15 2 2 3-3"/>
+            </svg>
+
+            <span>Pesanan Masuk</span>
+            <b>&rsaquo;</b>
+        </a>
+
+        <!-- KEUANGAN SELLER -->
+        @if(app()->environment('local', 'testing') && config('services.midtrans.is_production') === false)
+
+        <a href="{{ route('seller.wallet.index') }}"
+           class="mart-side-item {{ request()->routeIs('seller.wallet.*', 'seller.bank-accounts.*', 'seller.withdrawals.*') ? 'active' : '' }}">
+
+            <svg class="mart-icon"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
 
                 <path d="M20 8V6a2 2 0 0 0-2-2H6a3 3 0 0 0 0 6h14"/>
                 <path d="M6 10h14v10H6a3 3 0 0 1-3-3V7"/>
@@ -134,8 +143,8 @@
             <span>Keuangan Seller</span>
             <b>&rsaquo;</b>
         </a>
+
         @endif
-        </a>
 
         @else
 

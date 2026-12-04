@@ -247,11 +247,28 @@ Route::middleware(['auth', 'admin'])
         | LAPORAN
         |--------------------------------------------------------------------------
         */
+        // KEUANGAN ADMIN
+Route::get('/keuangan', [
+    \App\Http\Controllers\Admin\AdminFinanceController::class,
+    'index'
+])->name('finance.index');
 
         Route::get('/laporan', [
             ReportController::class,
             'index'
         ])->name('reports.index');
+
+        // EXPORT LAPORAN CSV
+Route::get('/laporan/export-csv', [
+    ReportController::class,
+    'exportCsv'
+])->name('reports.csv');
+
+// EXPORT LAPORAN PDF
+Route::get('/laporan/export-pdf', [
+    ReportController::class,
+    'exportPdf'
+])->name('reports.pdf');
 
 
         /*
@@ -386,7 +403,7 @@ Route::middleware(['auth', 'admin'])
         ])->name('orders.update');
 
 
-        
+
         /*
         |--------------------------------------------------------------------------
         | ADMIN - KONFIRMASI PEMBAYARAN
@@ -515,7 +532,7 @@ Route::middleware(['auth'])->group(function () {
         ->whereNumber('sellerId')
         ->name('customer.orders.received');
 
-        
+
     /*
     |--------------------------------------------------------------------------
     | CUSTOMER - KONFIRMASI PRODUK ADMIN DITERIMA
@@ -592,7 +609,7 @@ Route::middleware(['auth'])->group(function () {
         [SellerOrderController::class, 'proposeSchedule']
     )->name('seller.orders.schedule.propose');
 
-    
+
       // SELLER - Konfirmasi uang telah diterima
     Route::post(
         '/toko-saya/pesanan/{order}/konfirmasi-pembayaran',

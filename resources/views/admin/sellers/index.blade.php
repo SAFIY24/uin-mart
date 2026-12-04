@@ -389,7 +389,7 @@
     </div>
 
     <div class="seller-pagination">
-        {{ $applications->links() }}
+        @include('components.order-pagination', ['orders' => $applications, 'paginationLabel' => 'pengajuan'])
     </div>
 
 </div>

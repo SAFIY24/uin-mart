@@ -371,7 +371,7 @@
         </div>
 
         <div class="um-pagination">
-            {{ $users->links() }}
+            @include('components.order-pagination', ['orders' => $users, 'paginationLabel' => 'mahasiswa'])
         </div>
 
     </div>

@@ -237,7 +237,59 @@ $discountAmount = $pricing->discountAmount($product);
             <!-- PURCHASE -->
             <div class="um-detail-purchase">
 
-                <h2>Pilih Jumlah</h2>
+@if(auth()->check() && $product->seller_id !== null && (int) $product->seller_id === (int) auth()->id())
+
+    <div style="
+        padding: 22px;
+        border: 1px solid #e8cdd0;
+        border-radius: 12px;
+        background: #fdf0f1;
+        text-align: center;
+        color: #800e19;
+    ">
+        <svg width="32"
+             height="32"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M3 9l2-6h14l2 6"/>
+            <path d="M3 9v3a3 3 0 0 0 6 0V9"/>
+            <path d="M9 9v3a3 3 0 0 0 6 0V9"/>
+            <path d="M15 9v3a3 3 0 0 0 6 0V9"/>
+            <path d="M5 15v6h14v-6"/>
+            <path d="M10 21v-5h4v5"/>
+        </svg>
+
+        <h3 style="margin: 12px 0 8px;">
+            Produk Milik Anda
+        </h3>
+
+        <p style="margin: 0; font-size: 14px;">
+            Anda tidak dapat membeli produk milik sendiri.
+        </p>
+
+        <a href="{{ route('seller.dashboard') }}"
+           style="
+               display: inline-flex;
+               margin-top: 16px;
+               padding: 10px 20px;
+               border-radius: 8px;
+               background: #800e19;
+               color: #ffffff;
+               font-weight: 600;
+               text-decoration: none;
+           ">
+            Kelola Toko Saya
+        </a>
+    </div>
+
+@else
+
+<h2>Pilih Jumlah</h2>
 
                 <form
                     method="POST"
@@ -312,7 +364,7 @@ $discountAmount = $pricing->discountAmount($product);
                     Jumlah yang dipilih digunakan untuk
                     Tambah ke Keranjang maupun Beli Sekarang.
                 </p>
-
+@endif
             </div>
 
         </section>

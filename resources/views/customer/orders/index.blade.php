@@ -141,9 +141,9 @@
             </tbody>
         </table>
 
-        <div style="margin-top:20px;">
-            {{ $orders->links() }}
-        </div>
+  <div style="margin-top:20px;">
+    @include('components.order-pagination', ['orders' => $orders])
+</div>
 
         @else
 
@@ -169,3 +169,7 @@
 </div>
 
 @endsection
+@push('styles')
+<link rel="stylesheet"
+      href="{{ asset('assets/uin-order-pagination.css') }}?v=1">
+@endpush

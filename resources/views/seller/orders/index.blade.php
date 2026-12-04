@@ -281,9 +281,9 @@
 
         </div>
 
-        <div class="so-pagination">
-            {{ $orders->links() }}
-        </div>
+ <div class="so-pagination">
+    @include('components.order-pagination', ['orders' => $orders])
+</div>
 
         @else
 
@@ -316,3 +316,7 @@
 </div>
 
 @endsection
+@push('styles')
+<link rel="stylesheet"
+      href="{{ asset('assets/uin-order-pagination.css') }}?v=1">
+@endpush

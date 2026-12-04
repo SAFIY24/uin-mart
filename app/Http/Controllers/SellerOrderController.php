@@ -208,6 +208,16 @@ class SellerOrderController extends Controller
                 ));
         });
 
+         // Respons JSON untuk pembaruan status melalui AJAX.
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => $message,
+                'status' => $to,
+                'detail_url' => route('seller.orders.show', $order),
+            ]);
+        }
+
         return redirect()
             ->route('seller.orders.show', $order)
             ->with('success', $message);
@@ -349,6 +359,15 @@ class SellerOrderController extends Controller
                 ]);
         });
 
+           // Respons JSON untuk penyimpanan jadwal melalui AJAX.
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Jadwal pengiriman berhasil disimpan.',
+                'detail_url' => route('seller.orders.show', $order),
+            ]);
+        }
+
         return redirect()
             ->route('seller.orders.show', $order)
             ->with('success', 'Jadwal pengiriman berhasil disimpan.');
@@ -369,15 +388,24 @@ class SellerOrderController extends Controller
     {
 
  // Mencegah konfirmasi pembayaran Midtrans secara manual
-if (in_array($order->payment_method, [
-    'qris',
-    'virtual_account',
-], true)) {
-    return back()->withErrors([
-        'payment' =>
-            'Pembayaran harus diverifikasi otomatis oleh Midtrans.',
-    ]);
-}
+        // Mencegah konfirmasi pembayaran Midtrans secara manual.
+        if (in_array($order->payment_method, [
+            'qris',
+            'virtual_account',
+        ], true)) {
+
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Pembayaran harus diverifikasi otomatis oleh Midtrans.',
+                ], 422);
+            }
+
+            return back()->withErrors([
+                'payment' =>
+                    'Pembayaran harus diverifikasi otomatis oleh Midtrans.',
+            ]);
+        }
         $this->ensureApprovedSeller($request);
 
         $sellerId = (int) $request->user()->id;
@@ -514,6 +542,15 @@ if (in_array($order->payment_method, [
         ->sync($currentOrder);
 }
         });
+
+           // Respons JSON untuk konfirmasi pembayaran AJAX.
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Pembayaran berhasil dikonfirmasi telah diterima.',
+                'detail_url' => route('seller.orders.show', $order),
+            ]);
+        }
 
         return redirect()
             ->route('seller.orders.show', $order)

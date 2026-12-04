@@ -235,7 +235,7 @@
         </div>
 
         <div class="ua-promo-pagination">
-            {{ $products->links() }}
+            @include('components.order-pagination', ['orders' => $products, 'paginationLabel' => 'produk'])
         </div>
 
     </div>

@@ -145,7 +145,30 @@
     <span>Pesanan Masuk</span>
     <b>&rsaquo;</b>
 </a>
+<!-- KEUANGAN SELLER -->
+@if(app()->environment('local', 'testing') && config('services.midtrans.is_production') === false)
 
+<a href="{{ route('seller.wallet.index') }}"
+   class="mart-side-item {{ request()->routeIs('seller.wallet.*', 'seller.bank-accounts.*', 'seller.withdrawals.*') ? 'active' : '' }}">
+
+    <svg class="mart-icon"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+        <path d="M20 8V6a2 2 0 0 0-2-2H6a3 3 0 0 0 0 6h14"/>
+        <path d="M6 10h14v10H6a3 3 0 0 1-3-3V7"/>
+        <path d="M20 12h-4a2 2 0 0 0 0 4h4"/>
+    </svg>
+
+    <span>Keuangan Seller</span>
+    <b>&rsaquo;</b>
+</a>
+
+@endif
         @else
             <a href="{{ route('seller.register') }}" class="mart-side-item">
                 <svg class="mart-icon">
@@ -391,76 +414,109 @@
                             </span>
 
                             <!-- NÚT MUA HÀNG -->
-                            <div class="mart-product-actions">
+ <div class="mart-product-actions">
 
-                                <!-- THÊM VÀO GIỎ -->
-                                <form method="POST"
-                                      action="{{ route('cart.add') }}">
+    @if(auth()->check() && $product->seller_id !== null && (int) $product->seller_id === (int) auth()->id())
 
-                                    @csrf
+        <!-- Produk milik penjual sendiri -->
+        <div style="
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            min-height: 44px;
+            padding: 10px;
+            border: 1px solid #e8cdd0;
+            border-radius: 9px;
+            background: #fdf0f1;
+            color: #800e19;
+            font-size: 13px;
+            font-weight: 600;
+        ">
+            <svg class="mart-icon"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
 
-                                    <input type="hidden"
-                                           name="product_id"
-                                           value="{{ $product->id }}">
+                <path d="M3 9l2-6h14l2 6"/>
+                <path d="M3 9v3a3 3 0 0 0 6 0V9"/>
+                <path d="M9 9v3a3 3 0 0 0 6 0V9"/>
+                <path d="M15 9v3a3 3 0 0 0 6 0V9"/>
+                <path d="M5 15v6h14v-6"/>
+                <path d="M10 21v-5h4v5"/>
+            </svg>
 
-                                    <input type="hidden"
-                                           name="quantity"
-                                           value="1">
+            <span>Produk Milik Anda</span>
+        </div>
 
-                                    <button
-                                        class="mart-add-button"
-                                        type="submit"
-                                        title="Tambah ke keranjang"
-                                        aria-label="Tambah {{ $product->name }} ke keranjang"
-                                        @disabled($product->stock < 1)
-                                    >
-                                        <svg class="mart-icon">
-                                            <use href="#mart-cart"/>
-                                        </svg>
+    @else
 
-                                        <span>Keranjang</span>
-                                    </button>
+        <!-- Tambah ke keranjang -->
+        <form method="POST" action="{{ route('cart.add') }}">
+            @csrf
 
-                                </form>
+            <input type="hidden"
+                   name="product_id"
+                   value="{{ $product->id }}">
 
-                                <!-- MUA NGAY -->
-                                @auth
+            <input type="hidden"
+                   name="quantity"
+                   value="1">
 
-                                    <form method="POST"
-                                          action="{{ route('checkout.buy') }}">
+            <button
+                class="mart-add-button"
+                type="submit"
+                title="Tambah ke keranjang"
+                aria-label="Tambah {{ $product->name }} ke keranjang"
+                @disabled($product->stock < 1)
+            >
+                <svg class="mart-icon">
+                    <use href="#mart-cart"/>
+                </svg>
 
-                                        @csrf
+                <span>Keranjang</span>
+            </button>
+        </form>
 
-                                        <input type="hidden"
-                                               name="product_id"
-                                               value="{{ $product->id }}">
+        <!-- Beli sekarang -->
+        @auth
 
-                                        <input type="hidden"
-                                               name="quantity"
-                                               value="1">
+            <form method="POST" action="{{ route('checkout.buy') }}">
+                @csrf
 
-                                        <button
-                                            type="submit"
-                                            class="mart-buy-button"
-                                            @disabled($product->stock < 1)
-                                        >
-                                            Beli
-                                        </button>
+                <input type="hidden"
+                       name="product_id"
+                       value="{{ $product->id }}">
 
-                                    </form>
+                <input type="hidden"
+                       name="quantity"
+                       value="1">
 
-                                @else
+                <button
+                    type="submit"
+                    class="mart-buy-button"
+                    @disabled($product->stock < 1)
+                >
+                    Beli
+                </button>
+            </form>
 
-                                    <a
-                                        href="{{ $product->stock > 0 ? route('login') : '#' }}"
-                                        class="mart-buy-button {{ $product->stock < 1 ? 'is-disabled' : '' }}"
-                                    >
-                                        Beli
-                                    </a>
+        @else
 
-                                @endauth
+            <a href="{{ $product->stock > 0 ? route('login') : '#' }}"
+               class="mart-buy-button {{ $product->stock < 1 ? 'is-disabled' : '' }}">
+                Beli
+            </a>
 
-                            </div>
+        @endauth
+
+    @endif
+
+</div>
 
                         </div>
 

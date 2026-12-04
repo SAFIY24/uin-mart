@@ -301,7 +301,7 @@
     </div>
 
     <div style="margin-top:20px;">
-        {{ $orders->links() }}
+        @include('components.order-pagination', ['orders' => $orders, 'paginationLabel' => 'pesanan'])
     </div>
 
 </section>

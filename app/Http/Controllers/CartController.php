@@ -45,11 +45,28 @@ class CartController extends Controller
 
     public static function items(Request $request)
     {
-        $cart = $request->session()->get('cart', []);
+   $cart = $request->session()->get('cart', []);
 
-        if (empty($cart)) {
-            return collect();
-        }
+// Hapus produk milik sendiri dari keranjang.
+if ($request->user() && !empty($cart)) {
+
+    $ownProductIds = Product::query()
+        ->whereIn('id', array_keys($cart))
+        ->where('seller_id', $request->user()->id)
+        ->pluck('id');
+
+    foreach ($ownProductIds as $productId) {
+        unset($cart[$productId]);
+    }
+
+    if ($ownProductIds->isNotEmpty()) {
+        $request->session()->put('cart', $cart);
+    }
+}
+
+if (empty($cart)) {
+    return collect();
+}
 
         $pricing = app(ProductPricing::class);
 
@@ -113,6 +130,7 @@ class CartController extends Controller
     |--------------------------------------------------------------------------
     */
 
+
     public function add(Request $request)
     {
         $data = $request->validate([
@@ -122,7 +140,25 @@ class CartController extends Controller
 
         $product = Product::findOrFail($data['product_id']);
 
-        // Produk harus aktif, disetujui, dan penjual masih diizinkan.
+        // Mencegah pembelian produk milik sendiri.
+        if (
+            $request->user() &&
+            $product->seller_id !== null &&
+            (int) $product->seller_id === (int) $request->user()->id
+        ) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Anda tidak dapat membeli produk milik sendiri.',
+                ], 422);
+            }
+
+            return back()->withErrors([
+                'product_id' => 'Anda tidak dapat membeli produk milik sendiri.',
+            ]);
+        }
+
+        // Memeriksa ketersediaan produk.
         abort_unless(self::isAvailable($product), 404);
 
         $cart = $request->session()->get('cart', []);
@@ -130,20 +166,43 @@ class CartController extends Controller
         $newQuantity = (int) ($cart[$product->id] ?? 0)
             + (int) $data['quantity'];
 
+        // Memeriksa jumlah stok.
         if ($newQuantity > $product->stock) {
+
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Stok tidak mencukupi.',
+                ], 422);
+            }
+
             return back()->withErrors([
                 'stock' => 'Stok tidak mencukupi.',
             ]);
         }
 
+        // Menyimpan produk ke keranjang.
         $cart[$product->id] = $newQuantity;
 
         $request->session()->put('cart', $cart);
 
-        return redirect()
-            ->route('cart.index')
-            ->with('success', 'Produk ditambahkan ke keranjang.');
+        // Respons JSON untuk AJAX.
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Produk berhasil ditambahkan ke keranjang.',
+                'cart_count' => array_sum($cart),
+            ]);
+        }
+
+        // Respons untuk permintaan biasa.
+        return back()->with(
+            'success',
+            'Produk berhasil ditambahkan ke keranjang.'
+        );
     }
+
+
 
     /*
     |--------------------------------------------------------------------------
@@ -171,7 +230,18 @@ class CartController extends Controller
                 continue;
             }
 
-            $product = Product::find($id);
+           $product = Product::find($id);
+
+// Mencegah perubahan jumlah produk milik sendiri.
+if (
+    $product &&
+    $product->seller_id !== null &&
+    (int) $product->seller_id === (int) $request->user()->id
+) {
+    return back()->withErrors([
+        'product_id' => 'Anda tidak dapat membeli produk milik sendiri.',
+    ]);
+}
 
             if (
                 !$product ||

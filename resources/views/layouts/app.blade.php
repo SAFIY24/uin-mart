@@ -30,9 +30,13 @@
       href="{{ asset('assets/uin-smooth.css') }}?v=1">
 
 @stack('styles')
+
+<link rel="stylesheet"
+      href="{{ asset('assets/uin-cart-ajax.css') }}?v=1">
+
 </head>
 
-<body class="mart-body">
+<body class="mart-body" data-cart-add-url="{{ route('cart.add') }}">
 
     <!-- HEADER WEBSITE -->
     <header class="mart-header">
@@ -207,6 +211,8 @@
             });
         });
     </script>
+
+<script src="{{ asset('assets/uin-cart-ajax.js') }}?v=1" defer></script>
 
 
     <!-- GLOBAL HEADER SCROLL -->

@@ -129,9 +129,28 @@ class AdminController extends Controller
     |--------------------------------------------------------------------------
     */
 
+
     public function products(Request $request)
     {
-        $products = Product::with(['category', 'discount'])
+        // Filter berdasarkan pemilik produk.
+        $owner = $request->query('owner', 'all');
+
+        if (!in_array($owner, ['admin', 'seller', 'all'], true)) {
+            $owner = 'all';
+        }
+
+        // Query dasar berdasarkan pemilik produk.
+        $baseQuery = Product::query();
+
+        if ($owner === 'admin') {
+            $baseQuery->whereNull('seller_id');
+        } elseif ($owner === 'seller') {
+            $baseQuery->whereNotNull('seller_id');
+        }
+
+        // Daftar produk dengan pencarian.
+        $products = (clone $baseQuery)
+            ->with(['category', 'discount'])
             ->when($request->filled('q'), function ($query) use ($request) {
                 $query->where(
                     'name',
@@ -143,14 +162,45 @@ class AdminController extends Controller
             ->paginate(15)
             ->withQueryString();
 
+        // Statistik sesuai pemilik produk.
         $stats = [
-            'products' => Product::count(),
-            'active' => Product::where('status', 'active')->count(),
-            'low' => Product::where('stock', '<', 5)->count(),
+            'products' => (clone $baseQuery)->count(),
+
+            'active' => (clone $baseQuery)
+                ->where('status', 'active')
+                ->count(),
+
+            'low' => (clone $baseQuery)
+                ->where('stock', '<', 5)
+                ->count(),
         ];
 
-        return view('admin.products', compact('products', 'stats'));
+        // Jumlah produk untuk masing-masing kategori pemilik.
+        $ownerCounts = [
+            'all' => Product::count(),
+
+            'admin' => Product::whereNull('seller_id')
+                ->count(),
+
+            'seller' => Product::whereNotNull('seller_id')
+                ->count(),
+        ];
+
+        $pageTitle = match ($owner) {
+            'admin' => 'Produk Admin',
+            'seller' => 'Produk Seller',
+            default => 'Manajemen Produk',
+        };
+
+        return view('admin.products', compact(
+            'products',
+            'stats',
+            'owner',
+            'ownerCounts',
+            'pageTitle'
+        ));
     }
+
 
     /*
     |--------------------------------------------------------------------------
@@ -481,17 +531,96 @@ class AdminController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    public function orders()
-    {
-        $orders = Order::with('items')
-            ->latest('id')
-            ->paginate(15);
 
-        return view(
-            'admin.orders',
-            compact('orders')
-        );
+    public function orders(Request $request)
+    {
+        // Filter berdasarkan pemilik produk.
+        $owner = $request->query('owner', 'all');
+
+        if (!in_array($owner, ['all', 'admin', 'seller'], true)) {
+            $owner = 'all';
+        }
+
+        $baseQuery = Order::query();
+
+        if ($owner === 'admin') {
+            $baseQuery->whereHas('items', function ($query) {
+                $query->whereNull('seller_id');
+            });
+        }
+
+        if ($owner === 'seller') {
+            $baseQuery->whereHas('items', function ($query) {
+                $query->whereNotNull('seller_id');
+            });
+        }
+
+        // Statistik seluruh pesanan sesuai kategori.
+        $stats = [
+            'total' => (clone $baseQuery)->count(),
+
+            'pending' => (clone $baseQuery)
+                ->where('order_status', 'pending')
+                ->count(),
+
+            'processing' => (clone $baseQuery)
+                ->whereIn('order_status', [
+                    'processing',
+                    'shipped'
+                ])
+                ->count(),
+
+            'completed' => (clone $baseQuery)
+                ->where('order_status', 'completed')
+                ->count(),
+        ];
+
+        // Jumlah pesanan berdasarkan kategori.
+        $ownerCounts = [
+            'all' => Order::count(),
+
+            'admin' => Order::whereHas('items', function ($query) {
+                $query->whereNull('seller_id');
+            })->count(),
+
+            'seller' => Order::whereHas('items', function ($query) {
+                $query->whereNotNull('seller_id');
+            })->count(),
+        ];
+
+        // Pencarian dan pagination.
+        $orders = (clone $baseQuery)
+            ->with('items')
+            ->when($request->filled('q'), function ($query) use ($request) {
+
+                $keyword = $request->input('q');
+
+                $query->where(function ($subQuery) use ($keyword) {
+                    $subQuery
+                        ->where('order_number', 'like', '%' . $keyword . '%')
+                        ->orWhere('customer_name', 'like', '%' . $keyword . '%');
+                });
+
+            })
+            ->latest('id')
+            ->paginate(15)
+            ->withQueryString();
+
+        $pageTitle = match ($owner) {
+            'admin' => 'Pesanan Admin',
+            'seller' => 'Pesanan Seller',
+            default => 'Manajemen Pesanan',
+        };
+
+        return view('admin.orders', compact(
+            'orders',
+            'stats',
+            'owner',
+            'ownerCounts',
+            'pageTitle'
+        ));
     }
+
 
     /*
     |--------------------------------------------------------------------------

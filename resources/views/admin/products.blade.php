@@ -1,7 +1,7 @@
 
 @extends('layouts.admin')
 
-@section('title', 'Manajemen Produk · UIN Mart')
+@section('title', $pageTitle . ' · UIN Mart')
 
 @section('admin_content')
 
@@ -13,10 +13,11 @@
     $pricing = app(\App\Services\ProductPricing::class);
 @endphp
 
+<div id="uinAdminProductsPage">
 <div class="ua-main-top">
     <div>
         <p class="ua-eyebrow">ADMIN / PRODUK</p>
-        <h1>Manajemen Produk</h1>
+        <h1>{{ $pageTitle }}</h1>
         <p class="ua-subtitle">
             Kelola katalog, harga, diskon, stok,
             dan status produk UIN Mart.
@@ -31,14 +32,72 @@
             % Atur Diskon
         </a>
 
-        <a
-            class="ua-btn ua-btn-primary"
-            href="{{ route('admin.products.create') }}"
-        >
-            + Tambah Produk
-        </a>
+  @if($owner !== 'seller')
+    <a
+        class="ua-btn ua-btn-primary"
+        href="{{ route('admin.products.create') }}"
+    >
+        + Tambah Produk
+    </a>
+@endif
     </div>
 </div>
+
+
+<div style="
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:22px;
+">
+
+    @foreach([
+        'all' => 'Semua Produk',
+        'admin' => 'Produk Admin',
+        'seller' => 'Produk Seller'
+    ] as $key => $label)
+
+        <a
+        data-product-ajax="true"
+            href="{{ route('admin.products.index', [
+                'owner' => $key
+            ]) }}"
+            class="ua-btn {{ $owner === $key
+                ? 'ua-btn-primary'
+                : 'ua-btn-light' }}"
+            @if($owner === $key)
+                aria-current="page"
+            @endif
+            style="gap:8px;"
+        >
+            {{ $label }}
+
+            <span style="
+                display:inline-flex;
+                align-items:center;
+                justify-content:center;
+                min-width:24px;
+                height:24px;
+                padding:0 7px;
+                border-radius:20px;
+                font-size:12px;
+                background:{{ $owner === $key
+                    ? 'rgba(255,255,255,.18)'
+                    : '#f8e9eb' }};
+                color:{{ $owner === $key
+                    ? '#fff'
+                    : '#800e19' }};
+            ">
+                {{ $ownerCounts[$key] }}
+            </span>
+
+        </a>
+
+    @endforeach
+
+</div>
+
 
 <section class="ua-stat-grid">
     <article class="ua-stat">
@@ -87,6 +146,7 @@
         action="{{ route('admin.products.index') }}"
         class="ua-search-form"
     >
+      <input type="hidden" name="owner" value="{{ $owner }}">
         <input
             type="search"
             name="q"
@@ -98,9 +158,12 @@
         <button type="submit">Cari Produk</button>
 
         @if(request()->filled('q'))
-            <a href="{{ route('admin.products.index') }}">
-                Reset
-            </a>
+ <a
+    data-product-ajax="true"
+    href="{{ route('admin.products.index', ['owner' => $owner]) }}"
+>
+    Reset
+</a>
         @endif
     </form>
 
@@ -135,7 +198,13 @@
                     <tr>
                         <td>
                             <strong>{{ $product->name }}</strong>
-                            <small>#{{ $product->id }}</small>
+                           <small>#{{ $product->id }}</small>
+
+<small style="display:block;margin-top:5px;font-weight:600;color:{{ $product->seller_id === null ? '#800e19' : '#2563a0' }};">
+    {{ $product->seller_id === null
+        ? 'UIN Mart Official'
+        : 'Seller #' . $product->seller_id }}
+</small>
                         </td>
 
                         <td>
@@ -245,10 +314,12 @@
     </div>
 
     <div class="ua-pagination">
-        {{ $products->links() }}
+        @include('components.order-pagination', ['orders' => $products, 'paginationLabel' => 'produk'])
     </div>
 
 </section>
+
+</div>
 
 <style>
 /* ======================================
@@ -336,3 +407,6 @@
 </style>
 
 @endsection
+@push('scripts')
+<script src="{{ asset('assets/uin-admin-products-ajax.js') }}?v=1" defer></script>
+@endpush
