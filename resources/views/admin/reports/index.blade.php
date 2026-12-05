@@ -471,8 +471,8 @@
             <small>Sesuai filter tanggal</small>
         </div>
 
-        <div class="lr-card">
-            <span>Nilai Pesanan Lunas</span>
+     <div class="lr-card lr-card-revenue">
+    <span>Nilai Pesanan Lunas</span>
             <strong>Rp {{ number_format($totalRevenue, 0, ',', '.') }}</strong>
             <small>Pesanan dengan pembayaran paid</small>
         </div>
@@ -545,7 +545,7 @@
             Filter tanggal hanya berlaku untuk statistik pesanan dan penjualan
             di bagian atas.
         </div>
-
+ 
     </section>
 
 @elseif($tab === 'sales')
@@ -1079,9 +1079,5 @@
 @endsection
 
 
-@push('scripts')
-<script
-    src="{{ asset('assets/uin-admin-reports-ajax.js') }}?v=2"
-    defer
-></script>
-@endpush
+
+

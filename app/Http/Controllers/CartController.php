@@ -194,76 +194,122 @@ public function add(Request $request)
     |--------------------------------------------------------------------------
     */
 
-    public function update(Request $request)
-    {
-        $data = $request->validate([
-            'quantities' => 'required|array',
-            'quantities.*' => 'required|integer|min:0|max:999',
-        ]);
-
-        $cart = CartService::get($request);
-$originalCart = $cart;
-
-        foreach ($data['quantities'] as $id => $quantity) {
-
-            if (!array_key_exists($id, $cart)) {
-                continue;
-            }
-
-            if ((int) $quantity === 0) {
-                unset($cart[$id]);
-                continue;
-            }
-
-           $product = Product::find($id);
-
-// Mencegah perubahan jumlah produk milik sendiri.
-if (
-    $product &&
-    $product->seller_id !== null &&
-    (int) $product->seller_id === (int) $request->user()->id
-) {
-    return back()->withErrors([
-        'product_id' => 'Anda tidak dapat membeli produk milik sendiri.',
+public function update(Request $request)
+{
+    $data = $request->validate([
+        'quantities' => 'required|array',
+        'quantities.*' => 'required|integer|min:0|max:999',
     ]);
-}
 
-            if (
-                !$product ||
-                !self::isAvailable($product) ||
-                $product->stock < (int) $quantity
-            ) {
-                return back()->withErrors([
-                    'stock' => 'Produk tidak tersedia atau stok tidak mencukupi.',
-                ]);
-            }
+    $cart = CartService::get($request);
+    $originalCart = $cart;
 
-            $cart[$id] = (int) $quantity;
+    foreach ($data['quantities'] as $id => $quantity) {
+
+        if (!array_key_exists($id, $cart)) {
+            continue;
         }
 
-        CartService::saveChanges($request, $originalCart, $cart);
+        if ((int) $quantity === 0) {
+            unset($cart[$id]);
+            continue;
+        }
 
-        return back()->with(
-            'success',
-            'Keranjang diperbarui.'
-        );
+        $product = Product::find($id);
+
+        // Mencegah pembelian produk milik sendiri.
+        if (
+            $product &&
+            $product->seller_id !== null &&
+            (int) $product->seller_id === (int) $request->user()->id
+        ) {
+            $message = 'Anda tidak dapat membeli produk milik sendiri.';
+
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $message,
+                ], 422);
+            }
+
+            return back()->withErrors([
+                'product_id' => $message,
+            ]);
+        }
+
+        // Memeriksa ketersediaan dan stok produk.
+        if (
+            !$product ||
+            !self::isAvailable($product) ||
+            $product->stock < (int) $quantity
+        ) {
+            $message = 'Produk tidak tersedia atau stok tidak mencukupi.';
+
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $message,
+                ], 422);
+            }
+
+            return back()->withErrors([
+                'stock' => $message,
+            ]);
+        }
+
+        $cart[$id] = (int) $quantity;
     }
 
+    CartService::saveChanges(
+        $request,
+        $originalCart,
+        $cart
+    );
+
+    // Respons untuk AJAX.
+    if ($request->expectsJson()) {
+        return response()->json([
+            'success' => true,
+            'message' => 'Keranjang berhasil diperbarui.',
+            'cart_count' => CartService::count($request),
+            'cart_url' => route('cart.index'),
+        ]);
+    }
+
+    return back()->with(
+        'success',
+        'Keranjang diperbarui.'
+    );
+}
     /*
     |--------------------------------------------------------------------------
     | REMOVE FROM CART
     |--------------------------------------------------------------------------
     */
 
-    public function remove(Request $request, Product $product)
-    {
-        $cart = CartService::get($request);
-$originalCart = $cart;
+ public function remove(Request $request, Product $product)
+{
+    $cart = CartService::get($request);
+    $originalCart = $cart;
 
-        unset($cart[$product->id]);
+    unset($cart[$product->id]);
 
-        CartService::saveChanges($request, $originalCart, $cart);
+    CartService::saveChanges(
+        $request,
+        $originalCart,
+        $cart
+    );
 
-        return back();
+    // Respons untuk AJAX.
+    if ($request->expectsJson()) {
+        return response()->json([
+            'success' => true,
+            'message' => 'Produk berhasil dihapus dari keranjang.',
+            'cart_count' => CartService::count($request),
+            'cart_url' => route('cart.index'),
+        ]);
     }
+
+    return back();
+}
 }

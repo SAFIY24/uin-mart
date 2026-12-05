@@ -216,7 +216,7 @@ class ReportController extends Controller
         );
     }
 
-
+    
 
     // Menampilkan halaman laporan.
     public function index(Request $request)
@@ -479,3 +479,4 @@ class ReportController extends Controller
             ->header('Cache-Control', 'private, no-store');
     }
 }
+

@@ -131,10 +131,17 @@ class SellerBankAccountController extends Controller
 
         }, 3);
 
-        return back()->with(
-            'success',
-            'Rekening seller berhasil diverifikasi.'
-        );
+if ($request->expectsJson()) {
+    return response()->json([
+        'success' => true,
+        'message' => 'Rekening seller berhasil diverifikasi.',
+    ]);
+}
+
+return back()->with(
+    'success',
+    'Rekening seller berhasil diverifikasi.'
+);
     }
 
     // Menolak rekening seller
@@ -190,9 +197,16 @@ class SellerBankAccountController extends Controller
 
         }, 3);
 
-        return back()->with(
-            'success',
-            'Rekening seller berhasil ditolak.'
-        );
+if ($request->expectsJson()) {
+    return response()->json([
+        'success' => true,
+        'message' => 'Rekening seller berhasil ditolak.',
+    ]);
+}
+
+return back()->with(
+    'success',
+    'Rekening seller berhasil ditolak.'
+);
     }
 }

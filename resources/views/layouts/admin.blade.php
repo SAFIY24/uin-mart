@@ -20,6 +20,11 @@
       href="{{ asset('assets/uin-smooth.css') }}?v=1">
 
 @stack('styles')
+
+<!-- CSS RESPONSIVE ADMIN -->
+<link rel="stylesheet"
+      href="{{ asset('assets/uin-admin-responsive.css') }}?v=21">
+@vite('resources/js/admin.js')
 </head>
 
 <body class="ua-admin-body">
@@ -27,7 +32,41 @@
 <div class="ua-shell">
 
     <!-- SIDEBAR ADMIN -->
-    <aside class="ua-sidebar" aria-label="Menu Admin">
+    <button type="button"
+        class="ua-mobile-menu-toggle"
+        id="uaMobileMenuToggle"
+        aria-expanded="false"
+        aria-controls="uaAdminSidebar">
+
+    <svg width="21" height="21"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+
+    <span>Menu Administrator</span>
+
+    <svg class="ua-mobile-chevron"
+         width="17" height="17"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+        <path d="m6 9 6 6 6-6"/>
+    </svg>
+
+</button>
+
+<aside class="ua-sidebar"
+       id="uaAdminSidebar"
+       aria-label="Menu Admin">
 
         <a class="ua-side-heading"
            href="{{ route('admin.index') }}"
@@ -60,7 +99,7 @@
                 <span>Dashboard</span>
             </a>
 
-
+ 
 <!-- MANAJEMEN PRODUK -->
 <a
     class="ua-nav-item {{ request()->routeIs('admin.products.*') ? 'active' : '' }}"
@@ -96,7 +135,7 @@
     <span>Persetujuan Produk</span>
 </a>
 
-
+ 
 <!-- MANAJEMEN MAHASISWA -->
 <a
     class="ua-nav-item {{ request()->routeIs('admin.users.*') ? 'active' : '' }}"
@@ -107,7 +146,7 @@
 </a>
 
             <!-- DISKON & PROMOSI -->
-
+            
 <a
     class="ua-nav-item {{ request()->routeIs('admin.promotions.*') ? 'active' : '' }}"
     href="{{ route('admin.promotions.index') }}"
@@ -175,7 +214,7 @@
 </a>
 
 @endif
-
+  
 <!-- PENCAIRAN DANA SELLER -->
 @if(app()->environment('local', 'testing') && config('services.midtrans.is_production') === false)
 
@@ -217,7 +256,7 @@
     <span>Laporan</span>
 </a>
 
-
+</nav>
         <!-- SIDEBAR FOOTER -->
         <div class="ua-side-bottom">
 
@@ -269,7 +308,7 @@
         </header>
 
         <!-- NỘI DUNG TRANG ADMIN -->
-        <main class="ua-main">
+        <main class="ua-main" id="uinAdminMain">
 
             @if(session('success'))
                 <div class="ua-alert ua-alert-success" role="status">
@@ -301,6 +340,19 @@
 </div>
 
 @stack('scripts')
+
+<script src="{{ asset('assets/uin-admin-responsive.js') }}?v=1"
+        defer></script>
+
+        <script
+    src="{{ asset('assets/uin-admin-bank-accounts-ajax.js') }}?v=2"
+    defer
+></script>
+
+<script
+    src="{{ asset('assets/uin-admin-withdrawals-ajax.js') }}?v=2"
+    defer
+></script>
 
 </body>
 </html>

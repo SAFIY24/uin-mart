@@ -630,7 +630,7 @@
 
                 <!-- ACTION -->
 
-                <div class="um-checkout-actions">
+                <div class="um-checkout-actions uin-checkout-desktop-actions">
 
                     <a
 
@@ -904,13 +904,26 @@
 
             </p>
 
-            <div class="um-checkout-safe">
+ <!-- Tombol checkout khusus mobile -->
+<div class="uin-checkout-mobile-actions">
 
-                ✓ Pesanan diproses melalui UIN Mart
+    <button
+        type="submit"
+        form="checkoutOrderForm"
+        class="um-checkout-submit">
 
-            </div>
+        Buat Pesanan &rarr;
 
-        </aside>
+    </button>
+
+    <a href="{{ $backUrl }}"
+       class="um-checkout-back">
+
+        &larr; Kembali
+
+    </a>
+
+</div>
 
     </div>
 
@@ -986,6 +999,66 @@ document.addEventListener('DOMContentLoaded', function () {
     updatePaymentFields();
 
 })();
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const form = document.getElementById('checkoutOrderForm');
+
+    if (!form) return;
+
+    let isSubmitting = false;
+
+    const buttons = document.querySelectorAll(
+        '.um-checkout-submit'
+    );
+
+    const originalLabels = Array.from(
+        buttons,
+        button => button.innerHTML
+    );
+
+    form.addEventListener('submit', function (event) {
+
+        if (event.defaultPrevented) return;
+
+        if (isSubmitting) {
+            event.preventDefault();
+            return;
+        }
+
+        isSubmitting = true;
+
+        buttons.forEach(function (button) {
+
+            button.disabled = true;
+
+            button.textContent = 'Memproses Pesanan...';
+
+            button.setAttribute('aria-busy', 'true');
+
+        });
+
+    });
+
+    window.addEventListener('pageshow', function () {
+
+        isSubmitting = false;
+
+        buttons.forEach(function (button, index) {
+
+            button.disabled = false;
+
+            button.innerHTML = originalLabels[index];
+
+            button.removeAttribute('aria-busy');
+
+        });
+
+    });
+
+});
 </script>
 
 @endsection

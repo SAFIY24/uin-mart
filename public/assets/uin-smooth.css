@@ -10,7 +10,6 @@ html {
     margin: 0;
     padding: 0;
 }
-}
 
 /* Menjaga header tetap stabil */
 body.mart-body .mart-header {
@@ -118,4 +117,33 @@ body.mart-body .mart-header {
 /* Warna latar belakang scrollbar */
 html {
     scrollbar-color: #a6a6a6 #f5f6f8;
+}
+/* =========================================================
+   SWUP - SMOOTH NAVIGATION
+   ========================================================= */
+
+html.is-changing .uin-navigation-content {
+    transition: opacity 100ms ease;
+}
+
+html.is-animating .uin-navigation-content {
+    opacity: 0.85;
+}
+
+html.is-changing .mart-header,
+html.is-changing .mart-sidebar {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html.is-changing .uin-navigation-content {
+        transition: none !important;
+    }
+
+    html.is-animating .uin-navigation-content {
+        opacity: 1 !important;
+    }
 }

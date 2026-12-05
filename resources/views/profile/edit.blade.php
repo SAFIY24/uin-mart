@@ -31,6 +31,71 @@
     .profile-btn-primary{background:var(--pf-maroon);color:#fff}
     .profile-btn-outline{background:#fff;color:var(--pf-maroon)}
     @media(max-width:800px){.profile-grid,.profile-row{grid-template-columns:1fr}}
+
+    /* FIX PASSWORD TOGGLE - PC & MOBILE */
+
+.profile-page .uin-profile-password {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+}
+
+.profile-page .uin-profile-password > input {
+    width: 100% !important;
+    height: 48px !important;
+    padding: 12px 48px 12px 14px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.profile-page .uin-profile-password
+> .uin-profile-password-toggle {
+    position: absolute !important;
+    top: 50% !important;
+    right: 4px !important;
+    left: auto !important;
+    bottom: auto !important;
+
+    transform: translateY(-50%) !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+
+    color: #777 !important;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.profile-page .uin-profile-password-toggle svg {
+    width: 20px !important;
+    height: 20px !important;
+    display: block !important;
+}
+
+.profile-page .uin-profile-password-toggle:hover {
+    color: #800e19 !important;
+}
+
+.profile-page .uin-profile-password-toggle
+[aria-hidden="true"] {
+    pointer-events: none;
+}
+
+.profile-page
+.uin-profile-password-toggle[aria-pressed="true"]
+.uin-eye-slash {
+    display: none !important;
+}
 </style>
 @endpush
 
@@ -69,9 +134,10 @@
         <div>
 
             {{-- FORM DATA PRIBADI --}}
-            <form class="profile-card"
-                  method="POST"
-                  action="{{ route('profile.update') }}">
+   <form class="profile-card"
+      id="uinProfileForm"
+      method="POST"
+      action="{{ route('profile.update') }}">
                 @csrf
                 @method('PUT')
 
@@ -119,8 +185,11 @@
                 </div>
 
                 <div class="profile-actions">
-                    <a class="profile-btn profile-btn-outline"
-                       href="{{ route('profile.edit') }}">Batal</a>
+           <button type="button"
+        id="uinProfileReset"
+        class="profile-btn profile-btn-outline">
+    Batal
+</button>
                     <button class="profile-btn profile-btn-primary" type="submit">
                         Simpan Perubahan
                     </button>
@@ -128,9 +197,10 @@
             </form>
 
             {{-- FORM UBAH KATA SANDI --}}
-            <form class="profile-card"
-                  method="POST"
-                  action="{{ route('profile.password') }}">
+ <form class="profile-card"
+      id="uinPasswordForm"
+      method="POST"
+      action="{{ route('profile.password') }}">
                 @csrf
                 @method('PUT')
 
@@ -139,9 +209,32 @@
                 <div class="profile-row">
                     <div class="profile-field">
                         <label for="current_password">Kata Sandi Lama</label>
-                        <input id="current_password" type="password" name="current_password"
-                               placeholder="Masukkan kata sandi lama"
-                               class="@error('current_password', 'password') is-invalid @enderror">
+                     <div class="uin-profile-password">
+    <input id="current_password"
+           type="password"
+           name="current_password"
+           autocomplete="current-password"
+           placeholder="Masukkan kata sandi lama"
+           class="@error('current_password', 'password') is-invalid @enderror">
+
+    <button type="button"
+            class="uin-profile-password-toggle"
+            data-target="current_password"
+            aria-label="Tampilkan kata sandi"
+            aria-pressed="false">
+
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path class="uin-eye-slash" d="M3 3l18 18"/>
+        </svg>
+
+    </button>
+</div>
                         @error('current_password', 'password')
                             <div class="profile-error">{{ $message }}</div>
                         @enderror
@@ -149,15 +242,83 @@
 
                     <div class="profile-field">
                         <label for="password">Kata Sandi Baru</label>
-                        <input id="password" type="password" name="password"
-                               placeholder="Minimal 8 karakter"
-                               class="@error('password', 'password') is-invalid @enderror">
+                 <div class="uin-profile-password">
+    <input id="password"
+           type="password"
+           name="password"
+           autocomplete="new-password"
+           placeholder="Minimal 8 karakter"
+           class="@error('password', 'password') is-invalid @enderror">
+
+    <button type="button"
+            class="uin-profile-password-toggle"
+            data-target="password"
+            aria-label="Tampilkan kata sandi"
+            aria-pressed="false">
+
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path class="uin-eye-slash" d="M3 3l18 18"/>
+        </svg>
+
+    </button>
+</div>
                         @error('password', 'password')
                             <div class="profile-error">{{ $message }}</div>
                         @enderror
                     </div>
                 </div>
+<div class="profile-field">
 
+    <label for="password_confirmation">
+        Konfirmasi Kata Sandi Baru
+    </label>
+
+    <div class="uin-profile-password">
+
+        <input id="password_confirmation"
+               type="password"
+               name="password_confirmation"
+               autocomplete="new-password"
+               placeholder="Ulangi kata sandi baru">
+
+        <button type="button"
+                class="uin-profile-password-toggle"
+                data-target="password_confirmation"
+                aria-label="Tampilkan kata sandi"
+                aria-pressed="false">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+
+                <circle cx="12" cy="12" r="3"/>
+
+                <path class="uin-eye-slash"
+                      d="M3 3l18 18"/>
+
+            </svg>
+
+        </button>
+
+    </div>
+
+    <div class="profile-hint">
+        Masukkan kembali kata sandi baru Anda.
+    </div>
+
+</div>
                 <div class="profile-actions">
                     <button class="profile-btn profile-btn-outline" type="submit">
                         Perbarui Kata Sandi
@@ -168,4 +329,43 @@
         </div>
     </div>
 </div>
+<script>
+document.addEventListener('click', function (event) {
+
+    const button = event.target.closest(
+        '.uin-profile-password-toggle'
+    );
+
+    if (!button) return;
+
+    const input = document.getElementById(
+        button.dataset.target
+    );
+
+    if (!input) return;
+
+    const showPassword = input.type === 'password';
+
+    input.type = showPassword
+        ? 'text'
+        : 'password';
+
+    button.setAttribute(
+        'aria-pressed',
+        String(showPassword)
+    );
+
+    button.setAttribute(
+        'aria-label',
+        showPassword
+            ? 'Sembunyikan kata sandi'
+            : 'Tampilkan kata sandi'
+    );
+
+});
+</script>
+
+<script src="{{ asset('assets/uin-profile-ajax.js') }}?v=1"
+        defer></script>
+
 @endsection

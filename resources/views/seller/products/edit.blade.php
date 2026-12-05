@@ -508,4 +508,7 @@
     </div>
 </div>
 
+<script src="{{ asset('assets/uin-seller-product.js') }}?v=1"
+        defer></script>
+
 @endsection

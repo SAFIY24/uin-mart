@@ -343,18 +343,21 @@
                                 @endif
                             </td>
 
-                            <td>
+                                                      <td>
                                 {{ $user->created_at?->format('d/m/Y') ?? '-' }}
                             </td>
+
+                            <td>
+                                <a
+                                    href="{{ route('admin.users.show', $user) }}"
+                                    class="um-detail-link"
+                                    style="color:#800e19;font-weight:700;text-decoration:none;"
+                                >
+                                    Detail &rarr;
+                                </a>
+                            </td>
+
                         </tr>
-                        <td>
-    <a
-        href="{{ route('admin.users.show', $user) }}"
-        style="color:#800e19;font-weight:700;text-decoration:none;"
-    >
-        Detail →
-    </a>
-</td>
 
                     @empty
 

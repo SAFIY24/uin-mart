@@ -79,18 +79,37 @@
 <div class="mart-shop">
 
     <!-- SIDEBAR DANH MỤC -->
-    <aside class="mart-sidebar" aria-label="Kategori produk">
+<aside class="mart-sidebar mart-home-sidebar"
+       aria-label="Kategori produk">
 
-        <h2>
-            <svg class="mart-icon">
-                <use href="#mart-list"/>
-            </svg>
-            Semua Kategori
-        </h2>
+    <h2>
+        <svg class="mart-icon">
+            <use href="#mart-list"/>
+        </svg>
+        Semua Kategori
+    </h2>
 
-  
-<nav class="mart-sidebar-items">
+    <!-- Menu khusus tampilan mobile -->
+    <button type="button"
+            class="uin-mobile-menu-toggle"
+            id="uinMobileMenuToggle"
+            aria-expanded="false"
+            aria-controls="uinHomeMenu">
 
+        <svg class="mart-icon" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+
+        <span>Menu UIN Mart</span>
+
+        <svg class="mart-icon uin-menu-chevron"
+             viewBox="0 0 24 24">
+            <path d="m6 9 6 6 6-6"/>
+        </svg>
+
+    </button>
+
+    <nav class="mart-sidebar-items" id="uinHomeMenu">
     <a href="{{ route('home') }}"
        class="mart-side-item {{ !$categoryId ? 'active' : '' }}">
         <svg class="mart-icon">
@@ -216,7 +235,7 @@
     </aside>
 
     <!-- NỘI DUNG CHÍNH -->
-    <div class="mart-content">
+    <div class="mart-content uin-navigation-content">
 
         @if(!request('q'))
 
@@ -547,306 +566,12 @@
 </div>
 
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
 
-    let activeRequest = null;
-
-    // Menjaga posisi scroll halaman
-    history.scrollRestoration = 'manual';
-
-    async function updateProducts(url, updateHistory = true) {
-
-        if (activeRequest) {
-            activeRequest.abort();
-        }
-
-        const controller = new AbortController();
-        activeRequest = controller;
-
-        const products = document.getElementById('produk');
-        const categories = document.getElementById('kategori');
-
-        if (!products || !categories) {
-            window.location.href = url;
-            return;
-        }
-
-        const scrollPosition = window.scrollY;
-
-        // Menjaga tinggi konten saat produk dimuat
-        products.style.minHeight =
-            products.offsetHeight + 'px';
-
-        products.setAttribute('aria-busy', 'true');
-
-        try {
-
-            const response = await fetch(url, {
-                signal: controller.signal,
-                credentials: 'same-origin'
-            });
-
-            if (!response.ok) {
-                throw new Error('Gagal memuat produk');
-            }
-
-            const html = await response.text();
-
-            if (controller.signal.aborted) return;
-
-            const doc = new DOMParser()
-                .parseFromString(html, 'text/html');
-
-            const newProducts = doc.getElementById('produk');
-            const newCategories = doc.getElementById('kategori');
-
-            if (!newProducts || !newCategories) {
-                window.location.href = url;
-                return;
-            }
-
-            // Hanya memperbarui daftar produk
-            products.innerHTML = newProducts.innerHTML;
-
-            // Memperbarui kategori aktif
-            categories.innerHTML = newCategories.innerHTML;
-
-            // Memperbarui status menu sidebar
-            const sidebar = document.querySelector(
-                '.mart-sidebar-items'
-            );
-
-            const newSidebar = doc.querySelector(
-                '.mart-sidebar-items'
-            );
-
-            if (sidebar && newSidebar) {
-                sidebar.innerHTML = newSidebar.innerHTML;
-            }
-
-            // Mengubah URL tanpa reload
-            if (updateHistory) {
-                history.pushState(
-                    { martFilter: true },
-                    '',
-                    url
-                );
-            }
-
-            // Mempertahankan posisi scroll
-            window.scrollTo({
-                top: scrollPosition,
-                behavior: 'instant'
-            });
-
-        } catch (error) {
-
-            if (error.name !== 'AbortError') {
-                console.error(error);
-                window.location.href = url;
-            }
-
-        } finally {
-
-            if (activeRequest === controller) {
-
-                products.removeAttribute('aria-busy');
-                products.style.minHeight = '';
-
-                window.scrollTo({
-                    top: scrollPosition,
-                    behavior: 'instant'
-                });
-
-                activeRequest = null;
-            }
-        }
-    }
-
-    // Navigasi kategori tanpa reload
-    document.addEventListener('click', function (event) {
-
-        if (
-            event.defaultPrevented ||
-            event.button !== 0 ||
-            event.ctrlKey ||
-            event.metaKey ||
-            event.shiftKey ||
-            event.altKey
-        ) return;
-
-        const link = event.target.closest(
-            '.mart-category, ' +
-            '.mart-sidebar-items a:first-child, ' +
-            '.mart-products-heading a, ' +
-            '.mart-empty a, ' +
-            '.mart-pagination a'
-        );
-
-        if (!link) return;
-
-        const url = new URL(
-            link.href,
-            window.location.href
-        );
-
-        if (
-            url.origin !== location.origin ||
-            url.pathname !== location.pathname
-        ) return;
-
-        if (!document.getElementById('umBannerSlider')) return;
-
-        if (url.searchParams.has('q')) return;
-
-        event.preventDefault();
-
-        url.hash = '';
-
-        // Memberikan respons langsung ketika kategori diklik
-        if (link.classList.contains('mart-category')) {
-
-            document.querySelectorAll('.mart-category')
-                .forEach(function (item) {
-                    item.classList.remove('active');
-                });
-
-            link.classList.add('active');
-        }
-
-        updateProducts(url.href);
-    });
-
-    // Mendukung tombol Back dan Forward
-    window.addEventListener('popstate', function () {
-
-        if (
-            !document.getElementById('umBannerSlider') ||
-            new URLSearchParams(location.search).has('q')
-        ) {
-            window.location.reload();
-            return;
-        }
-
-        updateProducts(window.location.href, false);
-    });
-
-});
-</script>
 
 
 
 <!-- JAVASCRIPT BANNER SLIDER -->
-<script>
-document.addEventListener('DOMContentLoaded', function () {
 
-    const slider = document.getElementById('umBannerSlider');
-
-    if (!slider) return;
-
-    const track = slider.querySelector('.um-banner-track');
-    const slides = slider.querySelectorAll('.um-banner-slide');
-    const prev = slider.querySelector('.um-banner-prev');
-    const next = slider.querySelector('.um-banner-next');
-
-    if (slides.length < 2) return;
-
-    let current = 0;
-    let timer = null;
-    let startX = null;
-
-    const reducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    function showSlide(index) {
-        current = (index + slides.length) % slides.length;
-
-        track.style.transform =
-            'translateX(-' + (current * 100) + '%)';
-    }
-
-    function stopAuto() {
-        if (timer !== null) {
-            clearInterval(timer);
-            timer = null;
-        }
-    }
-
-    function startAuto() {
-        stopAuto();
-
-        if (reducedMotion || document.hidden) return;
-
-        timer = setInterval(function () {
-            showSlide(current + 1);
-        }, 5000);
-    }
-
-    // BẤM MŨI TÊN TRÁI
-    prev.addEventListener('click', function () {
-        showSlide(current - 1);
-        startAuto();
-    });
-
-    // BẤM MŨI TÊN PHẢI
-    next.addEventListener('click', function () {
-        showSlide(current + 1);
-        startAuto();
-    });
-
-    // KÉO CHUỘT / VUỐT ĐIỆN THOẠI
-    slider.addEventListener('pointerdown', function (event) {
-        if (event.target.closest('button')) return;
-
-        startX = event.clientX;
-        stopAuto();
-    });
-
-    slider.addEventListener('pointerup', function (event) {
-        if (startX === null) return;
-
-        const distance = event.clientX - startX;
-        startX = null;
-
-        if (Math.abs(distance) > 50) {
-            if (distance < 0) {
-                showSlide(current + 1);
-            } else {
-                showSlide(current - 1);
-            }
-        }
-
-        startAuto();
-    });
-
-    slider.addEventListener('pointercancel', function () {
-        startX = null;
-        startAuto();
-    });
-
-    // DỪNG KHI RÊ CHUỘT LÊN BANNER
-    slider.addEventListener('mouseenter', stopAuto);
-
-    slider.addEventListener('mouseleave', function () {
-        if (startX === null) startAuto();
-    });
-
-    // DỪNG KHI CHUYỂN SANG TAB KHÁC
-    document.addEventListener('visibilitychange', function () {
-        if (document.hidden) {
-            stopAuto();
-        } else {
-            startAuto();
-        }
-    });
-
-    showSlide(0);
-    startAuto();
-
-});
-</script>
 
 
 <style>

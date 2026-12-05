@@ -451,7 +451,7 @@
 
     </div>
 
-    <section class="ua-panel af-history">
+    <section class="ua-panel af-history" id="uinFinanceHistory">
 
         <div class="ua-panel-title">
             <div>
@@ -570,6 +570,8 @@
 
         </form>
 
+        <div id="uinFinanceResults" aria-live="polite">
+
         <div class="ua-table-scroll">
 
             <table class="ua-table">
@@ -685,23 +687,19 @@
 
         </div>
 
-        <div class="ua-pagination">
+<div class="ua-pagination">
 
-            @include('components.order-pagination', [
-                'orders' => $transactions
-            ])
+    @include('components.order-pagination', [
+        'orders' => $transactions
+    ])
 
-        </div>
+</div>
 
-    </section>
+</div><!-- uinFinanceResults -->
+
+</section>
 
 </div>
 
 @endsection
 
-@push('scripts')
-<script
-    src="{{ asset('assets/uin-admin-finance-ajax.js') }}?v=1"
-    defer
-></script>
-@endpush

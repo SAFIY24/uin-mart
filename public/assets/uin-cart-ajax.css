@@ -144,3 +144,97 @@
         animation: none;
     }
 }
+
+/* ==========================================
+   FIX QUANTITY CONTROL - KERANJANG
+   ========================================== */
+
+.mart-body .um-cart-page .uin-cart-quantity-control {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    width: 132px;
+    height: 42px;
+    border: 1px solid #e5dadd;
+    border-radius: 9px;
+    background: #ffffff;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.mart-body .um-cart-page .uin-cart-step {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 40px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff3f4;
+    color: #800e19;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color .15s ease;
+    appearance: none;
+}
+
+.mart-body .um-cart-page .uin-cart-step:hover {
+    background: #800e19;
+    color: #ffffff;
+}
+
+.mart-body .um-cart-page
+.uin-cart-quantity-control input.um-cart-quantity {
+    flex: 1 1 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #ffffff;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    appearance: textfield;
+    -moz-appearance: textfield;
+    box-shadow: none !important;
+}
+
+.uin-cart-quantity-control input::-webkit-inner-spin-button,
+.uin-cart-quantity-control input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.mart-body .um-cart-page .uin-cart-step:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.mart-body .um-cart-page .uin-cart-step:focus-visible {
+    outline: 2px solid #800e19;
+    outline-offset: -3px;
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 767px) {
+    .mart-body .um-cart-page .uin-cart-quantity-control {
+        width: 100%;
+        max-width: 132px;
+    }
+
+    .mart-body .um-cart-page .uin-cart-step {
+        flex-basis: 32px;
+        width: 32px;
+    }
+}

@@ -1,0 +1,4418 @@
+/* =========================================================
+   UIN MART - RESPONSIVE DESIGN
+   Desktop tetap menggunakan tampilan asli.
+   ========================================================= */
+
+
+/* =========================================================
+   01. LOGIN & REGISTER - MOBILE
+   ========================================================= */
+
+@media screen and (max-width: 767px) {
+
+    /* Halaman autentikasi */
+    body.mart-body:has(.um-login-page) .mart-page {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+    }
+
+    .mart-body .um-login-page {
+        display: flex !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        padding: 24px 14px !important;
+    }
+
+    /* Mengubah layout menjadi satu kolom */
+    .mart-body .um-login-page .um-login-container,
+    .mart-body .um-register-page .um-login-container {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        width: 100% !important;
+        max-width: 480px !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 0 auto !important;
+        border-radius: 18px !important;
+        overflow: hidden;
+    }
+
+    /* Menyembunyikan panel dekorasi pada mobile */
+    .mart-body .um-login-page .um-login-brand {
+        display: none !important;
+    }
+
+    /* Panel formulir */
+    .mart-body .um-login-page .um-login-form-panel,
+    .mart-body .um-register-page .um-login-form-panel {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 28px 24px !important;
+    }
+
+    .mart-body .um-login-page .um-login-form-inner {
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        margin: 0 auto !important;
+    }
+
+    /* Judul halaman */
+    .mart-body .um-login-page .um-login-form-inner h2 {
+        font-size: 28px !important;
+        line-height: 1.2 !important;
+        text-align: center;
+        margin-bottom: 12px !important;
+    }
+
+    /* Deskripsi */
+    .mart-body .um-login-page .um-login-description {
+        font-size: 13px !important;
+        line-height: 1.6 !important;
+        text-align: center;
+        margin-bottom: 24px !important;
+    }
+
+    /* Formulir */
+    .mart-body .um-login-page form.um-login-form {
+        width: 100% !important;
+        gap: 16px !important;
+    }
+
+    .mart-body .um-login-page .um-login-field {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .mart-body .um-login-page .um-login-field > label {
+        font-size: 13px !important;
+        margin-bottom: 8px !important;
+    }
+
+    /* Input nyaman untuk layar sentuh */
+    .mart-body .um-login-page
+    .um-login-field input:not([type="checkbox"]) {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        font-size: 16px !important;
+        border-radius: 10px !important;
+    }
+
+    /* Tombol masuk dan daftar */
+    .mart-body .um-login-page button.um-login-submit {
+        width: 100% !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        font-size: 15px !important;
+        border-radius: 10px !important;
+        margin-top: 4px !important;
+    }
+
+    /* Tautan masuk dan pendaftaran */
+    .mart-body .um-login-page .um-login-register {
+        margin-top: 22px !important;
+        font-size: 13px !important;
+        line-height: 1.6 !important;
+    }
+
+    .mart-body .um-login-page .um-login-security {
+        margin-top: 20px !important;
+        font-size: 11px !important;
+        text-align: center;
+    }
+
+    /* Pesan kesalahan */
+    .mart-body .um-login-page .um-login-error,
+    .mart-body .um-login-page .um-register-field-error {
+        overflow-wrap: anywhere;
+    }
+}
+
+
+/* =========================================================
+   02. SMALL MOBILE
+   ========================================================= */
+
+@media screen and (max-width: 360px) {
+
+    .mart-body .um-login-page {
+        padding: 16px 10px !important;
+    }
+
+    .mart-body .um-login-page .um-login-form-panel,
+    .mart-body .um-register-page .um-login-form-panel {
+        padding: 24px 18px !important;
+    }
+
+      .mart-body .um-login-page .um-login-form-inner h2 {
+        font-size: 24px !important;
+    }
+}
+
+/* =========================================================
+   03. BERANDA - MOBILE RESPONSIVE
+   ========================================================= */
+/* Sembunyikan tombol menu mobile pada desktop */
+.mart-body .uin-mobile-menu-toggle {
+    display: none;
+}
+
+
+@media screen and (max-width: 767px) {
+
+    /* Layout utama Beranda */
+    .mart-body .mart-shop:has(.mart-home-sidebar) {
+        display: flex !important;
+        flex-direction: column !important;
+        width: calc(100% - 24px) !important;
+        gap: 14px !important;
+        margin: 14px auto 24px !important;
+    }
+
+    .mart-body .mart-shop:has(.mart-home-sidebar)
+    .mart-content {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding-left: 0 !important;
+        border-left: none !important;
+    }
+
+    /* =====================================
+       MENU NAVIGASI MOBILE
+       ===================================== */
+
+    .mart-body .mart-home-sidebar {
+        width: 100% !important;
+        min-width: 0 !important;
+        border-radius: 12px !important;
+        overflow: hidden;
+    }
+
+    .mart-body .mart-home-sidebar > h2 {
+        display: none !important;
+    }
+
+    .mart-body .uin-mobile-menu-toggle {
+        display: flex !important;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 16px;
+        border: 0;
+        border-radius: 10px;
+        background: #800e19;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 750;
+        text-align: left;
+    }
+
+    .uin-mobile-menu-toggle span {
+        flex: 1;
+    }
+
+    .uin-mobile-menu-toggle .mart-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .uin-menu-chevron {
+        transition: transform .2s ease;
+    }
+
+    .uin-mobile-menu-toggle[aria-expanded="true"]
+    .uin-menu-chevron {
+        transform: rotate(180deg);
+    }
+
+    .mart-body .mart-home-sidebar .mart-sidebar-items {
+        display: none !important;
+        flex-direction: column !important;
+        width: 100%;
+        gap: 4px;
+        padding: 8px;
+        overflow-x: visible !important;
+    }
+
+    .mart-body .mart-home-sidebar
+    .mart-sidebar-items.is-mobile-open {
+        display: flex !important;
+    }
+
+    .mart-body .mart-home-sidebar .mart-side-item {
+        width: 100%;
+        min-height: 46px;
+        padding: 10px 12px;
+        white-space: normal !important;
+    }
+
+    .mart-body .mart-home-sidebar .mart-side-item b {
+        display: block !important;
+    }
+
+    /* =====================================
+       BANNER PROMOSI
+       ===================================== */
+
+    .mart-body .mart-shop:has(.mart-home-sidebar)
+    .um-banner-slider {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        aspect-ratio: 2.5 / 1 !important;
+        border-radius: 12px !important;
+        margin: 0 0 14px !important;
+        padding: 0 !important;
+    }
+
+    .mart-body .um-banner-track,
+    .mart-body .um-banner-slide {
+        height: 100% !important;
+    }
+
+    .mart-body .um-banner-slide img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+        object-position: center;
+    }
+
+    .mart-body .um-banner-arrow {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 15px !important;
+    }
+
+    .mart-body .um-banner-prev {
+        left: 8px !important;
+    }
+
+    .mart-body .um-banner-next {
+        right: 8px !important;
+    }
+
+    /* =====================================
+       KATEGORI PRODUK
+       ===================================== */
+
+    .mart-body .mart-categories {
+        display: grid !important;
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr)) !important;
+        gap: 12px 6px !important;
+        padding: 14px 8px !important;
+        margin-bottom: 18px !important;
+        border-radius: 12px !important;
+    }
+
+    .mart-body .mart-category {
+        min-width: 0;
+        gap: 6px !important;
+    }
+
+    .mart-body .mart-category-circle {
+        width: 44px !important;
+        height: 44px !important;
+    }
+
+    .mart-body .mart-category-circle .mart-icon {
+        width: 22px !important;
+        height: 22px !important;
+    }
+
+    .mart-body .mart-category-name {
+        font-size: 10px !important;
+        line-height: 1.4;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    /* =====================================
+       DAFTAR PRODUK
+       ===================================== */
+
+    .mart-body .mart-products-heading {
+        gap: 8px !important;
+        margin-bottom: 14px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .mart-body .mart-products-heading h1 {
+        font-size: 20px !important;
+        line-height: 1.3;
+        min-width: 0;
+    }
+
+    .mart-body .mart-products-heading a {
+        font-size: 11px !important;
+        flex-shrink: 0;
+    }
+
+    .mart-body .mart-products-grid {
+        display: grid !important;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .mart-body .mart-product {
+        min-width: 0 !important;
+        border-radius: 11px !important;
+    }
+
+    .mart-body .mart-product-img {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 1 / 1 !important;
+        max-height: 190px !important;
+        overflow: hidden;
+    }
+
+    .mart-body .mart-product-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain !important;
+    }
+
+    .mart-body .mart-product-info {
+        padding: 10px !important;
+        gap: 6px !important;
+    }
+
+    .mart-body .mart-product-title {
+        font-size: 13px !important;
+        min-height: 34px !important;
+        line-height: 1.3 !important;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .mart-product-price {
+        font-size: 16px !important;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .mart-product-stock {
+        font-size: 11px !important;
+    }
+
+    /* =====================================
+       TOMBOL KERANJANG DAN BELI
+       ===================================== */
+
+    .mart-body .mart-product-actions {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
+        padding-top: 4px !important;
+    }
+
+    .mart-body .mart-product-actions form {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .mart-body .mart-product-actions > div {
+        grid-column: 1 / -1;
+    }
+
+    .mart-body .mart-add-button,
+    .mart-body .mart-buy-button {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 44px !important;
+        padding: 8px 5px !important;
+        border-radius: 8px !important;
+        font-size: 12px !important;
+    }
+
+    /* Ikon keranjang tanpa teks pada kartu produk */
+    .mart-body .mart-product-actions
+    .mart-add-button span {
+        display: none !important;
+    }
+
+    .mart-body .mart-product-actions
+    .mart-add-button .mart-icon {
+        width: 20px !important;
+        height: 20px !important;
+    }
+
+    .mart-body .mart-product:hover {
+        transform: none !important;
+    }
+
+    .mart-body .mart-product:hover .mart-product-img img {
+        transform: none !important;
+    }
+}
+
+
+/* =========================================================
+   04. BERANDA - SMALL MOBILE
+   ========================================================= */
+
+@media screen and (max-width: 360px) {
+
+    .mart-body .mart-category-name {
+        font-size: 9px !important;
+    }
+
+    .mart-body .mart-category-circle {
+        width: 38px !important;
+        height: 38px !important;
+    }
+
+    .mart-body .mart-products-grid {
+        gap: 8px !important;
+    }
+
+    .mart-body .mart-product-info {
+        padding: 8px !important;
+    }
+
+    .mart-body .mart-product-price {
+        font-size: 14px !important;
+    }
+
+    .mart-body .mart-products-heading h1 {
+        font-size: 18px !important;
+    }
+}
+/* Akses profil pengguna pada mobile */
+@media screen and (max-width: 767px) {
+
+    .mart-body .mart-header-right .mart-greeting {
+        display: inline-flex !important;
+        justify-content: center;
+        align-items: center;
+        width: 36px;
+        height: 36px;
+        font-size: 0 !important;
+        gap: 0 !important;
+    }
+
+    .mart-body .mart-header-right .mart-greeting svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .mart-body .mart-header-right {
+        gap: 6px !important;
+    }
+
+    .mart-body .mart-cart-header {
+        margin-left: 0 !important;
+    }
+    /* =========================================================
+   05. GLOBAL SIDEBAR - MOBILE
+   ========================================================= */
+
+@media screen and (max-width: 767px) {
+
+    .mart-body .mart-global-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        width: calc(100% - 24px) !important;
+        gap: 14px !important;
+        margin: 14px auto 24px !important;
+    }
+
+    .mart-body .mart-global-sidebar-wrapper {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .mart-body #martGlobalSidebar {
+        display: none !important;
+        margin-top: 8px;
+    }
+
+    .mart-body #martGlobalSidebar.is-mobile-open {
+        display: block !important;
+    }
+
+    .mart-body #martGlobalSidebar .mart-sidebar {
+        width: 100% !important;
+        border-radius: 12px !important;
+    }
+
+    .mart-body #martGlobalSidebar .mart-sidebar h2 {
+        display: none !important;
+    }
+
+    .mart-body #martGlobalSidebar .mart-sidebar-items {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100%;
+        gap: 4px;
+        padding: 8px;
+        overflow-x: visible !important;
+    }
+
+    .mart-body #martGlobalSidebar .mart-side-item {
+        width: 100%;
+        min-height: 46px;
+        padding: 10px 12px;
+        white-space: normal !important;
+    }
+
+    .mart-body #martGlobalSidebar .mart-side-item b {
+        display: block !important;
+    }
+
+    .mart-body .mart-global-content {
+        width: 100% !important;
+        min-width: 0 !important;
+        border-left: 0 !important;
+        padding-left: 0 !important;
+    }
+}
+
+
+/* =========================================================
+   06. DETAIL PRODUK - MOBILE
+   ========================================================= */
+
+@media screen and (max-width: 767px) {
+
+    /* Layout halaman detail */
+    .mart-body .um-detail-page {
+        width: 100% !important;
+        min-width: 0;
+        margin: 4px auto 24px !important;
+    }
+
+    /* Breadcrumb */
+    .mart-body .um-detail-breadcrumb {
+        gap: 7px !important;
+        margin-bottom: 14px !important;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Kartu utama produk */
+    .mart-body .um-detail-card {
+        grid-template-columns:
+            minmax(0, 1fr) !important;
+        padding: 14px !important;
+        gap: 18px !important;
+        border-radius: 13px !important;
+    }
+
+    /* Gambar produk */
+    .mart-body .um-detail-image {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 4 / 3;
+        max-height: 350px !important;
+        border-radius: 10px !important;
+    }
+
+    .mart-body .um-detail-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain !important;
+    }
+
+    /* Thumbnail produk */
+    .mart-body .um-product-thumbnails {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        margin-top: 10px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .mart-body .um-product-thumb {
+        height: auto !important;
+        aspect-ratio: 4 / 3;
+        min-height: 44px;
+        padding: 4px !important;
+    }
+
+    .mart-body .um-detail-gallery-note {
+        margin-top: 8px !important;
+        line-height: 1.5;
+    }
+
+    /* Informasi produk */
+    .mart-body .um-detail-badges {
+        margin-bottom: 10px !important;
+    }
+
+    .mart-body .um-detail-info h1 {
+        font-size: 24px !important;
+        line-height: 1.3 !important;
+        margin-bottom: 6px !important;
+    }
+
+    .mart-body .um-detail-code {
+        margin-bottom: 14px !important;
+    }
+
+    /* Harga produk */
+    .mart-body .um-detail-price-box {
+        padding: 16px !important;
+        gap: 6px !important;
+        margin-bottom: 18px !important;
+    }
+
+    .mart-body .um-detail-price-box strong {
+        font-size: 26px !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* Deskripsi singkat */
+    .mart-body .um-detail-intro h2 {
+        margin: 0 0 8px !important;
+    }
+
+    .mart-body .um-detail-intro p {
+        margin: 0 0 14px !important;
+        line-height: 1.65 !important;
+    }
+
+    .mart-body .um-detail-stock-line {
+        padding: 12px 0 !important;
+        gap: 8px !important;
+    }
+
+    /* Pemilihan jumlah produk */
+    .mart-body .um-detail-purchase {
+        padding-top: 16px !important;
+    }
+
+    .mart-body .um-detail-quantity-row {
+        gap: 10px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .mart-body .um-detail-quantity-control {
+        display: inline-flex !important;
+        width: auto !important;
+        max-width: 100%;
+        flex-shrink: 0;
+    }
+
+    .mart-body .um-detail-quantity-control button {
+        flex: 0 0 44px !important;
+        width: 44px !important;
+        min-width: 44px !important;
+        height: 46px !important;
+        padding: 0 !important;
+    }
+
+    .mart-body .um-detail-page
+    .um-detail-quantity-control input {
+        flex: 0 0 58px !important;
+        width: 58px !important;
+        min-width: 0 !important;
+        height: 46px !important;
+        font-size: 16px !important;
+        border: 0 !important;
+        border-left: 1px solid #eee7e9 !important;
+        border-right: 1px solid #eee7e9 !important;
+        border-radius: 0 !important;
+        padding: 4px !important;
+    }
+
+    /* Tombol pembelian */
+    .mart-body .um-detail-buttons {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+
+    .mart-body .um-detail-add-cart,
+    .mart-body .um-detail-buy-now {
+        width: 100% !important;
+        min-height: 48px !important;
+        font-size: 14px !important;
+    }
+
+    /* Informasi tambahan */
+    .mart-body .um-detail-bottom {
+        grid-template-columns:
+            minmax(0, 1fr) !important;
+        gap: 14px !important;
+        margin-top: 14px !important;
+    }
+
+    .mart-body .um-detail-description-card,
+    .mart-body .um-detail-spec-card {
+        padding: 16px !important;
+        border-radius: 13px !important;
+    }
+
+    .mart-body .um-detail-section-heading {
+        margin-bottom: 12px !important;
+    }
+
+    .mart-body .um-detail-spec-card h2 {
+        margin-bottom: 12px !important;
+    }
+
+    .mart-body .um-detail-spec-card dl > div {
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1.4fr) !important;
+        gap: 10px !important;
+        padding: 10px 0 !important;
+    }
+
+    .mart-body .um-detail-description-text {
+        line-height: 1.65 !important;
+    }
+
+    .mart-body .um-detail-help {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+        padding: 16px !important;
+        margin-top: 14px !important;
+    }
+
+    .mart-body .um-detail-return {
+        margin-top: 12px !important;
+        min-height: 44px;
+    }
+}
+/* =========================================================
+   07. KERANJANG BELANJA - MOBILE RESPONSIVE
+   ========================================================= */
+
+/* Desktop tetap menggunakan input jumlah asli */
+.mart-body .uin-cart-step {
+    display: none;
+}
+
+@media screen and (max-width: 767px) {
+
+    /* Layout utama keranjang */
+    .mart-body .um-cart-page {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 6px auto 24px !important;
+    }
+
+    .mart-body .um-cart-heading {
+        margin-bottom: 18px !important;
+        gap: 8px !important;
+    }
+
+    .mart-body .um-cart-heading h1 {
+        font-size: 25px !important;
+        line-height: 1.3 !important;
+    }
+
+    .mart-body .um-cart-heading p {
+        line-height: 1.6;
+    }
+
+    .mart-body .um-cart-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 16px !important;
+    }
+
+    /* Kartu daftar produk */
+    .mart-body .um-cart-list,
+    .mart-body .um-cart-summary {
+        padding: 16px !important;
+        border-radius: 13px !important;
+    }
+
+    .mart-body .um-cart-list-header {
+        gap: 8px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .mart-body .um-cart-list-header h2,
+    .mart-body .um-cart-summary h2 {
+        font-size: 18px !important;
+    }
+
+    /* Informasi produk */
+    .mart-body .um-cart-item {
+        grid-template-columns: 76px minmax(0, 1fr) !important;
+        align-items: start !important;
+        gap: 12px !important;
+        padding: 16px 0 !important;
+    }
+
+    .mart-body .um-cart-product-image {
+        width: 76px !important;
+        height: 76px !important;
+        border-radius: 9px !important;
+    }
+
+    .mart-body .um-cart-info {
+        min-width: 0;
+    }
+
+    .mart-body .um-cart-product-name {
+        font-size: 15px !important;
+        margin-bottom: 4px !important;
+        line-height: 1.4 !important;
+    }
+
+    .mart-body .um-cart-category {
+        margin-bottom: 7px !important;
+        font-size: 11px !important;
+    }
+
+    .mart-body .um-cart-unit-price {
+        font-size: 16px !important;
+        margin-bottom: 5px !important;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .um-cart-stock {
+        margin-bottom: 8px !important;
+        font-size: 11px !important;
+    }
+
+    /* Tombol hapus produk */
+    .mart-body .um-cart-remove {
+        min-height: 44px !important;
+        font-size: 12px !important;
+        padding: 7px 10px !important;
+        border-radius: 7px !important;
+    }
+
+    /* Jumlah dan subtotal */
+    .mart-body .um-cart-item-right {
+        grid-column: 1 / -1;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        align-items: center !important;
+        justify-items: end !important;
+        gap: 10px !important;
+        width: 100%;
+    }
+
+    .mart-body .um-cart-item-right label,
+    .mart-body .um-cart-item-right > small {
+        justify-self: start;
+    }
+
+    /* Kontrol jumlah produk */
+    .mart-body .uin-cart-quantity-control {
+        display: inline-flex;
+        align-items: center;
+        overflow: hidden;
+        border: 1px solid #e2d8dc;
+        border-radius: 9px;
+        background: #ffffff;
+    }
+
+    .mart-body .uin-cart-step {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        background: #ffffff;
+        color: #800e19;
+        font-size: 22px !important;
+        font-weight: 700 !important;
+        cursor: pointer;
+    }
+
+    .mart-body .uin-cart-step:active {
+        background: #fff0f1;
+    }
+
+    .mart-body .um-cart-page
+    .uin-cart-quantity-control input.um-cart-quantity {
+        flex: 0 0 48px !important;
+        width: 48px !important;
+        min-width: 0 !important;
+        height: 44px !important;
+        min-height: 44px !important;
+        padding: 4px !important;
+        margin: 0 !important;
+        border: 0 !important;
+        border-left: 1px solid #eee5e7 !important;
+        border-right: 1px solid #eee5e7 !important;
+        border-radius: 0 !important;
+        font-size: 16px !important;
+        appearance: textfield;
+        -moz-appearance: textfield;
+    }
+
+    .uin-cart-quantity-control input::-webkit-inner-spin-button,
+    .uin-cart-quantity-control input::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    .mart-body .um-cart-subtotal {
+        font-size: 16px !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        text-align: right;
+    }
+
+    /* Tombol perbarui keranjang */
+    .mart-body .um-cart-list-footer {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        padding-top: 16px !important;
+    }
+
+    .mart-body .um-cart-list-footer p {
+        text-align: center;
+        font-size: 12px !important;
+    }
+
+    .mart-body .um-cart-update {
+        width: 100% !important;
+        min-height: 48px !important;
+        font-weight: 700 !important;
+    }
+
+    /* Ringkasan belanja */
+    .mart-body .um-cart-summary {
+        position: static !important;
+    }
+
+    .mart-body .um-cart-summary-total {
+        flex-wrap: wrap;
+    }
+
+    .mart-body .um-cart-summary-total strong {
+        font-size: 22px !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .um-cart-checkout {
+        min-height: 48px !important;
+    }
+
+    /* Keranjang kosong */
+    .mart-body .um-cart-empty {
+        padding: 35px 18px !important;
+    }
+
+    .mart-body .um-cart-empty h2 {
+        font-size: 21px !important;
+    }
+    /* =========================================================
+   08. CHECKOUT - MOBILE RESPONSIVE
+   ========================================================= */
+
+/* Tombol mobile tidak ditampilkan pada desktop */
+.mart-body .uin-checkout-mobile-actions {
+    display: none !important;
+}
+
+@media screen and (max-width: 767px) {
+
+    /* Layout utama */
+    .mart-body .um-checkout-page {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 6px auto 24px !important;
+    }
+
+    .mart-body .um-checkout-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 16px !important;
+    }
+
+    /* Judul checkout */
+    .mart-body .um-checkout-heading {
+        margin-bottom: 18px !important;
+        gap: 12px !important;
+    }
+
+    .mart-body .um-checkout-heading h1 {
+        font-size: 26px !important;
+        line-height: 1.3 !important;
+    }
+
+    .mart-body .um-checkout-top-back {
+        min-height: 44px !important;
+    }
+
+    /* Kartu checkout */
+    .mart-body .um-checkout-card {
+        min-width: 0 !important;
+        padding: 16px !important;
+        border-radius: 13px !important;
+    }
+
+    .mart-body .um-checkout-section-heading {
+        gap: 10px !important;
+        margin-bottom: 18px !important;
+    }
+
+    .mart-body .um-checkout-section-heading h2 {
+        font-size: 18px !important;
+        line-height: 1.4 !important;
+    }
+
+    .mart-body .um-checkout-step {
+        flex-shrink: 0;
+    }
+
+    /* Formulir pengiriman */
+    .mart-body .um-checkout-field {
+        margin-bottom: 16px !important;
+        min-width: 0;
+    }
+
+    .mart-body .um-checkout-field label {
+        font-size: 13px !important;
+        margin-bottom: 7px !important;
+    }
+
+    .mart-body .um-checkout-field input:not([type="radio"]):not([type="checkbox"]),
+    .mart-body .um-checkout-field select,
+    .mart-body .um-checkout-field textarea {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        font-size: 16px !important;
+        border-radius: 9px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .um-checkout-field input:not([type="radio"]):not([type="checkbox"]),
+    .mart-body .um-checkout-field select {
+        min-height: 48px !important;
+    }
+
+    .mart-body .um-checkout-field textarea {
+        min-height: 90px !important;
+        resize: vertical;
+    }
+
+    .mart-body .um-checkout-field #notes {
+        min-height: 75px !important;
+    }
+
+    .mart-body .um-checkout-help,
+    .mart-body .um-checkout-field-error {
+        line-height: 1.6 !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* Pembayaran */
+    .mart-body .um-checkout-divider {
+        margin: 18px 0 !important;
+    }
+
+    .mart-body .um-checkout-payment-notice {
+        padding: 14px !important;
+        border-radius: 9px !important;
+    }
+
+    /* Pilihan bank Virtual Account */
+    .mart-body .um-checkout-page .va-bank-content {
+        min-width: 0;
+        min-height: 64px;
+        gap: 10px !important;
+        padding: 12px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .um-checkout-page .va-bank-logo {
+        width: 64px !important;
+        font-size: 14px !important;
+    }
+
+    .mart-body .um-checkout-page .va-bank-info {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .um-checkout-page .va-bank-info strong {
+        font-size: 13px !important;
+    }
+
+    .mart-body .um-checkout-page .va-bank-info small {
+        font-size: 11px !important;
+    }
+
+    /* Ringkasan pesanan */
+    .mart-body .um-checkout-summary {
+        position: static !important;
+    }
+
+    .mart-body .um-checkout-summary-heading {
+        flex-wrap: wrap;
+        gap: 8px !important;
+    }
+
+    .mart-body .um-checkout-summary-heading h2 {
+        font-size: 18px !important;
+    }
+
+    .mart-body .um-checkout-product-info {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* Voucher */
+    .mart-body .um-checkout-voucher-row {
+        display: flex !important;
+        gap: 8px !important;
+        align-items: stretch !important;
+    }
+
+    .mart-body .um-checkout-voucher-row input {
+        flex: 1;
+        width: 0 !important;
+        min-width: 0 !important;
+        min-height: 48px !important;
+        font-size: 16px !important;
+    }
+
+    .mart-body .um-checkout-voucher-row button {
+        flex-shrink: 0;
+        min-height: 48px !important;
+        padding: 10px 12px !important;
+        font-size: 13px !important;
+    }
+
+    /* Total pembayaran */
+    .mart-body .um-checkout-price-row,
+    .mart-body .um-checkout-total {
+        gap: 10px !important;
+        flex-wrap: wrap;
+    }
+
+    .mart-body .um-checkout-total strong {
+        font-size: 23px !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* Sembunyikan tombol desktop pada mobile */
+    .mart-body .uin-checkout-desktop-actions {
+        display: none !important;
+    }
+
+    /* Tombol setelah ringkasan pesanan */
+    .mart-body .uin-checkout-mobile-actions {
+        display: flex !important;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 1px solid #eee5e7;
+    }
+
+    .mart-body .uin-checkout-mobile-actions
+    .um-checkout-submit,
+    .mart-body .uin-checkout-mobile-actions
+    .um-checkout-back {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        min-height: 48px !important;
+        padding: 12px !important;
+        border-radius: 9px !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        box-sizing: border-box;
+    }
+}
+
+/* Status pemrosesan pesanan */
+.mart-body .um-checkout-submit:disabled {
+    opacity: .65 !important;
+    cursor: wait !important;
+}
+
+/* Layar mobile kecil */
+@media screen and (max-width: 360px) {
+
+    .mart-body .um-checkout-card {
+        padding: 12px !important;
+    }
+
+    .mart-body .um-checkout-total strong {
+        font-size: 20px !important;
+    }
+
+    .mart-body .um-checkout-page .va-bank-logo {
+        width: 54px !important;
+        font-size: 12px !important;
+    }
+
+    .mart-body .um-checkout-voucher-row {
+        flex-direction: column;
+    }
+
+    .mart-body .um-checkout-voucher-row input,
+    .mart-body .um-checkout-voucher-row button {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+}
+/* =========================================================
+   09. PESANAN SAYA - MOBILE RESPONSIVE
+   ========================================================= */
+
+@media screen and (max-width: 767px) {
+
+    /* Layout halaman pesanan */
+    .mart-body .my-orders {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 6px auto 24px !important;
+    }
+
+    /* Header halaman */
+    .mart-body .my-orders-header {
+        padding: 20px 16px !important;
+        border-radius: 12px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .mart-body .my-orders-header h1 {
+        font-size: 24px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .mart-body .my-orders-header p {
+        font-size: 13px !important;
+        line-height: 1.6;
+    }
+
+    /* Panel daftar pesanan */
+    .mart-body .my-orders-panel {
+        width: 100%;
+        min-width: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        overflow: visible !important;
+        box-sizing: border-box;
+    }
+
+    /* Mengubah tabel menjadi kartu */
+    .mart-body .my-orders-table {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        border: none !important;
+    }
+
+    .mart-body .my-orders-table thead {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .mart-body .my-orders-table tbody {
+        display: grid !important;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .mart-body .my-orders-table tbody tr {
+        display: flex !important;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        background: #ffffff !important;
+        border: 1px solid #e9e1e3 !important;
+        border-radius: 13px !important;
+        padding: 14px !important;
+        box-sizing: border-box;
+        box-shadow: 0 3px 12px rgba(55,20,28,.03);
+    }
+
+    .mart-body .my-orders-table tbody td {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 9px 0 !important;
+        border: none !important;
+        font-size: 13px !important;
+        text-align: right;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+    }
+
+    /* Label informasi pesanan */
+    .mart-body .my-orders-table tbody td::before {
+        color: #827980;
+        font-size: 12px;
+        font-weight: 600;
+        text-align: left;
+        flex-shrink: 0;
+    }
+
+    /* Nomor pesanan */
+    .mart-body .my-orders-table td:nth-child(1) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-top: 0 !important;
+        font-weight: 750;
+        color: #800e19;
+        text-align: left;
+    }
+
+    .mart-body .my-orders-table td:nth-child(1)::before {
+        content: "No. Pesanan";
+    }
+
+    /* Tanggal pesanan */
+    .mart-body .my-orders-table td:nth-child(2)::before {
+        content: "Tanggal";
+    }
+
+    .mart-body .my-orders-table td:nth-child(2) {
+        border-bottom: 1px solid #eee5e7 !important;
+        padding-bottom: 12px !important;
+    }
+
+    /* Total pesanan */
+    .mart-body .my-orders-table td:nth-child(3)::before {
+        content: "Total Pesanan";
+    }
+
+    .mart-body .my-orders-table td:nth-child(3) {
+        color: #800e19;
+        font-size: 17px !important;
+        font-weight: 800;
+    }
+
+    /* Status pembayaran */
+    .mart-body .my-orders-table td:nth-child(4)::before {
+        content: "Pembayaran";
+    }
+
+    /* Status pesanan */
+    .mart-body .my-orders-table td:nth-child(5)::before {
+        content: "Status Pesanan";
+    }
+
+    /* Tombol detail */
+    .mart-body .my-orders-table td:nth-child(6) {
+        display: block !important;
+        padding-top: 12px !important;
+        padding-bottom: 0 !important;
+        margin-top: 5px;
+        border-top: 1px solid #eee5e7 !important;
+    }
+
+    .mart-body .my-orders-table .my-orders-btn {
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        width: 100% !important;
+        min-height: 44px !important;
+        padding: 10px !important;
+        border-radius: 8px !important;
+        font-size: 13px !important;
+        box-sizing: border-box;
+    }
+
+    /* Pagination */
+    .mart-body .my-orders .order-pagination {
+        margin-top: 18px !important;
+        padding: 14px 4px !important;
+    }
+
+    .mart-body .my-orders .order-page-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px !important;
+    }
+
+    /* Tombol kembali */
+    .mart-body .my-orders .uin-back-home,
+    .mart-body .my-orders-back {
+        margin-top: 18px !important;
+        min-height: 44px;
+    }
+}
+/* =========================================================
+   10. DETAIL PESANAN - MOBILE RESPONSIVE
+   ========================================================= */
+
+@media screen and (max-width: 767px) {
+
+    /* Layout halaman */
+    .mart-body .co-page {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 6px auto 24px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .co-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 14px !important;
+    }
+
+    .mart-body .co-hero {
+        padding: 20px 16px !important;
+        border-radius: 12px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .mart-body .co-hero h1 {
+        font-size: 24px !important;
+    }
+
+    .mart-body .co-hero p {
+        font-size: 12px !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* Kartu informasi */
+    .mart-body .co-card {
+        min-width: 0 !important;
+        padding: 16px !important;
+        border-radius: 12px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .co-card h2 {
+        font-size: 17px !important;
+        margin-bottom: 12px !important;
+        line-height: 1.4;
+    }
+
+    /* Informasi pesanan dan pengiriman */
+    .mart-body .co-row {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between;
+        align-items: center !important;
+        flex-wrap: wrap;
+        gap: 8px !important;
+        padding: 12px 0 !important;
+    }
+
+    .mart-body .co-row > span {
+        font-size: 12px !important;
+        margin: 0 !important;
+    }
+
+    .mart-body .co-row > strong {
+        min-width: 0;
+        max-width: 100%;
+        font-size: 13px !important;
+        text-align: right !important;
+        overflow-wrap: anywhere;
+        margin: 0 !important;
+    }
+
+    /* Status pesanan */
+    .mart-body .co-status {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: auto !important;
+        min-height: 0 !important;
+        padding: 7px 11px !important;
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+        border-radius: 20px !important;
+        white-space: normal !important;
+    }
+
+    /* =====================================
+       PRODUK YANG DIPESAN
+       ===================================== */
+
+    .mart-body .co-table-wrap {
+        width: 100%;
+        min-width: 0 !important;
+        overflow: visible !important;
+    }
+
+    .mart-body .co-table {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        border: none !important;
+    }
+
+    .mart-body .co-table thead {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .mart-body .co-table tbody {
+        display: grid !important;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .mart-body .co-table tbody tr {
+        display: flex !important;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        padding: 12px !important;
+        border: 1px solid #e9e1e3 !important;
+        border-radius: 10px !important;
+        background: #ffffff;
+        box-sizing: border-box;
+    }
+
+    .mart-body .co-table tbody td {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 9px 0 !important;
+        border: 0 !important;
+        font-size: 12px !important;
+        text-align: right;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+    }
+
+    .mart-body .co-table tbody td::before {
+        color: #827980;
+        font-size: 12px;
+        font-weight: 500;
+        text-align: left;
+    }
+
+    /* Nama produk */
+    .mart-body .co-table td:nth-child(1) {
+        display: block !important;
+        text-align: left !important;
+        padding-top: 0 !important;
+        padding-bottom: 12px !important;
+        border-bottom: 1px solid #eee5e7 !important;
+    }
+
+    .mart-body .co-table td:nth-child(1) > strong {
+        font-size: 15px !important;
+        color: #29232a;
+    }
+
+    /* Harga normal */
+    .mart-body .co-table td:nth-child(2)::before {
+        content: "Harga Normal";
+    }
+
+    /* Diskon */
+    .mart-body .co-table td:nth-child(3)::before {
+        content: "Diskon Produk";
+    }
+
+    /* Harga setelah diskon */
+    .mart-body .co-table td:nth-child(4)::before {
+        content: "Harga Jual";
+    }
+
+    /* Jumlah */
+    .mart-body .co-table td:nth-child(5)::before {
+        content: "Jumlah";
+    }
+
+    /* Subtotal produk */
+    .mart-body .co-table td:nth-child(6)::before {
+        content: "Subtotal";
+    }
+
+    .mart-body .co-table td:nth-child(6) {
+        margin-top: 4px;
+        padding-top: 12px !important;
+        padding-bottom: 0 !important;
+        border-top: 1px solid #eee5e7 !important;
+        color: #800e19;
+        font-size: 15px !important;
+        font-weight: 800;
+    }
+
+    /* Jika detail produk tidak tersedia */
+    .mart-body .co-table td[colspan] {
+        display: block !important;
+        text-align: center !important;
+        border: none !important;
+    }
+
+    .mart-body .co-table td[colspan]::before {
+        content: none !important;
+    }
+
+    /* =====================================
+       RINGKASAN PEMBAYARAN
+       ===================================== */
+
+    .mart-body .co-total-row {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px !important;
+        padding: 14px !important;
+    }
+
+    .mart-body .co-total-value {
+        font-size: 22px !important;
+        text-align: right !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* Tombol navigasi */
+    .mart-body .co-bottom-actions {
+        flex-direction: column !important;
+        gap: 10px !important;
+        margin-top: 18px !important;
+    }
+
+    .mart-body .co-bottom-actions .co-btn,
+    .mart-body .co-page .order-payment-detail-btn {
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        width: 100% !important;
+        min-height: 44px !important;
+        box-sizing: border-box;
+    }
+}
+/* =========================================================
+   11. PENGATURAN PROFIL - MOBILE RESPONSIVE
+   ========================================================= */
+
+
+/* Kontrol tampil dan sembunyikan kata sandi */
+
+.mart-body .uin-profile-password {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.mart-body .profile-page
+.uin-profile-password input {
+    padding-right: 48px !important;
+}
+
+.mart-body .uin-profile-password-toggle {
+    position: absolute;
+    right: 3px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #8b7c81;
+    cursor: pointer;
+}
+
+.mart-body .uin-profile-password-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+.mart-body .uin-profile-password-toggle:hover {
+    color: #800e19;
+}
+
+.mart-body .uin-profile-password-toggle .uin-eye-slash {
+    display: none;
+}
+
+.mart-body .uin-profile-password-toggle[aria-pressed="true"]
+.uin-eye-slash {
+    display: block;
+}
+
+
+/* =====================================
+   RESPONSIVE MOBILE
+   ===================================== */
+
+@media screen and (max-width: 767px) {
+
+    /* Layout utama profil */
+    .mart-body .profile-page {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 8px 0 24px !important;
+        margin: 0 auto !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .profile-crumb {
+        font-size: 12px !important;
+        margin-bottom: 6px;
+    }
+
+    .mart-body .profile-page h1 {
+        font-size: 25px !important;
+        line-height: 1.3 !important;
+        margin: 4px 0 16px !important;
+    }
+
+    /* Grid profil */
+    .mart-body .profile-grid {
+        grid-template-columns:
+            minmax(0, 1fr) !important;
+        gap: 14px !important;
+    }
+
+    .mart-body .profile-grid > div {
+        min-width: 0;
+    }
+
+    /* Kartu profil */
+    .mart-body .profile-card {
+        min-width: 0 !important;
+        padding: 16px !important;
+        margin-bottom: 14px !important;
+        border-radius: 13px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .profile-side {
+        margin-bottom: 0 !important;
+    }
+
+    .mart-body .profile-card:last-child {
+        margin-bottom: 0 !important;
+    }
+
+    .mart-body .profile-card h2 {
+        font-size: 18px !important;
+        margin: 0 0 16px !important;
+        line-height: 1.4;
+    }
+
+    /* Avatar pengguna */
+    .mart-body .profile-avatar {
+        width: 78px !important;
+        height: 78px !important;
+        font-size: 27px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .mart-body .profile-side h3 {
+        font-size: 17px !important;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .profile-side small {
+        font-size: 12px !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* Informasi akun */
+    .mart-body .profile-meta {
+        margin-top: 14px !important;
+        font-size: 13px !important;
+    }
+
+    .mart-body .profile-meta div {
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0 !important;
+    }
+
+    .mart-body .profile-meta strong {
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    /* Form data pribadi */
+    .mart-body .profile-row {
+        grid-template-columns:
+            minmax(0, 1fr) !important;
+        gap: 0 !important;
+    }
+
+    .mart-body .profile-field {
+        min-width: 0;
+        margin-bottom: 16px !important;
+    }
+
+    .mart-body .profile-field label {
+        font-size: 13px !important;
+        margin-bottom: 7px !important;
+    }
+
+    .mart-body .profile-field input {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: 48px !important;
+        padding: 12px !important;
+        font-size: 16px !important;
+        border-radius: 9px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .profile-field
+    .uin-profile-password input {
+        padding-right: 48px !important;
+    }
+
+    /* Informasi bantuan dan validasi */
+    .mart-body .profile-hint,
+    .mart-body .profile-error {
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* NIM tidak dapat diubah */
+    .mart-body .profile-field input[readonly] {
+        background: #f3f4f6 !important;
+        color: #777777 !important;
+    }
+
+    /* Tombol tindakan */
+    .mart-body .profile-actions {
+        display: flex !important;
+        flex-direction: column-reverse !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        margin-top: 8px !important;
+    }
+
+    .mart-body .profile-btn {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        min-height: 48px !important;
+        padding: 12px !important;
+        font-size: 14px !important;
+        border-radius: 9px !important;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    /* Tombol perbarui kata sandi */
+    .mart-body .profile-card:last-child
+    button.profile-btn-outline {
+        background: #800e19 !important;
+        color: #ffffff !important;
+        border-color: #800e19 !important;
+    }
+}
+
+
+/* Mobile dengan layar kecil */
+
+@media screen and (max-width: 360px) {
+
+    .mart-body .profile-card {
+        padding: 12px !important;
+    }
+
+    .mart-body .profile-page h1 {
+        font-size: 22px !important;
+    }
+
+    .mart-body .profile-avatar {
+        width: 68px !important;
+        height: 68px !important;
+        font-size: 24px !important;
+    }
+}
+/* =========================================================
+   12. DASHBOARD SELLER - MOBILE RESPONSIVE
+   ========================================================= */
+
+@media screen and (max-width: 767px) {
+
+    /* Layout utama dashboard */
+    .mart-body .seller-dashboard {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 6px auto 24px !important;
+        box-sizing: border-box;
+    }
+
+    /* Header toko */
+    .mart-body .seller-dashboard-header {
+        padding: 20px 16px !important;
+        margin-bottom: 14px !important;
+        border-radius: 12px !important;
+    }
+
+    .mart-body .seller-dashboard-header h1 {
+        font-size: 24px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .mart-body .seller-dashboard-header p {
+        font-size: 13px !important;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    /* =====================================
+       STATISTIK TOKO
+       ===================================== */
+
+    .mart-body .seller-dashboard-stats {
+        display: grid !important;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        margin-bottom: 14px !important;
+    }
+
+    .mart-body .seller-dashboard-card {
+        min-width: 0 !important;
+        padding: 14px !important;
+        margin: 0 !important;
+        border-radius: 11px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .seller-dashboard-card span {
+        font-size: 12px !important;
+        line-height: 1.5;
+    }
+
+    .mart-body .seller-dashboard-card strong {
+        font-size: 25px !important;
+        margin-top: 6px !important;
+        margin-bottom: 5px !important;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .seller-dashboard-card small,
+    .mart-body .seller-dashboard-card p {
+        font-size: 11px !important;
+        line-height: 1.5;
+    }
+
+    /* Total Produk */
+    .mart-body .seller-dashboard-card:nth-child(1) {
+        order: 1;
+    }
+
+    /* Pesanan Masuk */
+    .mart-body .seller-dashboard-card:nth-child(3) {
+        order: 2;
+    }
+
+    /* Status Penjual */
+    .mart-body .seller-dashboard-card:nth-child(2) {
+        order: 3;
+        grid-column: 1 / -1;
+    }
+
+    .mart-body .seller-dashboard-card:nth-child(2) strong {
+        font-size: 20px !important;
+    }
+
+    /* =====================================
+       DAFTAR PRODUK SELLER
+       ===================================== */
+
+    .mart-body .seller-product-panel {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 14px !important;
+        border-radius: 12px !important;
+        overflow: visible !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .seller-product-panel h2 {
+        font-size: 20px !important;
+        margin-bottom: 12px !important;
+    }
+
+    /* Tombol tambah produk */
+    .mart-body .seller-product-panel
+    a[href*="/tambah"],
+    .mart-body .seller-product-panel > a {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        min-height: 44px !important;
+        padding: 12px !important;
+        margin-bottom: 16px !important;
+        box-sizing: border-box;
+    }
+
+    /* Mengubah tabel menjadi kartu */
+    .mart-body .seller-product-table {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        border: 0 !important;
+    }
+
+    .mart-body .seller-product-table thead {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .mart-body .seller-product-table tbody {
+        display: grid !important;
+        gap: 12px !important;
+        width: 100%;
+    }
+
+    .mart-body .seller-product-table tbody tr {
+        display: flex !important;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        padding: 12px !important;
+        border: 1px solid #e9e1e3 !important;
+        border-radius: 10px !important;
+        background: #ffffff;
+        box-sizing: border-box;
+    }
+
+    .mart-body .seller-product-table tbody td {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 9px 0 !important;
+        border: 0 !important;
+        font-size: 13px !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        text-align: right;
+        box-sizing: border-box;
+    }
+
+    .mart-body .seller-product-table tbody td::before {
+        color: #827980;
+        font-size: 12px;
+        font-weight: 500;
+        text-align: left;
+    }
+
+    /* Nama produk */
+    .mart-body .seller-product-table td:nth-child(1) {
+        display: block !important;
+        text-align: left !important;
+        padding-top: 0 !important;
+        padding-bottom: 12px !important;
+        border-bottom: 1px solid #eee5e7 !important;
+    }
+
+    .mart-body .seller-product-table td:nth-child(1) strong {
+        font-size: 16px !important;
+        color: #29232a;
+    }
+
+    /* Harga produk */
+    .mart-body .seller-product-table td:nth-child(2)::before {
+        content: "Harga";
+    }
+
+    .mart-body .seller-product-table td:nth-child(2) {
+        font-size: 16px !important;
+        font-weight: 800;
+        color: #800e19;
+    }
+
+    /* Stok produk */
+    .mart-body .seller-product-table td:nth-child(3)::before {
+        content: "Stok";
+    }
+
+    /* Status produk */
+    .mart-body .seller-product-table td:nth-child(4)::before {
+        content: "Status Produk";
+    }
+
+    /* Status persetujuan */
+    .mart-body .seller-product-table td:nth-child(5)::before {
+        content: "Persetujuan";
+    }
+
+    /* Badge status */
+    .mart-body .seller-status-label {
+        padding: 6px 9px !important;
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+        white-space: normal !important;
+        border-radius: 20px !important;
+    }
+
+    /* =====================================
+       TOMBOL AKSI PRODUK
+       ===================================== */
+
+    .mart-body .seller-product-table td:nth-child(6) {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        margin-top: 5px;
+        padding-top: 12px !important;
+        padding-bottom: 0 !important;
+        border-top: 1px solid #eee5e7 !important;
+    }
+
+    .mart-body .seller-product-table td:nth-child(6) > * {
+        flex: 1 1 100px;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .mart-body .seller-product-table td:nth-child(6) form {
+        margin: 0 !important;
+    }
+
+    .mart-body .seller-product-table td:nth-child(6) a,
+    .mart-body .seller-product-table td:nth-child(6) button {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        min-height: 44px !important;
+        padding: 9px 10px !important;
+        font-size: 12px !important;
+        border-radius: 8px !important;
+        white-space: normal !important;
+        box-sizing: border-box;
+    }
+
+    /* Produk kosong */
+    .mart-body .seller-product-table td[colspan] {
+        display: block !important;
+        text-align: center !important;
+        border: none !important;
+    }
+
+    .mart-body .seller-product-table td[colspan]::before {
+        content: none !important;
+    }
+
+    /* Pagination */
+    .mart-body .seller-dashboard .order-pagination {
+        margin-top: 16px !important;
+        padding: 10px 0 !important;
+    }
+
+    .mart-body .seller-dashboard .order-page-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px !important;
+    }
+
+    /* Tombol kembali */
+    .mart-body .seller-dashboard-back,
+    .mart-body .seller-dashboard .uin-back-home {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        min-height: 44px !important;
+        margin-top: 16px !important;
+        box-sizing: border-box;
+    }
+}
+
+
+/* Mobile dengan layar kecil */
+
+@media screen and (max-width: 360px) {
+
+    .mart-body .seller-dashboard-card {
+        padding: 12px !important;
+    }
+
+    .mart-body .seller-dashboard-card strong {
+        font-size: 22px !important;
+    }
+
+    .mart-body .seller-product-panel {
+        padding: 10px !important;
+    }
+
+    .mart-body .seller-product-table tbody tr {
+        padding: 10px !important;
+    }
+}
+/* =========================================================
+   13. TAMBAH & EDIT PRODUK - MOBILE RESPONSIVE
+   ========================================================= */
+
+@media screen and (max-width: 767px) {
+
+    /* Layout utama */
+
+    .mart-body .sp-create,
+    .mart-body .sp-edit {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        margin: 6px auto 24px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .sp-card,
+    .mart-body .sp-edit-card {
+        width: 100%;
+        min-width: 0;
+        border-radius: 13px !important;
+        box-sizing: border-box;
+    }
+
+    /* Header */
+
+    .mart-body .sp-header,
+    .mart-body .sp-edit-header {
+        padding: 18px 16px !important;
+    }
+
+    .mart-body .sp-header h1,
+    .mart-body .sp-edit-header h1 {
+        font-size: 24px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .mart-body .sp-header p,
+    .mart-body .sp-edit-header p {
+        font-size: 12px !important;
+        line-height: 1.6;
+    }
+
+    /* Isi formulir */
+
+    .mart-body .sp-body,
+    .mart-body .sp-edit-body {
+        padding: 14px !important;
+        min-width: 0;
+    }
+
+    /* Informasi dan peringatan */
+
+    .mart-body .sp-info,
+    .mart-body .sp-edit-notice,
+    .mart-body .sp-alert,
+    .mart-body .sp-edit-errors {
+        padding: 12px !important;
+        margin-bottom: 16px !important;
+        font-size: 12px !important;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    /* Form produk */
+
+    .mart-body .sp-field,
+    .mart-body .sp-edit-field {
+        min-width: 0;
+        margin-bottom: 16px !important;
+    }
+
+    .mart-body .sp-field label,
+    .mart-body .sp-edit-field > label {
+        font-size: 13px !important;
+        margin-bottom: 7px !important;
+    }
+
+    .mart-body .sp-field input,
+    .mart-body .sp-field select,
+    .mart-body .sp-field textarea,
+    .mart-body .sp-edit-field input,
+    .mart-body .sp-edit-field select,
+    .mart-body .sp-edit-field textarea {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: 48px !important;
+        padding: 10px 12px !important;
+        font-size: 16px !important;
+        border-radius: 9px !important;
+        box-sizing: border-box;
+    }
+
+    /* Harga dan stok */
+
+    .mart-body .sp-row,
+    .mart-body .sp-edit-row {
+        display: grid !important;
+        grid-template-columns:
+            minmax(0, 1.4fr)
+            minmax(0, 1fr) !important;
+        gap: 10px !important;
+    }
+
+    /* Deskripsi */
+
+    .mart-body .sp-field textarea,
+    .mart-body .sp-edit-field textarea {
+        min-height: 110px !important;
+        resize: vertical;
+    }
+
+    /* Keterangan input */
+
+    .mart-body .sp-help,
+    .mart-body .sp-edit-help,
+    .mart-body .sp-create-extra-help,
+    .mart-body .sp-extra-help {
+        font-size: 11px !important;
+        line-height: 1.6 !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* =====================================
+       FOTO UTAMA
+       ===================================== */
+
+    .mart-body .sp-create #photo,
+    .mart-body .sp-edit #photo {
+        min-height: 48px !important;
+        padding: 7px !important;
+        font-size: 12px !important;
+        overflow: hidden;
+    }
+
+    .mart-body .sp-create #photo::file-selector-button,
+    .mart-body .sp-edit #photo::file-selector-button {
+        border: 0;
+        border-radius: 6px;
+        padding: 9px 12px;
+        margin-right: 8px;
+        color: #800e19;
+        background: #fbe9ec;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .mart-body .sp-edit-main-photo,
+    .mart-body .uin-product-main-preview {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 180px !important;
+        object-fit: contain !important;
+        background: #f8f4f5;
+        border: 1px solid #e9e0e2;
+        border-radius: 10px;
+        margin-bottom: 10px !important;
+        box-sizing: border-box;
+    }
+
+    /* =====================================
+       FOTO TAMBAHAN
+       ===================================== */
+
+    .mart-body .sp-create-extra-section,
+    .mart-body .sp-extra-section {
+        padding: 10px !important;
+        margin: 16px 0 !important;
+        border-radius: 11px !important;
+    }
+
+    .mart-body .sp-create-extra-section h3,
+    .mart-body .sp-extra-heading h2 {
+        font-size: 16px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .mart-body .sp-create-extra-section p,
+    .mart-body .sp-extra-heading p {
+        font-size: 11px !important;
+        margin-bottom: 12px !important;
+    }
+
+    /* Tiga foto dalam satu baris */
+
+    .mart-body .sp-create-extra-grid,
+    .mart-body .sp-extra-photo-grid {
+        display: grid !important;
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr)) !important;
+        gap: 7px !important;
+        align-items: stretch !important;
+    }
+
+    .mart-body .sp-create-extra-box,
+    .mart-body .sp-extra-photo-box {
+        position: relative;
+        min-width: 0 !important;
+        padding: 6px !important;
+        border-radius: 9px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .sp-create-extra-box > label,
+    .mart-body .sp-extra-photo-box > label {
+        font-size: 10px !important;
+        line-height: 1.4;
+        margin-bottom: 7px !important;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .sp-create-preview-area {
+        height: auto !important;
+        aspect-ratio: 1 / 1;
+        margin-bottom: 8px !important;
+    }
+
+    .mart-body .sp-create-preview,
+    .mart-body .sp-create-empty,
+    .mart-body .sp-extra-preview,
+    .mart-body .sp-extra-placeholder {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 1 / 1;
+        border-radius: 7px !important;
+        font-size: 10px !important;
+        margin-bottom: 8px !important;
+        box-sizing: border-box;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    /* Input file tambahan */
+
+    .mart-body .sp-create-extra-box input[type="file"],
+    .mart-body .sp-extra-photo-box input[type="file"] {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: 44px !important;
+        padding: 0 !important;
+        font-size: 0 !important;
+        border: 0 !important;
+        overflow: hidden;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+    .mart-body .sp-create-extra-box
+    input[type="file"]::file-selector-button,
+
+    .mart-body .sp-extra-photo-box
+    input[type="file"]::file-selector-button {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        padding: 6px 2px;
+        border: 0;
+        border-radius: 6px;
+        margin: 0;
+        background: #fbe9ec;
+        color: #800e19;
+        font-size: 10px;
+        font-weight: 700;
+        white-space: normal;
+        cursor: pointer;
+    }
+
+    /* Nama foto terpilih */
+
+    .mart-body .uin-product-file-name {
+        display: block;
+        font-size: 10px;
+        line-height: 1.4;
+        margin-top: 5px;
+        color: #777777;
+        overflow-wrap: anywhere;
+    }
+
+    /* =====================================
+       TOMBOL SIMPAN
+       ===================================== */
+
+    .mart-body .sp-submit,
+    .mart-body .sp-edit-submit {
+        width: 100% !important;
+        min-height: 48px !important;
+        padding: 12px !important;
+        font-size: 14px !important;
+        border-radius: 9px !important;
+        box-sizing: border-box;
+    }
+
+    /* Tombol kembali */
+
+    .mart-body .sp-back-actions {
+        display: grid !important;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        margin-top: 12px !important;
+    }
+
+    .mart-body .sp-back,
+    .mart-body .sp-edit-back {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        min-height: 44px !important;
+        padding: 10px 6px !important;
+        font-size: 12px !important;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}
+
+
+/* Mobile dengan layar kecil */
+
+@media screen and (max-width: 360px) {
+
+    .mart-body .sp-body,
+    .mart-body .sp-edit-body {
+        padding: 11px !important;
+    }
+
+    .mart-body .sp-create-extra-grid,
+    .mart-body .sp-extra-photo-grid {
+        gap: 5px !important;
+    }
+
+    .mart-body .sp-create-extra-box,
+    .mart-body .sp-extra-photo-box {
+        padding: 4px !important;
+    }
+
+    .mart-body .sp-row,
+    .mart-body .sp-edit-row {
+        grid-template-columns: 1fr !important;
+        gap: 0 !important;
+    }
+}
+/* =========================================================
+   14. PESANAN MASUK SELLER - MOBILE RESPONSIVE
+   ========================================================= */
+
+@media screen and (max-width: 767px) {
+
+    /* Layout utama */
+
+    .mart-body .so-page {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 6px auto 24px !important;
+        box-sizing: border-box;
+    }
+
+    /* Header halaman */
+
+    .mart-body .so-header {
+        padding: 20px 16px !important;
+        border-radius: 12px !important;
+        margin-bottom: 14px !important;
+    }
+
+    .mart-body .so-header h1 {
+        font-size: 24px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .mart-body .so-header p {
+        font-size: 13px !important;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    /* =====================================
+       STATISTIK PESANAN
+       ===================================== */
+
+    .mart-body .so-stats {
+        display: grid !important;
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .mart-body .so-stat {
+        min-width: 0 !important;
+        padding: 12px 6px !important;
+        margin: 0 !important;
+        border-radius: 10px !important;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .mart-body .so-stat span {
+        display: block;
+        font-size: 11px !important;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .so-stat strong {
+        display: block;
+        font-size: 26px !important;
+        margin-top: 8px !important;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    /* Total pesanan */
+
+    .mart-body .so-stat:nth-child(1) strong {
+        color: #800e19 !important;
+    }
+
+    /* Pesanan menunggu */
+
+    .mart-body .so-stat:nth-child(2) strong {
+        color: #a16c13 !important;
+    }
+
+    /* Pesanan selesai */
+
+    .mart-body .so-stat:nth-child(3) strong {
+        color: #168353 !important;
+    }
+
+    /* =====================================
+       DAFTAR PESANAN PELANGGAN
+       ===================================== */
+
+    .mart-body .so-panel {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .so-panel-title {
+        padding: 4px 0 14px !important;
+        font-size: 18px !important;
+        font-weight: 800;
+        background: transparent !important;
+        border: none !important;
+    }
+
+    .mart-body .so-table-wrap {
+        width: 100% !important;
+        min-width: 0 !important;
+        overflow: visible !important;
+    }
+
+    /* Tabel menjadi kartu pesanan */
+
+    .mart-body .so-table {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        border: 0 !important;
+    }
+
+    .mart-body .so-table thead {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .mart-body .so-table tbody {
+        display: grid !important;
+        width: 100%;
+        gap: 12px !important;
+    }
+
+    .mart-body .so-table tbody tr {
+        display: flex !important;
+        flex-direction: column;
+        width: 100% !important;
+        min-width: 0;
+        padding: 14px !important;
+        background: #ffffff;
+        border: 1px solid #e9e1e3 !important;
+        border-radius: 12px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .so-table tbody td {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 8px 0 !important;
+        border: none !important;
+        font-size: 13px !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        text-align: right;
+        box-sizing: border-box;
+    }
+
+    .mart-body .so-table tbody td::before {
+        font-size: 12px;
+        font-weight: 500;
+        color: #827980;
+        text-align: left;
+    }
+
+    /* Nomor dan tanggal pesanan */
+
+    .mart-body .so-table td:nth-child(1) {
+        display: block !important;
+        text-align: left !important;
+        padding-top: 0 !important;
+        padding-bottom: 12px !important;
+        margin-bottom: 4px;
+        border-bottom: 1px solid #eee5e7 !important;
+    }
+
+    .mart-body .so-table td:nth-child(1) strong {
+        display: block;
+        font-size: 13px !important;
+        color: #29232a;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .so-small {
+        font-size: 11px !important;
+        margin-top: 4px !important;
+        color: #888888;
+    }
+
+    /* Pelanggan */
+
+    .mart-body .so-table td:nth-child(2)::before {
+        content: "Pelanggan";
+    }
+
+    /* Jumlah produk terjual */
+
+    .mart-body .so-table td:nth-child(3)::before {
+        content: "Produk Terjual";
+    }
+
+    /* Subtotal toko */
+
+    .mart-body .so-table td:nth-child(4)::before {
+        content: "Subtotal Toko";
+    }
+
+    .mart-body .so-table td:nth-child(4) strong {
+        font-size: 17px !important;
+        font-weight: 800 !important;
+        color: #800e19 !important;
+    }
+
+    /* Status pesanan */
+
+    .mart-body .so-table td:nth-child(5)::before {
+        content: "Status";
+    }
+
+    .mart-body .so-status {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 10px !important;
+        font-size: 11px !important;
+        line-height: 1.4;
+        border-radius: 20px !important;
+        white-space: normal !important;
+        max-width: 100%;
+    }
+
+    /* =====================================
+       TOMBOL DETAIL PESANAN
+       ===================================== */
+
+    .mart-body .so-table td:nth-child(6) {
+        margin-top: 5px;
+        padding-top: 12px !important;
+        padding-bottom: 0 !important;
+        border-top: 1px solid #eee5e7 !important;
+    }
+
+    .mart-body .so-table .so-btn {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        min-height: 44px !important;
+        padding: 12px !important;
+        font-size: 13px !important;
+        font-weight: 700;
+        text-align: center;
+        border-radius: 8px !important;
+        box-sizing: border-box;
+    }
+
+    /* Kondisi tanpa pesanan */
+
+    .mart-body .so-empty {
+        padding: 24px 14px !important;
+        background: #ffffff;
+        border: 1px solid #e9e1e3;
+        border-radius: 12px;
+    }
+
+    .mart-body .so-table td[colspan] {
+        display: block !important;
+        text-align: center !important;
+        border: none !important;
+    }
+
+    .mart-body .so-table td[colspan]::before {
+        content: none !important;
+    }
+
+    /* =====================================
+       PAGINATION
+       ===================================== */
+
+    .mart-body .so-pagination {
+        padding: 14px 0 !important;
+    }
+
+    .mart-body .so-page .order-pagination {
+        margin-top: 14px !important;
+        padding: 12px 0 !important;
+    }
+
+    .mart-body .so-page .order-page-summary {
+        font-size: 12px !important;
+        text-align: center;
+    }
+
+    .mart-body .so-page .order-page-buttons {
+        display: flex !important;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px !important;
+    }
+
+    .mart-body .so-page .order-page-btn {
+        min-height: 40px;
+        padding: 8px !important;
+        font-size: 11px !important;
+    }
+
+    /* =====================================
+       TOMBOL KEMBALI
+       ===================================== */
+
+    .mart-body .so-footer {
+        display: grid !important;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        margin-top: 16px !important;
+    }
+
+    .mart-body .so-footer a {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        min-height: 44px !important;
+        padding: 10px 6px !important;
+        margin: 0 !important;
+        font-size: 12px !important;
+        line-height: 1.5;
+        text-align: center;
+        border-radius: 8px !important;
+        box-sizing: border-box;
+    }
+}
+
+
+/* Mobile dengan layar kecil */
+
+@media screen and (max-width: 360px) {
+
+    .mart-body .so-stats {
+        gap: 5px !important;
+    }
+
+    .mart-body .so-stat {
+        padding: 10px 4px !important;
+    }
+
+    .mart-body .so-stat span {
+        font-size: 10px !important;
+    }
+
+    .mart-body .so-stat strong {
+        font-size: 22px !important;
+    }
+
+    .mart-body .so-table tbody tr {
+        padding: 11px !important;
+    }
+
+    .mart-body .so-footer {
+        grid-template-columns: 1fr !important;
+    }
+}
+/* =========================================================
+   15. DETAIL PESANAN SELLER - MOBILE RESPONSIVE
+   ========================================================= */
+
+@media screen and (max-width: 767px) {
+
+    /* Layout utama */
+
+    .mart-body .sod-page {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 6px auto 24px !important;
+        box-sizing: border-box;
+    }
+
+    /* Header halaman */
+
+    .mart-body .sod-header {
+        padding: 20px 16px !important;
+        margin-bottom: 14px !important;
+        border-radius: 12px !important;
+    }
+
+    .mart-body .sod-header h1 {
+        font-size: 24px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .mart-body .sod-header p {
+        font-size: 12px !important;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    /* Kartu informasi */
+
+    .mart-body .sod-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 16px !important;
+        margin-bottom: 14px !important;
+        border-radius: 12px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .sod-card h2 {
+        font-size: 17px !important;
+        line-height: 1.4;
+        margin-bottom: 14px !important;
+    }
+
+    /* =====================================
+       INFORMASI PESANAN
+       ===================================== */
+
+    .mart-body .sod-info {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between;
+        align-items: center !important;
+        flex-wrap: wrap;
+        gap: 8px !important;
+        padding: 12px 0 !important;
+    }
+
+    .mart-body .sod-info > span {
+        width: auto !important;
+        min-width: 0;
+        font-size: 12px !important;
+        margin: 0 !important;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .sod-info > strong {
+        min-width: 0;
+        max-width: 100%;
+        font-size: 13px !important;
+        margin: 0 !important;
+        text-align: right !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* Status pesanan */
+
+    .mart-body .sod-status {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: auto !important;
+        max-width: 100% !important;
+        min-height: 0 !important;
+        padding: 6px 10px !important;
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+        border-radius: 20px !important;
+        white-space: normal !important;
+        box-sizing: border-box;
+    }
+
+    /* =====================================
+       PRODUK TOKO ANDA
+       ===================================== */
+
+    .mart-body .sod-table-wrap {
+        width: 100% !important;
+        min-width: 0 !important;
+        overflow: visible !important;
+    }
+
+    /* Tabel menjadi kartu produk */
+
+    .mart-body .sod-table {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        border: 0 !important;
+    }
+
+    .mart-body .sod-table thead {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .mart-body .sod-table tbody {
+        display: grid !important;
+        width: 100%;
+        gap: 10px !important;
+    }
+
+    .mart-body .sod-table tbody tr {
+        display: flex !important;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        padding: 12px !important;
+        border: 1px solid #e9e1e3 !important;
+        border-radius: 10px !important;
+        background: #ffffff;
+        box-sizing: border-box;
+    }
+
+    .mart-body .sod-table tbody td {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 9px 0 !important;
+        border: 0 !important;
+        font-size: 13px !important;
+        text-align: right;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+    }
+
+    .mart-body .sod-table tbody td::before {
+        color: #827980;
+        font-size: 12px;
+        font-weight: 500;
+        text-align: left;
+    }
+
+    /* Nama produk */
+
+    .mart-body .sod-table td:nth-child(1) {
+        display: block !important;
+        text-align: left !important;
+        padding-top: 0 !important;
+        padding-bottom: 12px !important;
+        margin-bottom: 4px;
+        border-bottom: 1px solid #eee5e7 !important;
+        font-size: 15px !important;
+        font-weight: 700;
+    }
+
+    /* Harga satuan */
+
+    .mart-body .sod-table td:nth-child(2)::before {
+        content: "Harga Satuan";
+    }
+
+    /* Jumlah produk */
+
+    .mart-body .sod-table td:nth-child(3)::before {
+        content: "Jumlah";
+    }
+
+    /* Subtotal produk */
+
+    .mart-body .sod-table td:nth-child(4)::before {
+        content: "Subtotal";
+    }
+
+    .mart-body .sod-table td:nth-child(4) {
+        padding-top: 12px !important;
+        padding-bottom: 0 !important;
+        margin-top: 5px;
+        border-top: 1px solid #eee5e7 !important;
+        font-size: 15px !important;
+        color: #800e19;
+        font-weight: 800;
+    }
+
+    .mart-body .sod-table td[colspan] {
+        display: block !important;
+        text-align: center !important;
+        border: none !important;
+    }
+
+    .mart-body .sod-table td[colspan]::before {
+        content: none !important;
+    }
+
+    /* Subtotal seluruh produk toko */
+
+    .mart-body .sod-total {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px !important;
+        background: #fcf4f5;
+        padding: 13px !important;
+        margin-top: 14px !important;
+        border-radius: 9px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .sod-total span {
+        font-size: 12px !important;
+        font-weight: 700;
+    }
+
+    .mart-body .sod-total strong {
+        font-size: 19px !important;
+        color: #800e19 !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* Catatan informasi */
+
+    .mart-body .sod-note {
+        font-size: 12px !important;
+        line-height: 1.7 !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* =====================================
+       FORM JADWAL PENGIRIMAN
+       ===================================== */
+
+    .mart-body .sod-card form {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .mart-body .sod-card form label {
+        font-size: 13px !important;
+        line-height: 1.5;
+    }
+
+    .mart-body .sod-card input:not([type="hidden"])
+    :not([type="checkbox"]):not([type="radio"]) {
+        max-width: 100%;
+    }
+
+    .mart-body .sod-card input[type="datetime-local"],
+    .mart-body .sod-card input[type="date"],
+    .mart-body .sod-card input[type="time"],
+    .mart-body .sod-card input[type="text"],
+    .mart-body .sod-card select,
+    .mart-body .sod-card textarea {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: 48px !important;
+        padding: 11px 12px !important;
+        font-size: 16px !important;
+        border-radius: 9px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .sod-card textarea {
+        min-height: 105px !important;
+        resize: vertical;
+    }
+
+    /* =====================================
+       TOMBOL SIMPAN & KONFIRMASI
+       ===================================== */
+
+    .mart-body .sod-card form button[type="submit"],
+    .mart-body .sod-card form button:not([type]) {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        min-height: 48px !important;
+        padding: 12px !important;
+        font-size: 14px !important;
+        border-radius: 9px !important;
+        box-sizing: border-box;
+        white-space: normal !important;
+        text-align: center;
+    }
+
+    /* Proses pengiriman */
+
+    .mart-body .sod-steps {
+        display: grid !important;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    .mart-body .sod-step {
+        min-width: 0 !important;
+        min-height: 46px !important;
+        padding: 9px 6px !important;
+        font-size: 11px !important;
+        line-height: 1.5 !important;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    /* Tombol kembali */
+
+    .mart-body .sod-page .uin-back-home,
+    .mart-body .sod-page .sod-back,
+    .mart-body .sod-page a[href$="/toko-saya/pesanan"] {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        min-height: 44px !important;
+        padding: 12px !important;
+        font-size: 13px !important;
+        text-align: center;
+        border-radius: 9px !important;
+        box-sizing: border-box;
+    }
+}
+
+
+/* Mobile dengan layar kecil */
+
+@media screen and (max-width: 360px) {
+
+    .mart-body .sod-card {
+        padding: 12px !important;
+    }
+
+    .mart-body .sod-header h1 {
+        font-size: 22px !important;
+    }
+
+    .mart-body .sod-table tbody tr {
+        padding: 10px !important;
+    }
+
+    .mart-body .sod-total strong {
+        font-size: 17px !important;
+    }
+
+    .mart-body .sod-step {
+        font-size: 10px !important;
+    }
+}
+/* =========================================================
+   16. KEUANGAN SELLER - MOBILE RESPONSIVE
+   ========================================================= */
+
+@media screen and (max-width: 767px) {
+
+    /* Layout utama keuangan */
+
+    .mart-body .seller-finance {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 6px auto 24px !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .seller-finance h1 {
+        font-size: 24px !important;
+        line-height: 1.4;
+        margin-bottom: 8px !important;
+    }
+
+    /* =====================================
+       STATISTIK KEUANGAN
+       ===================================== */
+
+    .mart-body .seller-finance .finance-grid {
+        display: grid !important;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .mart-body .seller-finance .finance-card {
+        min-width: 0 !important;
+        padding: 14px 12px !important;
+        border-radius: 11px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .seller-finance .finance-card span {
+        font-size: 12px !important;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .seller-finance .finance-card strong {
+        font-size: 18px !important;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    /* =====================================
+       RIWAYAT TRANSAKSI
+       ===================================== */
+
+    .mart-body .seller-finance .finance-history {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+        margin-top: 18px !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .seller-finance .history-heading {
+        display: flex !important;
+        align-items: center;
+        gap: 12px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .mart-body .seller-finance .history-heading-icon {
+        flex-shrink: 0;
+    }
+
+    .mart-body .seller-finance .history-heading h2 {
+        font-size: 18px !important;
+        line-height: 1.4;
+        margin-bottom: 5px !important;
+    }
+
+    .mart-body .seller-finance .history-heading p {
+        font-size: 12px !important;
+        line-height: 1.5;
+    }
+
+    /* Menghilangkan scroll horizontal */
+
+    .mart-body .seller-finance .finance-table-wrapper {
+        width: 100% !important;
+        min-width: 0 !important;
+        overflow: visible !important;
+        border: none !important;
+    }
+
+    /* Tabel menjadi kartu transaksi */
+
+    .mart-body .seller-finance .finance-table {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+    }
+
+    .mart-body .seller-finance .finance-table thead {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .mart-body .seller-finance .finance-table tbody {
+        display: grid !important;
+        width: 100%;
+        gap: 12px !important;
+    }
+
+    .mart-body .seller-finance .finance-table tbody tr {
+        display: flex !important;
+        flex-direction: column;
+        width: 100% !important;
+        min-width: 0;
+        padding: 14px !important;
+        background: #ffffff !important;
+        border: 1px solid #e9e1e3 !important;
+        border-radius: 12px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .seller-finance .finance-table tbody td {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 9px 0 !important;
+        border: 0 !important;
+        font-size: 13px !important;
+        text-align: right;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+    }
+
+    .mart-body .seller-finance .finance-table tbody td::before {
+        font-size: 12px;
+        font-weight: 500;
+        color: #777777;
+        text-align: left;
+    }
+
+    /* Informasi transaksi dan ikon */
+
+    .mart-body .seller-finance .finance-table td:nth-child(1) {
+        display: block !important;
+        text-align: left !important;
+        padding-top: 0 !important;
+        padding-bottom: 12px !important;
+        margin-bottom: 4px;
+        border-bottom: 1px solid #eee5e7 !important;
+    }
+
+    .mart-body .seller-finance .finance-table td:nth-child(1) strong {
+        font-size: 14px !important;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .seller-finance .finance-table td:nth-child(1) small {
+        font-size: 11px !important;
+        line-height: 1.5;
+        white-space: normal !important;
+    }
+
+    .mart-body .seller-finance .finance-table td:nth-child(1) > div {
+        min-width: 0 !important;
+        max-width: 100%;
+    }
+
+    /* Tanggal transaksi */
+
+    .mart-body .seller-finance .finance-table td:nth-child(2)::before {
+        content: "Tanggal";
+    }
+
+    /* Nominal transaksi */
+
+    .mart-body .seller-finance .finance-table td:nth-child(3)::before {
+        content: "Nominal";
+    }
+
+    .mart-body .seller-finance .finance-table td:nth-child(3) {
+        font-size: 16px !important;
+        font-weight: 700 !important;
+    }
+
+    .mart-body .seller-finance .finance-table td:nth-child(3) strong {
+        font-size: 16px !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* Keterangan transaksi */
+
+    .mart-body .seller-finance .finance-table td:nth-child(4)::before {
+        content: "Keterangan";
+    }
+
+    .mart-body .seller-finance .finance-table td:nth-child(4) {
+        margin-top: 4px;
+        padding-top: 12px !important;
+        padding-bottom: 0 !important;
+        border-top: 1px solid #eee5e7 !important;
+        font-size: 12px !important;
+        line-height: 1.6;
+    }
+
+    .mart-body .seller-finance .finance-table td:nth-child(4) > * {
+        max-width: 100%;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* Kondisi belum ada transaksi */
+
+    .mart-body .seller-finance .finance-table td[colspan] {
+        display: block !important;
+        padding: 20px 10px !important;
+        text-align: center !important;
+        border: none !important;
+    }
+
+    .mart-body .seller-finance .finance-table td[colspan]::before {
+        content: none !important;
+    }
+
+    /* =====================================
+       PAGINATION
+       ===================================== */
+
+    .mart-body .seller-finance .finance-pagination,
+    .mart-body .seller-finance .order-pagination {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        padding: 16px 0 !important;
+        margin-top: 12px !important;
+    }
+
+    .mart-body .seller-finance .finance-page-summary,
+    .mart-body .seller-finance .order-page-summary {
+        font-size: 12px !important;
+        text-align: center;
+        margin: 0 !important;
+    }
+
+    .mart-body .seller-finance .finance-page-buttons,
+    .mart-body .seller-finance .order-page-buttons {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px !important;
+        width: 100%;
+    }
+
+    .mart-body .seller-finance .finance-page-btn,
+    .mart-body .seller-finance .order-page-btn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        min-width: 32px !important;
+        min-height: 40px !important;
+        padding: 7px !important;
+        font-size: 11px !important;
+        border-radius: 7px !important;
+        box-sizing: border-box;
+    }
+}
+
+
+/* Mobile dengan layar kecil */
+
+@media screen and (max-width: 360px) {
+
+    .mart-body .seller-finance .finance-card {
+        padding: 12px 9px !important;
+    }
+
+    .mart-body .seller-finance .finance-card strong {
+        font-size: 16px !important;
+    }
+
+    .mart-body .seller-finance .finance-card span {
+        font-size: 11px !important;
+    }
+
+    .mart-body .seller-finance .finance-table tbody tr {
+        padding: 11px !important;
+    }
+
+    .mart-body .seller-finance .finance-page-buttons,
+    .mart-body .seller-finance .order-page-buttons {
+        gap: 4px !important;
+    }
+}
+/* =========================================================
+   17. REKENING BANK SELLER - MOBILE RESPONSIVE
+   ========================================================= */
+
+@media screen and (max-width: 767px) {
+
+    /* Layout halaman */
+
+    .mart-body .bank-page {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 6px auto 24px !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+    }
+
+    /* Navigasi kembali */
+
+    .mart-body .bank-back {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 13px !important;
+    }
+
+    /* Judul halaman */
+
+    .mart-body .bank-heading {
+        margin: 8px 0 16px !important;
+    }
+
+    .mart-body .bank-heading h1 {
+        font-size: 24px !important;
+        line-height: 1.4;
+        margin: 0 !important;
+    }
+
+    .mart-body .bank-heading p {
+        font-size: 13px !important;
+        line-height: 1.6;
+        margin-top: 6px !important;
+    }
+
+    /* Peringatan Sandbox */
+
+    .mart-body .bank-notice {
+        padding: 12px !important;
+        margin-bottom: 16px !important;
+        font-size: 12px !important;
+        line-height: 1.6;
+        border-radius: 9px !important;
+    }
+
+    /* Layout formulir dan rekening */
+
+    .mart-body .bank-grid {
+        grid-template-columns:
+            minmax(0, 1fr) !important;
+        gap: 14px !important;
+    }
+
+    .mart-body .bank-panel {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 16px !important;
+        border-radius: 12px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .bank-panel h2 {
+        font-size: 18px !important;
+        margin: 0 0 16px !important;
+        line-height: 1.4;
+    }
+
+    /* Form rekening */
+
+    .mart-body .bank-field {
+        min-width: 0;
+        margin-bottom: 16px !important;
+    }
+
+    .mart-body .bank-field label {
+        font-size: 13px !important;
+        font-weight: 600;
+        margin-bottom: 7px !important;
+    }
+
+    .mart-body .bank-field input,
+    .mart-body .bank-field select {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: 48px !important;
+        padding: 11px 12px !important;
+        font-size: 16px !important;
+        border-radius: 9px !important;
+        box-sizing: border-box;
+    }
+
+    /* Tombol simpan */
+
+    .mart-body .bank-submit {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        min-height: 48px !important;
+        padding: 12px !important;
+        font-size: 14px !important;
+        font-weight: 700;
+        border-radius: 9px !important;
+        box-sizing: border-box;
+    }
+
+    /* =====================================
+       REKENING TERDAFTAR
+       ===================================== */
+
+    .mart-body .bank-item {
+        padding: 14px !important;
+        margin-bottom: 12px !important;
+        border-radius: 10px !important;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .mart-body .bank-item:last-child {
+        margin-bottom: 0 !important;
+    }
+
+    .mart-body .bank-item h3 {
+        margin: 0 0 10px !important;
+        font-size: 15px !important;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .bank-number {
+        font-size: 21px !important;
+        letter-spacing: 1.5px !important;
+        margin: 6px 0 !important;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .bank-owner {
+        font-size: 12px !important;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .bank-default {
+        font-size: 12px !important;
+        margin-top: 10px !important;
+    }
+
+    /* Status verifikasi */
+
+    .mart-body .bank-badge {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+        font-weight: 600;
+        line-height: 1.4;
+        border-radius: 20px !important;
+        margin-top: 10px !important;
+    }
+
+    /* Notifikasi */
+
+    .mart-body .bank-success,
+    .mart-body .bank-error {
+        padding: 12px !important;
+        font-size: 13px !important;
+        line-height: 1.6;
+        margin-bottom: 14px !important;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .bank-empty {
+        padding: 24px 10px !important;
+        font-size: 13px !important;
+    }
+}
+
+
+/* Mobile dengan layar kecil */
+
+@media screen and (max-width: 360px) {
+
+    .mart-body .bank-panel {
+        padding: 12px !important;
+    }
+
+    .mart-body .bank-heading h1 {
+        font-size: 22px !important;
+    }
+
+    .mart-body .bank-item {
+        padding: 12px !important;
+    }
+}
+/* =========================================================
+   18. TARIK DANA SELLER - MOBILE RESPONSIVE
+   ========================================================= */
+
+@media screen and (max-width: 767px) {
+
+    /* Layout utama */
+
+    .mart-body .sw-page {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 6px auto 24px !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+    }
+
+    /* Navigasi kembali */
+
+    .mart-body .sw-back {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 13px !important;
+    }
+
+    /* Judul halaman */
+
+    .mart-body .sw-heading {
+        margin: 8px 0 16px !important;
+    }
+
+    .mart-body .sw-heading h1 {
+        font-size: 24px !important;
+        line-height: 1.4;
+        margin: 0 0 6px !important;
+    }
+
+    .mart-body .sw-muted {
+        font-size: 12px !important;
+        line-height: 1.6 !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* Peringatan Sandbox */
+
+    .mart-body .sw-notice {
+        padding: 12px !important;
+        margin-bottom: 16px !important;
+        font-size: 12px !important;
+        line-height: 1.6;
+        border-radius: 9px !important;
+    }
+
+    /* =====================================
+       SALDO TERSEDIA
+       ===================================== */
+
+    .mart-body .sw-balance {
+        padding: 20px !important;
+        margin-bottom: 16px !important;
+        border-radius: 14px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .sw-balance span {
+        font-size: 13px !important;
+        line-height: 1.6;
+    }
+
+    .mart-body .sw-balance strong {
+        font-size: 32px !important;
+        margin: 10px 0 !important;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    /* =====================================
+       FORM PENARIKAN
+       ===================================== */
+
+    .mart-body .sw-grid {
+        grid-template-columns:
+            minmax(0, 1fr) !important;
+        gap: 14px !important;
+    }
+
+    .mart-body .sw-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 16px !important;
+        border-radius: 12px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .sw-card h2 {
+        font-size: 18px !important;
+        margin: 0 0 16px !important;
+        line-height: 1.4;
+    }
+
+    .mart-body .sw-field {
+        min-width: 0;
+        margin-bottom: 16px !important;
+    }
+
+    .mart-body .sw-field label {
+        font-size: 13px !important;
+        margin-bottom: 7px !important;
+    }
+
+    .mart-body .sw-field select,
+    .mart-body .sw-field input,
+    .mart-body .sw-field textarea {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: 48px !important;
+        padding: 11px 12px !important;
+        font-size: 16px !important;
+        border-radius: 9px !important;
+        box-sizing: border-box;
+    }
+
+    .mart-body .sw-field textarea {
+        min-height: 100px !important;
+        resize: vertical;
+    }
+
+    .mart-body .sw-field small {
+        font-size: 12px !important;
+        line-height: 1.5;
+        margin-top: 6px !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* =====================================
+       PILIH NOMINAL CEPAT
+       ===================================== */
+
+    .mart-body .sw-quick {
+        display: grid !important;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        margin-top: 12px !important;
+    }
+
+    .mart-body .sw-quick button {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 44px !important;
+        padding: 10px 8px !important;
+        font-size: 13px !important;
+        font-weight: 650;
+        border-radius: 8px !important;
+        white-space: normal !important;
+        box-sizing: border-box;
+    }
+
+    /* =====================================
+       RINGKASAN PENARIKAN
+       ===================================== */
+
+    .mart-body .sw-summary {
+        padding: 14px !important;
+        margin-bottom: 14px !important;
+        border-radius: 10px !important;
+        background: #faf6f7;
+    }
+
+    .mart-body .sw-summary-row {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px !important;
+        padding: 10px 0 !important;
+        font-size: 13px !important;
+    }
+
+    .mart-body .sw-summary-row strong {
+        max-width: 100%;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    /* Total dana diterima */
+
+    .mart-body .sw-summary-row:nth-child(2) {
+        padding: 12px 0 !important;
+        margin: 4px 0;
+        border-top: 1px solid #eee0e2;
+        border-bottom: 1px solid #eee0e2;
+    }
+
+    .mart-body .sw-summary-row:nth-child(2) span {
+        font-weight: 700;
+    }
+
+    .mart-body #sw-total {
+        font-size: 20px !important;
+        font-weight: 800 !important;
+        color: #16834b !important;
+    }
+
+    .mart-body #sw-remaining {
+        font-size: 14px !important;
+        font-weight: 700;
+    }
+
+    /* =====================================
+       TOMBOL AJUKAN PENARIKAN
+       ===================================== */
+
+    .mart-body .sw-submit {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100% !important;
+        min-height: 48px !important;
+        padding: 12px !important;
+        font-size: 14px !important;
+        font-weight: 700;
+        border-radius: 9px !important;
+        box-sizing: border-box;
+    }
+
+    /* Tetap nonaktif jika nominal tidak valid */
+
+    .mart-body .sw-submit:disabled {
+        opacity: .45;
+        cursor: not-allowed;
+    }
+
+    /* =====================================
+       RIWAYAT PENARIKAN
+       ===================================== */
+
+    .mart-body .sw-history {
+        padding: 14px !important;
+        margin-bottom: 12px !important;
+        border: 1px solid #eee0e2 !important;
+        border-radius: 10px !important;
+        background: #ffffff;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .mart-body .sw-history:last-of-type {
+        margin-bottom: 0 !important;
+    }
+
+    .mart-body .sw-history-top {
+        align-items: center;
+        gap: 8px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .mart-body .sw-history-top strong {
+        font-size: 18px !important;
+        font-weight: 800;
+        color: #800e19;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .sw-history .sw-muted {
+        font-size: 12px !important;
+        line-height: 1.6 !important;
+        margin: 6px 0 !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* Status penarikan */
+
+    .mart-body .sw-badge {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 10px !important;
+        font-size: 11px !important;
+        font-weight: 600;
+        line-height: 1.4;
+        border-radius: 20px !important;
+        white-space: normal;
+    }
+
+    /* Pesan berhasil dan kesalahan */
+
+    .mart-body .sw-success,
+    .mart-body .sw-error {
+        padding: 12px !important;
+        font-size: 13px !important;
+        line-height: 1.6;
+        margin-bottom: 14px !important;
+        overflow-wrap: anywhere;
+    }
+
+    .mart-body .sw-empty {
+        padding: 24px 12px !important;
+        font-size: 13px !important;
+    }
+}
+
+
+/* Mobile dengan layar kecil */
+
+@media screen and (max-width: 360px) {
+
+    .mart-body .sw-card {
+        padding: 12px !important;
+    }
+
+    .mart-body .sw-heading h1 {
+        font-size: 22px !important;
+    }
+
+    .mart-body .sw-balance {
+        padding: 16px !important;
+    }
+
+    .mart-body .sw-balance strong {
+        font-size: 28px !important;
+    }
+
+    .mart-body .sw-history {
+        padding: 11px !important;
+    }
+
+    .mart-body #sw-total {
+        font-size: 17px !important;
+    }
+}
+/* =========================================================
+   PROFILE PASSWORD - DESKTOP & MOBILE FIX
+   ========================================================= */
+
+.mart-body .profile-page .uin-profile-password {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* Input kata sandi */
+
+.mart-body .profile-page .uin-profile-password input {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 48px !important;
+
+    padding: 12px 48px 12px 14px !important;
+    margin: 0 !important;
+
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
+}
+
+/* Tombol tampilkan dan sembunyikan kata sandi */
+
+.mart-body .profile-page .uin-profile-password-toggle {
+    position: absolute !important;
+    top: 50% !important;
+    right: 4px !important;
+    left: auto !important;
+    bottom: auto !important;
+
+    transform: translateY(-50%) !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 8px !important;
+
+    color: #777 !important;
+    cursor: pointer;
+    z-index: 2;
+
+    transition: color .15s ease;
+}
+
+/* Ikon mata */
+
+.mart-body .profile-page .uin-profile-password-toggle svg {
+    display: block !important;
+    width: 20px !important;
+    height: 20px !important;
+    flex-shrink: 0;
+}
+
+.mart-body .profile-page .uin-profile-password-toggle:hover {
+    color: #800e19 !important;
+}
+
+.mart-body .profile-page
+.uin-profile-password-toggle:focus-visible {
+    outline: 2px solid #800e19;
+    outline-offset: -4px;
+}
+
+/* Status ikon saat kata sandi ditampilkan */
+
+.mart-body .profile-page
+.uin-profile-password-toggle .uin-eye-slash {
+    display: block;
+}
+
+.mart-body .profile-page
+.uin-profile-password-toggle[aria-pressed="true"]
+.uin-eye-slash {
+    display: none !important;
+}
+
+/* Menghindari ikon mata ganda pada Microsoft Edge */
+
+.mart-body .profile-page
+.uin-profile-password input::-ms-reveal {
+    display: none;
+}
+
+/* Penyesuaian mobile */
+
+@media screen and (max-width: 767px) {
+
+    .mart-body .profile-page .uin-profile-password input {
+        height: 48px !important;
+        font-size: 16px !important;
+    }
+}
+/* =========================================================
+   PAGINATION AJAX - CUSTOMER & SELLER
+   ========================================================= */
+
+.mart-body .order-pagination a,
+.mart-body .finance-pagination a {
+    transition:
+        background-color .15s ease,
+        border-color .15s ease,
+        color .15s ease;
+}
+
+/* Loading tanpa kedipan halaman */
+
+.mart-body .uin-pagination-loading {
+    cursor: progress;
+}
+
+.mart-body .uin-pagination-loading .order-pagination,
+.mart-body .uin-pagination-loading .finance-pagination {
+    cursor: progress;
+}
+
+/* Notifikasi gagal memuat halaman */
+
+#uinPaginationToast {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 99999;
+
+    max-width: 380px;
+    padding: 14px 18px;
+
+    background: #b42318;
+    color: #fff;
+
+    font-size: 13px;
+    line-height: 1.6;
+    font-weight: 600;
+
+    border-radius: 10px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.15);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity .2s ease;
+    box-sizing: border-box;
+}
+
+#uinPaginationToast.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media screen and (max-width: 767px) {
+
+    #uinPaginationToast {
+        top: 12px;
+        right: 12px;
+        left: 12px;
+        max-width: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #uinPaginationToast,
+    .mart-body .order-pagination a,
+    .mart-body .finance-pagination a {
+        transition: none;
+    }
+}
+}

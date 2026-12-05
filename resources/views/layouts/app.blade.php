@@ -27,12 +27,15 @@
 
     <!-- CSS SMOOTH NAVIGATION -->
 <link rel="stylesheet"
-      href="{{ asset('assets/uin-smooth.css') }}?v=1">
+      href="{{ asset('assets/uin-smooth.css') }}?v=4">
 
 @stack('styles')
 
 <link rel="stylesheet"
-      href="{{ asset('assets/uin-cart-ajax.css') }}?v=1">
+      href="{{ asset('assets/uin-cart-ajax.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('assets/uin-responsive.css') }}?v=18">
+
+@vite('resources/js/app.js')
 
 </head>
 
@@ -163,15 +166,37 @@
 
         <div class="mart-shop mart-global-layout">
 
-            <div class="mart-global-sidebar-wrapper">
+   <div class="mart-global-sidebar-wrapper">
 
-                <div id="martGlobalSidebar">
-                    @include('components.global-sidebar')
-                </div>
+    <!-- Menu navigasi khusus mobile -->
+    <button type="button"
+            class="uin-mobile-menu-toggle"
+            id="martSidebarToggle"
+            aria-expanded="false"
+            aria-controls="martGlobalSidebar">
 
-            </div>
+        <svg class="mart-icon" viewBox="0 0 24 24"
+             aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
 
-            <div class="mart-content mart-global-content">
+        <span>Menu UIN Mart</span>
+
+        <svg class="mart-icon uin-menu-chevron"
+             viewBox="0 0 24 24"
+             aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+        </svg>
+
+    </button>
+
+    <div id="martGlobalSidebar">
+        @include('components.global-sidebar')
+    </div>
+
+</div>
+
+            <div class="mart-content mart-global-content uin-navigation-content">
                 @yield('content')
             </div>
 
@@ -190,29 +215,8 @@
     @stack('scripts')
 
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const toggle = document.getElementById('martSidebarToggle');
-            const sidebar = document.getElementById('martGlobalSidebar');
+<script src="{{ asset('assets/uin-cart-ajax.js') }}?v=3" defer></script>
 
-            if (!toggle || !sidebar) {
-                return;
-            }
-
-            toggle.addEventListener('click', function() {
-                const isHidden = sidebar.hidden;
-
-                sidebar.hidden = !isHidden;
-                toggle.setAttribute('aria-expanded', String(isHidden));
-
-                toggle.textContent = isHidden ?
-                    'Tutup Semua Kategori' :
-                    'Buka Semua Kategori';
-            });
-        });
-    </script>
-
-<script src="{{ asset('assets/uin-cart-ajax.js') }}?v=1" defer></script>
 
 
     <!-- GLOBAL HEADER SCROLL -->

@@ -132,10 +132,17 @@ class SellerWithdrawalController extends Controller
 
         }, 3);
 
-        return back()->with(
-            'success',
-            'Pengajuan penarikan berhasil disetujui.'
-        );
+ if ($request->expectsJson()) {
+    return response()->json([
+        'success' => true,
+        'message' => 'Pengajuan penarikan berhasil disetujui.',
+    ]);
+}
+
+return back()->with(
+    'success',
+    'Pengajuan penarikan berhasil disetujui.'
+);
     }
 
     // Menolak pengajuan dan mengembalikan saldo
@@ -202,10 +209,17 @@ class SellerWithdrawalController extends Controller
 
         }, 3);
 
-        return back()->with(
-            'success',
-            'Penarikan ditolak. Saldo seller telah dikembalikan.'
-        );
+ if ($request->expectsJson()) {
+    return response()->json([
+        'success' => true,
+        'message' => 'Penarikan ditolak. Saldo seller telah dikembalikan.',
+    ]);
+}
+
+return back()->with(
+    'success',
+    'Penarikan ditolak. Saldo seller telah dikembalikan.'
+);
     }
 
     // Mengonfirmasi pencairan dana simulasi
@@ -269,10 +283,17 @@ class SellerWithdrawalController extends Controller
 
         }, 3);
 
-        return back()->with(
-            'success',
-            'Pencairan dana simulasi berhasil diselesaikan.'
-        );
+ if ($request->expectsJson()) {
+    return response()->json([
+        'success' => true,
+        'message' => 'Pencairan dana simulasi berhasil diselesaikan.',
+    ]);
+}
+
+return back()->with(
+    'success',
+    'Pencairan dana simulasi berhasil diselesaikan.'
+);
     }
 
     // Mencegah admin memproses pengajuan sendiri

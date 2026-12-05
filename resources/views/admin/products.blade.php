@@ -99,7 +99,7 @@
 </div>
 
 
-<section class="ua-stat-grid">
+<section class="ua-stat-grid ua-product-mobile-stats">
     <article class="ua-stat">
         <span class="ua-stat-icon">▣</span>
         <span class="ua-stat-label">Total Produk</span>
@@ -122,7 +122,7 @@
     </article>
 </section>
 
-<section class="ua-panel ua-products-panel">
+<section class="ua-panel ua-products-panel ua-product-mobile-panel">
 
     <div class="ua-panel-title ua-products-title">
         <div>
@@ -407,6 +407,3 @@
 </style>
 
 @endsection
-@push('scripts')
-<script src="{{ asset('assets/uin-admin-products-ajax.js') }}?v=1" defer></script>
-@endpush

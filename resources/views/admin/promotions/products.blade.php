@@ -93,10 +93,13 @@
                                 ? round($normalPrice * (100 - $percentage) / 100, 2)
                                 : $normalPrice;
 
-                            $formId = 'discount-form-' . $product->id;
-                        @endphp
+                        $formId = 'discount-form-' . $product->id;
+@endphp
 
-                        <tr>
+<tr
+    data-discount-row="{{ $product->id }}"
+    data-normal-price="{{ $normalPrice }}"
+>
                             <td>
                                 <strong>{{ $product->name }}</strong>
                                 <small>ID: {{ $product->id }}</small>
@@ -172,56 +175,65 @@
                                     </option>
                                 </select>
 
-                                @if($isActive)
-                                    <span class="ua-promo-status on">
-                                        Sedang Berlaku
-                                    </span>
-                                @else
-                                    <span class="ua-promo-status off">
-                                        Tidak Berlaku
-                                    </span>
-                                @endif
+                          @if($isActive)
+    <span class="ua-promo-status on"
+          data-discount-status>
+        Sedang Berlaku
+    </span>
+@else
+    <span class="ua-promo-status off"
+          data-discount-status>
+        Tidak Berlaku
+    </span>
+@endif
                             </td>
 
-                            <td>
-                                @if($isActive)
-                                    <small class="ua-promo-old">
-                                        Rp {{ number_format($normalPrice, 0, ',', '.') }}
-                                    </small>
+ 
+<td data-discount-price>
+    @if($isActive)
 
-                                    <strong class="ua-promo-new">
-                                        Rp {{ number_format($finalPrice, 0, ',', '.') }}
-                                    </strong>
+        <small class="ua-promo-old">
+            Rp {{ number_format($normalPrice, 0, ',', '.') }}
+        </small>
 
-                                    <span class="ua-promo-badge">
-                                        -{{ $percentage }}%
-                                    </span>
-                                @else
-                                    <strong>
-                                        Rp {{ number_format($normalPrice, 0, ',', '.') }}
-                                    </strong>
-                                @endif
-                            </td>
+        <strong class="ua-promo-new">
+            Rp {{ number_format($finalPrice, 0, ',', '.') }}
+        </strong>
 
-                            <td>
-                                <form
-                                    id="{{ $formId }}"
-                                    method="POST"
-                                    action="{{ route('admin.promotions.products.update', $product) }}"
-                                >
-                                    @csrf
-                                    @method('PUT')
-                                </form>
+        <span class="ua-promo-badge">
+            -{{ $percentage }}%
+        </span>
 
-                                <button
-                                    form="{{ $formId }}"
-                                    type="submit"
-                                    class="ua-promo-save"
-                                >
-                                    Simpan
-                                </button>
-                            </td>
-                        </tr>
+    @else
+
+        <strong>
+            Rp {{ number_format($normalPrice, 0, ',', '.') }}
+        </strong>
+
+    @endif
+</td>
+
+<td>
+    <form
+        id="{{ $formId }}"
+        method="POST"
+        data-discount-form
+        action="{{ route('admin.promotions.products.update', $product) }}"
+    >
+        @csrf
+        @method('PUT')
+    </form>
+
+    <button
+        form="{{ $formId }}"
+        type="submit"
+        class="ua-promo-save"
+    >
+        Simpan
+    </button>
+</td>
+</tr>
+
 
                     @empty
                         <tr>

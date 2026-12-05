@@ -508,120 +508,7 @@
 </div>
 
 <!-- PREVIEW FOTO TAMBAHAN -->
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
 
-        document.querySelectorAll(
-            '.sp-create-extra-box input[type="file"]'
-        ).forEach(function(input) {
-
-            const preview = document.getElementById(
-                input.dataset.preview
-            );
-
-            const empty = document.getElementById(
-                input.dataset.empty
-            );
-
-            let objectUrl = null;
-
-            input.addEventListener('change', function() {
-
-                const file = input.files[0];
-
-                if (objectUrl) {
-                    URL.revokeObjectURL(objectUrl);
-                    objectUrl = null;
-                }
-
-                if (!file) {
-                    preview.removeAttribute('src');
-                    preview.style.display = 'none';
-                    empty.style.display = 'flex';
-                    return;
-                }
-
-                const allowed = [
-                    'image/jpeg',
-                    'image/png',
-                    'image/webp'
-                ];
-
-                if (
-                    !allowed.includes(file.type) ||
-                    file.size > 2 * 1024 * 1024
-                ) {
-                    alert(
-                        'Gunakan JPG, PNG, atau WebP. Maksimal 2 MB.'
-                    );
-
-                    input.value = '';
-                    preview.removeAttribute('src');
-                    preview.style.display = 'none';
-                    empty.style.display = 'flex';
-                    return;
-                }
-
-                objectUrl = URL.createObjectURL(file);
-
-                preview.src = objectUrl;
-                preview.style.display = 'block';
-                empty.style.display = 'none';
-            });
-
-            window.addEventListener('pagehide', function() {
-                if (objectUrl) {
-                    URL.revokeObjectURL(objectUrl);
-                }
-            });
-        });
-    });
-</script>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-
-    const button = document.getElementById('btnSimpanProduk');
-
-    if (!button) return;
-
-    const form = button.closest('form');
-
-    if (!form) return;
-
-    let isSubmitting = false;
-
-    // Mencegah pengiriman formulir berulang
-    form.addEventListener('submit', function (event) {
-
-        if (isSubmitting) {
-            event.preventDefault();
-            return;
-        }
-
-        isSubmitting = true;
-
-        button.disabled = true;
-        button.textContent = 'Menyimpan produk...';
-        button.style.opacity = '0.7';
-        button.style.cursor = 'wait';
-
-    });
-
-    // Mengaktifkan kembali tombol saat kembali ke halaman
-    window.addEventListener('pageshow', function () {
-
-        isSubmitting = false;
-
-        button.disabled = false;
-        button.textContent = 'Simpan Produk';
-        button.style.opacity = '';
-        button.style.cursor = '';
-
-    });
-
-});
-</script>
 
 <style>
 .sp-submit:disabled {
@@ -629,5 +516,7 @@ document.addEventListener('DOMContentLoaded', function () {
     cursor: wait;
 }
 </style>
+
+
 
 @endsection

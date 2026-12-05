@@ -44,7 +44,7 @@
     </div>
 
     <!-- THỐNG KÊ ĐƠN TRÊN TRANG HIỆN TẠI -->
-
+   
 <div style="
     display:flex;
     align-items:center;
@@ -398,6 +398,4 @@
 </div>
 
 @endsection
-@push('scripts')
-<script src="{{ asset('assets/uin-admin-orders-ajax.js') }}?v=1" defer></script>
-@endpush
+

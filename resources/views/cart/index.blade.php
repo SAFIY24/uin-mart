@@ -127,16 +127,35 @@
                             Jumlah
                         </label>
 
-                        <input
-                            id="quantity-{{ $p->id }}"
-                            type="number"
-                            name="quantities[{{ $p->id }}]"
-                            value="{{ $p->cart_quantity }}"
-                            min="0"
-                            max="{{ $p->stock }}"
-                            step="1"
-                            class="um-cart-quantity"
-                            required>
+  <div class="uin-cart-quantity-control">
+
+    <button type="button"
+            class="uin-cart-step"
+            data-step="-1"
+            aria-label="Kurangi jumlah">
+        &minus;
+    </button>
+
+    <input
+        id="quantity-{{ $p->id }}"
+        type="number"
+        name="quantities[{{ $p->id }}]"
+        value="{{ $p->cart_quantity }}"
+        min="0"
+        max="{{ $p->stock }}"
+        step="1"
+        class="um-cart-quantity"
+        inputmode="numeric"
+        required>
+
+    <button type="button"
+            class="uin-cart-step"
+            data-step="1"
+            aria-label="Tambah jumlah">
+        +
+    </button>
+
+</div>
 
                         <small>Subtotal</small>
 
@@ -676,5 +695,6 @@
         }
     }
 </style>
+
 
 @endsection

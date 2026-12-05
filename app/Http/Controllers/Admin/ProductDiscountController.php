@@ -62,8 +62,44 @@ class ProductDiscountController extends Controller
             ]
         );
 
-        return redirect()
-            ->route('admin.promotions.index')
-            ->with('success', 'Diskon produk berhasil diperbarui.');
+ if ($request->expectsJson()) {
+
+    $product->load('discount');
+
+    $discount = $product->discount;
+
+    $percentage = (int) ($discount?->percentage ?? 0);
+
+    $isActive = $discount
+        ? $discount->isCurrentlyActive()
+        : false;
+
+    $normalPrice = (float) $product->price;
+
+    $finalPrice = $isActive
+        ? round($normalPrice * (100 - $percentage) / 100, 2)
+        : $normalPrice;
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Diskon produk berhasil diperbarui.',
+        'product_id' => $product->id,
+        'percentage' => $percentage,
+        'is_active' => (bool) $discount?->is_active,
+        'is_currently_active' => $isActive,
+        'normal_price' => $normalPrice,
+        'final_price' => $finalPrice,
+        'normal_price_text' => 'Rp ' . number_format(
+            $normalPrice, 0, ',', '.'
+        ),
+        'final_price_text' => 'Rp ' . number_format(
+            $finalPrice, 0, ',', '.'
+        ),
+    ]);
+}
+
+return redirect()
+    ->route('admin.promotions.index')
+    ->with('success', 'Diskon produk berhasil diperbarui.');
     }
 }
