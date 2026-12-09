@@ -1,58 +1,104 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# UIN Mart
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+UIN Mart merupakan aplikasi marketplace berbasis web yang dirancang untuk mendukung kegiatan jual beli di lingkungan UIN Imam Bonjol Padang. Mahasiswa dapat mencari produk, melakukan pemesanan, dan mengajukan pendaftaran sebagai penjual.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Pembeli:** pencarian dan kategori produk, keranjang, checkout, riwayat pesanan, dan profil.
+- **Penjual:** pengajuan akun penjual, pengelolaan produk dan foto, pesanan masuk, serta menu keuangan sesuai konfigurasi aplikasi.
+- **Admin:** pengelolaan produk, persetujuan penjual dan produk, pesanan, diskon, voucher, dan laporan.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Laravel (PHP), MySQL, Blade, CSS, JavaScript, Vite, dan Swup. Integrasi pembayaran menggunakan Midtrans sesuai konfigurasi lingkungan.
 
-## Learning Laravel
+## Persyaratan Instalasi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP dengan versi dan ekstensi yang sesuai dengan `composer.json`.
+- Composer, Node.js, npm, dan Git.
+- MySQL atau MariaDB yang kompatibel dengan skema aplikasi (misalnya melalui XAMPP).
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Panduan Instalasi Lokal
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+1. Clone repository dan masuk ke direktori proyek:
 
-## Agentic Development
+   ```bash
+   git clone https://github.com/SAFIY24/uin-mart.git
+   cd uin-mart
+   composer install
+   npm ci
+   ```
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+2. Salin `.env.example` menjadi `.env` (PowerShell):
 
-```bash
-composer require laravel/boost --dev
+   ```powershell
+   Copy-Item .env.example .env
+   php artisan key:generate
+   ```
 
-php artisan boost:install
-```
+3. Jalankan MySQL melalui XAMPP, lalu buat database kosong bernama `uin_mart` di phpMyAdmin.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+4. Sesuaikan konfigurasi `.env` lokal:
 
-## Contributing
+   ```env
+   APP_ENV=local
+   APP_URL=http://127.0.0.1:8000
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=uin_mart
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+   Sesuaikan username dan password dengan konfigurasi MySQL masing-masing. Jangan unggah `.env` ke GitHub.
 
-## Code of Conduct
+5. Siapkan database menggunakan salah satu cara berikut:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   - **Migrasi:** jalankan `php artisan migrate`. Jika proyek menyediakan seeder yang sesuai, jalankan `php artisan db:seed`.
+   - **Impor SQL:** apabila tersedia `database/uin_mart.sql` yang sudah disanitasi, pilih database kosong melalui phpMyAdmin, buka tab Import, pilih file SQL, lalu jalankan impor. Periksa status migrasi dengan `php artisan migrate:status` sebelum menjalankan migrasi tambahan.
 
-## Security Vulnerabilities
+   Jangan mengimpor database produksi berisi data pribadi atau menjalankan `migrate:fresh` pada database yang berisi data penting.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+6. Siapkan aset dan jalankan aplikasi:
 
-## License
+   ```bash
+   php artisan storage:link
+   npm run build
+   php artisan serve
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+7. Buka http://127.0.0.1:8000 di browser. Untuk pengembangan frontend, `npm run dev` dapat dijalankan pada terminal terpisah.
+
+## Penggunaan Singkat
+
+Pembeli memilih produk, menambahkannya ke keranjang, melakukan checkout, dan memeriksa riwayat pesanan. Calon penjual mengajukan pendaftaran, kemudian mengelola produk setelah disetujui admin. Admin mengelola persetujuan, promosi, dan laporan melalui panel admin.
+
+## Konfigurasi Pembayaran dan Gambar
+
+- Gunakan kredensial Midtrans sandbox milik pengembang sendiri untuk pengujian. Jangan menyimpan server key dalam repository.
+- Foto produk yang disimpan pada storage tidak otomatis ikut terunduh dari Git apabila dikecualikan melalui `.gitignore`. Unggah foto contoh melalui aplikasi untuk pengujian.
+- Konfigurasi hosting dapat berbeda dari konfigurasi lokal. File yang diubah langsung pada hosting perlu disinkronkan kembali dengan source code sebelum rilis berikutnya.
+
+## Pemeriksaan Setelah Instalasi
+
+- [ ] Halaman Beranda dapat dibuka.
+- [ ] Registrasi dan login dapat digunakan.
+- [ ] Produk dan foto dapat ditampilkan.
+- [ ] Keranjang dan checkout dapat diuji dengan data contoh.
+- [ ] Penjual dapat mengelola produk sesuai hak akses.
+- [ ] Admin dapat mengelola persetujuan dan promosi.
+- [ ] Navigasi antarhalaman tidak kehilangan tampilan CSS.
+
+## Akses Website
+
+- Repository: https://github.com/SAFIY24/uin-mart
+- Website: https://uinmart.site.je/
+
+## Keamanan Data
+
+Gunakan data sintetis untuk demonstrasi dan pengujian. Jangan memasukkan password, token sesi, API key, informasi rekening, atau data transaksi dan pelanggan nyata ke repository publik. Simpan backup database produksi di lokasi privat dengan akses terbatas.
+
+---
+
+Proyek kelompok UIN Mart — UIN Imam Bonjol Padang.
