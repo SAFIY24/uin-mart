@@ -208,17 +208,6 @@ $discountAmount = $pricing->discountAmount($product);
                 </small>
             </div>
 
-
-            <!-- DESKRIPSI SINGKAT -->
-            <div class="um-detail-intro">
-                <h2>Tentang Produk</h2>
-
-                <p>
-                    {{ $product->description
-                        ?: 'Informasi deskripsi produk belum ditambahkan oleh admin UIN Mart.' }}
-                </p>
-            </div>
-
             <!-- STOCK -->
             <div class="um-detail-stock-line">
                 <span>Ketersediaan</span>

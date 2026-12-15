@@ -904,6 +904,20 @@
 
             </p>
 
+<style>
+    @media screen and (min-width: 768px) {
+        .uin-checkout-mobile-actions {
+            display: none !important;
+        }
+    }
+
+    @media screen and (max-width: 767px) {
+        .uin-checkout-mobile-actions {
+            display: flex !important;
+        }
+    }
+</style>
+
  <!-- Tombol checkout khusus mobile -->
 <div class="uin-checkout-mobile-actions">
 

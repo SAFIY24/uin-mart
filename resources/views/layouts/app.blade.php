@@ -33,7 +33,7 @@
 
 <link rel="stylesheet"
       href="{{ asset('assets/uin-cart-ajax.css') }}?v=2">
-<link rel="stylesheet" href="{{ asset('assets/uin-responsive.css') }}?v=18">
+<link rel="stylesheet" href="{{ asset('assets/uin-responsive.css') }}?v=21">
 
 @vite('resources/js/app.js')
 
