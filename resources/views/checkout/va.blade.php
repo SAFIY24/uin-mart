@@ -453,19 +453,6 @@
 
                 @endif
 
-                <div class="va-instruction">
-
-                    <h3>Cara Pembayaran</h3>
-
-                    <ol>
-                        <li>Salin nomor atau kode pembayaran.</li>
-                        <li>Buka Midtrans Payment Simulator.</li>
-                        <li>Pilih bank yang sesuai.</li>
-                        <li>Masukkan nomor pembayaran.</li>
-                        <li>Lakukan simulasi pembayaran.</li>
-                    </ol>
-
-                </div>
 
             @endif
 
@@ -490,29 +477,19 @@
 
 @endif
 
-            <div class="va-actions">
+ 
+<div class="va-actions">
 
-                @if($canPay)
+    <a href="{{ route('checkout.success', $order) }}"
+       class="va-action va-back">
 
-                    <a href="https://simulator.sandbox.midtrans.com/"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="va-action va-simulator">
+        Lihat Detail Pesanan
 
-                        Buka Payment Simulator
+    </a>
 
-                    </a>
+</div>
+  
 
-                @endif
-
-                <a href="{{ route('checkout.success', $order) }}"
-                   class="va-action va-back">
-
-                    Lihat Detail Pesanan
-
-                </a>
-
-            </div>
 
         </div>
 

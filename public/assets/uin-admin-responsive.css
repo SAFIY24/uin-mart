@@ -6922,3 +6922,91 @@ html.is-changing .ua-admin-body .ua-topbar {
         transition: none;
     }
 }
+
+/* FIX MOBILE - MANAJEMEN PESANAN ADMIN */
+
+@media screen and (max-width: 767px) {
+
+    .ua-admin-body .ua-orders-page,
+    .ua-admin-body .ua-orders-panel,
+    .ua-admin-body .ua-orders-table,
+    .ua-admin-body .ua-orders-table tbody,
+    .ua-admin-body .ua-orders-table tbody tr {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .ua-admin-body .ua-orders-table tbody {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .ua-admin-body .ua-orders-table td[colspan="3"] {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 14px 0 0 !important;
+        text-align: left !important;
+        border-top: 1px solid #eee5e7 !important;
+    }
+
+    .ua-admin-body .ua-orders-page .ua-order-update-form {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        gap: 12px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .ua-admin-body .ua-orders-page .ua-order-control {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .ua-admin-body .ua-order-control label {
+        font-size: 12px !important;
+        text-align: left !important;
+    }
+
+    .ua-admin-body .ua-order-control span,
+    .ua-admin-body .ua-order-control select {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: 44px !important;
+        box-sizing: border-box !important;
+    }
+
+    .ua-admin-body .ua-order-control select {
+        font-size: 16px !important;
+    }
+
+    .ua-admin-body .ua-orders-page .ua-order-save {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 44px !important;
+        font-size: 13px !important;
+        border-radius: 8px !important;
+        margin: 0 !important;
+    }
+
+    .ua-admin-body .ua-orders-page .ua-search-form {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        gap: 10px !important;
+    }
+
+    .ua-admin-body .ua-orders-page .ua-search-form input,
+    .ua-admin-body .ua-orders-page .ua-search-form button {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+}

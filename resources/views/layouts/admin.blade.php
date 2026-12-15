@@ -23,7 +23,7 @@
 
 <!-- CSS RESPONSIVE ADMIN -->
 <link rel="stylesheet"
-      href="{{ asset('assets/uin-admin-responsive.css') }}?v=21">
+      href="{{ asset('assets/uin-admin-responsive.css') }}?v=22">
 @vite('resources/js/admin.js')
 </head>
 

@@ -215,7 +215,7 @@
     @stack('scripts')
 
 
-<script src="{{ asset('assets/uin-cart-ajax.js') }}?v=3" defer></script>
+<script src="{{ asset('assets/uin-cart-ajax.js') }}?v=4" defer></script>
 
 
 

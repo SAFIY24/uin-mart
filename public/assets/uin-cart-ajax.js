@@ -512,9 +512,55 @@
             Math.min(max, quantity)
         );
 
+ 
         input.dispatchEvent(
             new Event('change', { bubbles: true })
         );
+
+    });
+
+    // Otomatis memperbarui keranjang
+    document.addEventListener('change', function (event) {
+
+        const input = event.target;
+
+        if (!input.matches('.um-cart-quantity')) {
+            return;
+        }
+
+        if (cartBusy || input.disabled) {
+            return;
+        }
+
+        const form = input.closest('#um-cart-update');
+
+        if (!form) return;
+
+        const min = Number(input.min || 0);
+        const max = Math.min(Number(input.max), 999);
+        const quantity = Number(input.value);
+
+        if (
+            input.value.trim() === '' ||
+            !Number.isInteger(quantity) ||
+            quantity < min ||
+            quantity > max
+        ) {
+            input.value = input.defaultValue;
+
+            showToast(
+                'Jumlah produk tidak valid atau melebihi stok.',
+                false
+            );
+
+            return;
+        }
+
+        if (input.value === input.defaultValue) {
+            return;
+        }
+
+        form.requestSubmit();
 
     });
 

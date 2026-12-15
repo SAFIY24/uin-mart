@@ -53,15 +53,32 @@
 
                 @foreach($items as $p)
 
-                @php
-                $imageUrl = $p->image
-                ? (
-                str_starts_with($p->image, 'products/')
-                ? asset('storage/' . $p->image)
-                : asset('uploads/products/' . basename($p->image))
-                )
-                : null;
-                @endphp
+        
+@php
+    $imageUrl = null;
+
+    if (!empty($p->image)) {
+        $image = ltrim($p->image, '/');
+
+        if (str_starts_with($image, 'http://') ||
+            str_starts_with($image, 'https://')) {
+
+            $imageUrl = $image;
+
+        } elseif (str_starts_with($image, 'products/')) {
+
+            $imageUrl = app()->environment('production')
+                ? url('product-image.php') . '?file=' . rawurlencode(basename($image))
+                : asset('storage/' . $image);
+
+        } else {
+
+            $imageUrl = asset('uploads/products/' . basename($image));
+
+        }
+    }
+@endphp
+  
 
                 <article class="um-cart-item">
 
@@ -179,16 +196,13 @@
             </form>
             @endforeach
 
-            <div class="um-cart-list-footer">
-                <p>Ubah jumlah produk lalu klik perbarui.</p>
 
-                <button
-                    type="submit"
-                    form="um-cart-update"
-                    class="um-cart-update">
-                    Perbarui Keranjang
-                </button>
-            </div>
+<div class="um-cart-list-footer">
+    <p style="color: #168054;">
+        ✓ Jumlah produk diperbarui secara otomatis.
+    </p>
+</div>
+
 
         </section>
 
@@ -230,11 +244,11 @@
                 <span aria-hidden="true">→</span>
             </a>
 
-            <p class="um-cart-summary-note">
-                Pastikan jumlah produk sudah benar sebelum checkout.
-                Jika kamu mengubah jumlah, klik Perbarui Keranjang
-                terlebih dahulu.
-            </p>
+<p class="um-cart-summary-note">
+    Jumlah produk dan total belanja diperbarui
+    secara otomatis. Pastikan pesanan sudah benar
+    sebelum melanjutkan checkout.
+</p>
 
             <div class="um-cart-safe">
                 ✓ Belanja praktis di UIN Mart
