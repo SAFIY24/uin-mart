@@ -195,11 +195,11 @@
 
         </div>
 
-        <a href="{{ $backUrl }}" class="um-checkout-top-back">
-
-            ← Kembali Belanja
-
-        </a>
+        @if(request()->query('source') === 'cart' && !$isBuyNow)
+            <a href="{{ route('cart.index') }}" class="um-checkout-top-back">
+                ← Kembali ke Keranjang
+            </a>
+        @endif
 
     </div>
 
@@ -513,12 +513,11 @@
             QRIS — Pembayaran melalui QR Code
         </option>
 
-        @if(app()->environment('local', 'testing')
-            && config('services.midtrans.is_production') === false)
+        @if(config('services.midtrans.is_production') === false)
 
             <option value="virtual_account"
                 @selected(old('payment_method') === 'virtual_account')>
-                Bank Transfer — Virtual Account
+                Bank Transfer — Virtual Account (Demo)
             </option>
 
         @endif
@@ -533,8 +532,7 @@
 
 </div>
 
-@if(app()->environment('local', 'testing')
-    && config('services.midtrans.is_production') === false)
+@if(config('services.midtrans.is_production') === false)
 
 <div id="va-bank-field" style="display:none;">
 
@@ -678,25 +676,49 @@
 
             </div>
 
-            <div class="um-checkout-products">
+            @php
+$uinPhoto = static function ($path) {
+    $path = ltrim((string) $path, '/');
+    if ($path === '') return null;
+    if (preg_match('~^https?://~i', $path)) return $path;
+    $file = rawurlencode(basename($path));
+    if (app()->environment('production')) {
+        return url('product-image.php') . '?file=' . $file;
+    }
+    return str_starts_with($path, 'products/')
+        ? asset('storage/' . $path)
+        : asset('uploads/products/' . $file);
+};
+@endphp
+<script>
+(function () {
+    const tried = new WeakMap();
+    document.addEventListener('error', function (event) {
+        const img = event.target;
+        if (!(img instanceof HTMLImageElement) || !img.matches('#umMainProductImage, .um-product-thumb img, .um-checkout-product-image img')) return;
+        const current = new URL(img.src, location.href);
+        const name = current.pathname.endsWith('/product-image.php') ? current.searchParams.get('file') : current.pathname.split('/').pop();
+        let state = tried.get(img);
+        if (!state || state.last !== current.href) {
+            if (!name || !/^[a-zA-Z0-9_-]+\.(jpe?g|png|webp|gif|avif)$/i.test(name)) return;
+            const paths = ['/product-image.php?file=', '/storage/products/', '/public/storage/products/', '/public/product-image.php?file=', '/uploads/products/', '/public/uploads/products/'];
+            state = { urls: paths.map(path => new URL(path + name, location.origin).href).filter(url => url !== current.href) };
+            tried.set(img, state);
+        }
+        const next = state.urls.shift();
+        if (!next) return;
+        state.last = next;
+        img.src = next;
+    }, true);
+})();
+</script>
+<div class="um-checkout-products">
 
                 @foreach($items as $product)
 
                     @php
 
-                        $imageUrl = $product->image
-
-                            ? (
-
-                                str_starts_with($product->image, 'products/')
-
-                                    ? asset('storage/' . $product->image)
-
-                                    : asset('uploads/products/' . basename($product->image))
-
-                            )
-
-                            : null;
+                        $imageUrl = $uinPhoto($product->image);
 
                         $originalPrice = (float) ($product->original_price ?? $product->price);
             $finalPrice = (float) ($product->final_price ?? $product->price);
@@ -760,7 +782,7 @@
 
             
 <style>
-.um-checkout-voucher-row button[type="submit"] {
+.um-checkout-voucher-row button[type="button"] {
     background: #800e19 !important;
     color: #ffffff !important;
     opacity: 1 !important;
@@ -770,24 +792,21 @@
     font-weight: 700;
 }
 
-.um-checkout-voucher-row button[type="submit"]:hover {
+.um-checkout-voucher-row button[type="button"]:hover {
     background: #650b14 !important;
 }
 </style>
 
  
+<div id="uin-voucher-panel" style="display:contents" aria-live="polite">
 <div class="um-checkout-voucher">
 
     <label for="promotion_code">
         Kode Voucher
     </label>
 
-    <form
-        action="{{ route('checkout.voucher.apply') }}"
-        method="POST"
-    >
+    <div data-voucher-url="{{ route('checkout.voucher.apply', [], false) }}">
         @csrf
-
         <div class="um-checkout-voucher-row">
 
             <input
@@ -800,13 +819,13 @@
                 required
             >
 
-            <button type="submit">
+            <button type="button" id="uin-apply-code">
                 Gunakan
             </button>
 
         </div>
 
-    </form>
+    </div>
 
     @error('promotion_code')
         <small style="display:block;margin-top:10px;color:#b42936;">
@@ -836,7 +855,7 @@
 
 
     <small id="voucher-help" style="display:block;margin-top:10px;">
-        Masukkan kode voucher untuk memeriksa diskon.
+        Jika tombol tidak merespons, aktifkan JavaScript lalu muat ulang halaman.
     </small>
 
 </div>
@@ -896,6 +915,7 @@
 
             </div>
 
+            </div>
             <p class="um-checkout-note">
 
                 Total pembayaran akan dihitung kembali
@@ -1075,4 +1095,72 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<script>
+(() => {
+    const panel = document.getElementById('uin-voucher-panel');
+    const order = document.getElementById('checkoutOrderForm');
+    if (!panel || !order) return;
+    let busy = false;
+    order.addEventListener('submit', event => {
+        if (busy) event.preventDefault();
+    }, true);
+    const hint = 'Masukkan kode voucher untuk memeriksa diskon.';
+    panel.querySelector('#voucher-help').textContent = hint;
+    panel.addEventListener('click', event => {
+        if (!event.target.closest('#uin-apply-code')) return;
+        event.preventDefault();
+        applyCode();
+    });
+    panel.addEventListener('keydown', event => {
+        if (event.target.id !== 'promotion_code' || event.key !== 'Enter' || event.isComposing) return;
+        event.preventDefault();
+        if (!event.repeat) applyCode();
+    });
+    async function applyCode() {
+        if (busy) return;
+        const group = panel.querySelector('[data-voucher-url]');
+        const button = panel.querySelector('#uin-apply-code');
+        const input = panel.querySelector('#promotion_code');
+        const message = panel.querySelector('#voucher-help');
+        input.value = input.value.trim();
+        if (!input.reportValidity()) return;
+        const buttons = Array.from(order.elements).filter(el => el.type === 'submit' && !el.disabled);
+        const data = new FormData();
+        data.set('_token', group.querySelector('input[name="_token"]').value);
+        data.set('promotion_code', input.value);
+        busy = true;
+        input.readOnly = true;
+        button.disabled = true;
+        buttons.forEach(el => el.disabled = true);
+        button.textContent = 'Memeriksa…';
+        message.textContent = 'Memeriksa voucher…';
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+        try {
+            const response = await fetch(group.dataset.voucherUrl, {
+                method: 'POST', body: data, credentials: 'same-origin',
+                mode: 'same-origin', cache: 'no-store', signal: controller.signal,
+                headers: { Accept: 'text/html' }
+            });
+            if (!response.ok) throw new Error();
+            const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const next = doc.getElementById('uin-voucher-panel');
+            if (!next || !next.querySelector('.um-checkout-total') || !next.querySelector('#promotion_code')) throw new Error();
+            if (!next.querySelector('#uin-apply-code')) throw new Error();
+            next.querySelector('#voucher-help').textContent = hint;
+            panel.replaceChildren(...next.childNodes);
+        } catch {
+            message.style.color = '#b42936';
+            message.textContent = 'Voucher belum dapat dikonfirmasi. Coba lagi dan periksa total sebelum membuat pesanan.';
+        } finally {
+            clearTimeout(timer);
+            busy = false;
+            input.readOnly = false;
+            button.disabled = false;
+            button.textContent = 'Gunakan';
+            buttons.forEach(el => el.disabled = false);
+        }
+    }
+})();
+</script>
 @endsection
