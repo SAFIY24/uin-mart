@@ -9,6 +9,10 @@ class SellerApplication extends Model
 {
     protected $fillable = [
         'user_id',
+        'full_name',
+        'nik',
+        'ktp_photo',
+        'address',
         'shop_name',
         'phone',
         'description',

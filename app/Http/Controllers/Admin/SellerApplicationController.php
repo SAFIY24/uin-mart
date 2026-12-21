@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\SellerApplication;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class SellerApplicationController extends Controller
@@ -63,6 +64,26 @@ class SellerApplicationController extends Controller
         return back()->with(
             'success',
             'Status penjual berhasil diperbarui.'
+        );
+    }
+
+    // Menampilkan foto KTP dari penyimpanan privat khusus admin.
+    public function ktp(SellerApplication $application)
+    {
+        $photoPath = $application->ktp_photo;
+
+        abort_unless(
+            $photoPath && Storage::disk('local')->exists($photoPath),
+            404
+        );
+
+        return Storage::disk('local')->response(
+            $photoPath,
+            null,
+            [
+                'X-Content-Type-Options' => 'nosniff',
+            ],
+            'inline'
         );
     }
 }

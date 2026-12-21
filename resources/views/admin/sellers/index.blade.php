@@ -191,7 +191,7 @@
             <thead>
                 <tr>
                     <th>Nama Toko</th>
-                    <th>Pemilik</th>
+                    <th>Identitas Pemilik</th>
                     <th>Kontak</th>
                     <th>Deskripsi</th>
                     <th>Status</th>
@@ -212,13 +212,46 @@
                             </strong>
                         </td>
 
-                        <td>
-                            {{ $application->user?->name ?? 'Pengguna tidak ditemukan' }}
+                        <td style="min-width:220px;">
 
-                            <small>
-                                {{ $application->user?->email ?? '-' }}
-                            </small>
-                        </td>
+    <strong>
+        {{ $application->full_name ?: 'Nama belum tersedia' }}
+    </strong>
+
+    <small>
+        Akun: {{ $application->user?->name ?? 'Pengguna tidak ditemukan' }}
+    </small>
+
+    <small>
+        Email: {{ $application->user?->email ?? '-' }}
+    </small>
+
+    <small>
+        <strong>NIK:</strong>
+        {{ $application->nik ?: 'Belum tersedia' }}
+    </small>
+
+    <small style="white-space:normal;line-height:1.5;">
+        <strong>Alamat KTP:</strong><br>
+        {{ $application->address ?: 'Belum tersedia' }}
+    </small>
+
+    @if($application->ktp_photo)
+        <a
+            href="{{ route('admin.sellers.ktp', $application->id) }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="display:inline-block;margin-top:9px;padding:7px 10px;background:#800e19;color:white;border-radius:6px;text-decoration:none;font-size:12px;font-weight:700;"
+        >
+            Lihat Foto KTP
+        </a>
+    @else
+        <small style="color:#b42936;">
+            Foto KTP belum tersedia.
+        </small>
+    @endif
+
+</td>
 
                         <td>
                             {{ $application->phone }}
