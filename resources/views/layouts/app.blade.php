@@ -63,6 +63,7 @@
 
             </a>
 
+
             @auth
             <!-- PENCARIAN -->
             <form
@@ -86,39 +87,34 @@
             </form>
 
             <!-- MENU AKUN -->
-            <nav
-                class="mart-header-right"
+            <nav class="mart-header-right"
                 aria-label="Akun dan keranjang">
 
-                <a class="mart-greeting" href="{{ route('profile.edit') }}" style="text-decoration:none;color:inherit;">
+                <a class="mart-greeting"
+                    href="{{ route('profile.edit') }}"
+                    style="text-decoration:none;color:inherit;">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="8" r="4" />
                         <path d="M4 21c0-5 3-8 8-8s8 3 8 8" />
                     </svg>
-
                     Halo, {{ auth()->user()->username }}
                 </a>
 
                 @if(auth()->user()->role === 'admin')
-                <a
-                    class="mart-admin-link"
+                <a class="mart-admin-link"
                     href="{{ route('admin.index') }}">
                     Admin
                 </a>
                 @endif
 
-                <!-- LOGOUT -->
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-
                     <button class="mart-logout" type="submit">
                         Keluar
                     </button>
                 </form>
 
-                <!-- KERANJANG -->
-                <a
-                    class="mart-cart-header"
+                <a class="mart-cart-header"
                     href="{{ route('cart.index') }}"
                     aria-label="Lihat keranjang">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -126,14 +122,39 @@
                         <circle cx="19" cy="21" r="1" />
                         <path d="M2 3h2l3 13h13l2-10H5" />
                     </svg>
-
                     <span class="mart-cart-count">
-{{ \App\Services\CartService::count(request()) }}
+                        {{ \App\Services\CartService::count(request()) }}
                     </span>
                 </a>
-
             </nav>
+
+            @else
+
+            <!-- MENU PENGUNJUNG -->
+            <nav class="mart-header-right"
+                aria-label="Navigasi pengunjung">
+
+                <a class="mart-greeting"
+                    href="{{ route('profile.edit') }}"
+                    style="text-decoration:none;color:inherit;">
+                    Profil
+                </a>
+
+                <a class="mart-greeting"
+                    href="{{ route('login') }}"
+                    style="text-decoration:none;color:inherit;">
+                    Masuk
+                </a>
+
+                <a class="mart-greeting"
+                    href="{{ route('register') }}"
+                    style="text-decoration:none;color:inherit;">
+                    Daftar
+                </a>
+            </nav>
+
             @endauth
+
 
         </div>
     </header>

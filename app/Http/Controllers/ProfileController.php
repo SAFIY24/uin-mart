@@ -12,6 +12,10 @@ class ProfileController extends Controller
     {
         $user = $request->user();
 
+        if (!$user) {
+            return view('profile.guest');
+        }
+
         return view('profile.edit', compact('user'));
     }
 

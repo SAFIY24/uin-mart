@@ -118,7 +118,6 @@
         <span>Semua Produk</span>
         <b>›</b>
     </a>
-
     @auth
         @php
             $sellerApproved = \App\Models\SellerApplication::where('user_id', auth()->id())
@@ -142,7 +141,7 @@
                 <span>Jual Produk</span>
                 <b>›</b>
             </a>
-            
+
 <!-- PESANAN MASUK SELLER -->
 <a href="{{ route('seller.orders.index') }}"
    class="mart-side-item">
@@ -198,7 +197,7 @@
             </a>
         @endif
 
-   
+
         <!-- KERANJANG SAYA -->
         <a href="{{ route('cart.index') }}" class="mart-side-item">
             <svg class="mart-icon">
@@ -209,7 +208,7 @@
         </a>
 
         <!-- PESANAN SAYA -->
- 
+
 <a href="{{ route('customer.orders.index') }}" class="mart-side-item">
     <svg class="mart-icon"
          viewBox="0 0 24 24"
@@ -230,8 +229,27 @@
     @endauth
 
 
+@guest
+    {{-- KATEGORI UNTUK PENGUNJUNG --}}
+    @foreach($categories as $c)
+        <a href="{{ route('home', ['category' => $c->id]) }}"
+           class="mart-side-item {{ (int) $categoryId === (int) $c->id ? 'active' : '' }}">
 
-        </nav>
+            <svg class="mart-icon">
+                <use href="#mart-{{ $catIcon($c->name) }}"/>
+            </svg>
+
+            <span>{{ $c->name }}</span>
+
+            <b>&rsaquo;</b>
+        </a>
+    @endforeach
+@endguest
+
+
+    </nav>
+
+</nav>
     </aside>
 
     <!-- NỘI DUNG CHÍNH -->

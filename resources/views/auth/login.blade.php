@@ -72,6 +72,11 @@
 
             <div class="um-login-form-inner">
 
+                <a href="{{ route('home') }}" class="uin-back-home">
+        <span aria-hidden="true">←</span>
+        Kembali ke Dashboard
+    </a>
+
                 <span class="um-login-eyebrow">
                     SELAMAT DATANG DI UIN MART
                 </span>

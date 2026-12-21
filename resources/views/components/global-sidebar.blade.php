@@ -74,6 +74,35 @@
             <b>&rsaquo;</b>
         </a>
 
+        @guest
+
+        <a href="{{ route('profile.edit') }}"
+            class="mart-side-item {{ request()->routeIs('profile.edit') ? 'active' : '' }}">
+            <svg class="mart-icon">
+                <use href="#mart-school" />
+            </svg>
+            <span>Profil Saya</span>
+            <b>&rsaquo;</b>
+        </a>
+
+        <a href="{{ route('login') }}" class="mart-side-item">
+            <svg class="mart-icon">
+                <use href="#mart-home" />
+            </svg>
+            <span>Masuk</span>
+            <b>&rsaquo;</b>
+        </a>
+
+        <a href="{{ route('register') }}" class="mart-side-item">
+            <svg class="mart-icon">
+                <use href="#mart-grid" />
+            </svg>
+            <span>Daftar Akun</span>
+            <b>&rsaquo;</b>
+        </a>
+
+        @endguest
+
         @auth
         @php
         $sellerApproved = \App\Models\SellerApplication::where('user_id', auth()->id())

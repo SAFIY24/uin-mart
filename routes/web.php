@@ -49,6 +49,18 @@ Route::middleware('guest')->group(function () {
         ->name('register.submit');
 });
 
+/*
+|--------------------------------------------------------------------------
+| HALAMAN PUBLIK
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/', [StoreController::class, 'index'])
+    ->name('home');
+
+Route::get('/produk/{product}', [StoreController::class, 'show'])
+    ->name('products.show');
+
 
 /*
 |--------------------------------------------------------------------------
@@ -57,19 +69,6 @@ Route::middleware('guest')->group(function () {
 */
 
 Route::middleware('auth')->group(function () {
-
-    /*
-    |--------------------------------------------------------------------------
-    | BERANDA
-    |--------------------------------------------------------------------------
-    */
-
-    Route::get('/', [StoreController::class, 'index'])
-        ->name('home');
-
-    Route::get('/produk/{product}', [StoreController::class, 'show'])
-        ->name('products.show');
-
 
     /*
     |--------------------------------------------------------------------------
