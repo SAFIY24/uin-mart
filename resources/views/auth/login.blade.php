@@ -71,7 +71,7 @@
         <div class="um-login-form-panel">
 
             <div class="um-login-form-inner">
-
+                
                 <a href="{{ route('home') }}" class="uin-back-home">
         <span aria-hidden="true">←</span>
         Kembali ke Dashboard

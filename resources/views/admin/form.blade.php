@@ -38,10 +38,6 @@
             </p>
         </div>
 
-        <a href="{{ route('admin.products.index') }}"
-           class="ua-btn ua-btn-light">
-            ← Kembali
-        </a>
     </div>
 
     <div class="ua-product-form-layout">

@@ -396,3 +396,448 @@ body.mart-body .um-login-page .um-login-security svg {
     max-height: 14px !important;
     flex: 0 0 14px !important;
 }
+
+/* ==========================================
+   UIN MART - GUEST AUTHENTICATION MODAL
+   ========================================== */
+
+body.mart-body .uin-auth-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+body.mart-body .uin-auth-modal.is-active {
+    display: flex;
+}
+
+body.mart-body .uin-auth-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.68);
+    backdrop-filter: blur(4px);
+}
+
+body.mart-body .uin-auth-modal-dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 34px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+    animation: uinAuthModalShow 0.2s ease-out;
+}
+
+body.mart-body .uin-auth-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: #f1f1f1;
+    color: #333333;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+body.mart-body .uin-auth-modal-close:hover {
+    background: #e5e5e5;
+}
+
+body.mart-body .uin-auth-modal-content[hidden] {
+    display: none !important;
+}
+
+body.mart-body .uin-auth-modal-content {
+    display: block;
+}
+
+body.mart-body .uin-auth-modal-content .um-login-register button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #8b1e2d;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+body.mart-body .uin-auth-modal-content .um-login-register button:hover {
+    text-decoration: underline;
+}
+
+body.mart-body.uin-auth-modal-open {
+    overflow: hidden;
+}
+
+body.mart-body .uin-auth-modal-content .um-login-form {
+    margin-top: 22px;
+}
+
+@keyframes uinAuthModalShow {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    body.mart-body .uin-auth-modal {
+        padding: 12px;
+    }
+
+    body.mart-body .uin-auth-modal-dialog {
+        max-width: 100%;
+        max-height: calc(100vh - 24px);
+        padding: 28px 20px;
+        border-radius: 14px;
+    }
+}
+
+/* ==========================================
+   UIN MART - WELCOME AUTH MODAL
+   ========================================== */
+
+body.mart-body .uin-auth-welcome-icon {
+    width: 76px;
+    height: 76px;
+    margin: 8px auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #861421;
+    background: #fff0f1;
+    border-radius: 50%;
+}
+
+body.mart-body .uin-auth-modal-content .uin-welcome-title {
+    margin: 0 0 12px;
+    color: #861421;
+    font-size: 27px;
+    font-weight: 800;
+    text-align: center;
+}
+
+body.mart-body .uin-auth-modal-content .uin-welcome-description {
+    margin: 0 auto 28px;
+    max-width: 340px;
+    color: #626262;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+body.mart-body .uin-auth-modal-content .uin-welcome-login {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-radius: 9px;
+    background: #861421;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+body.mart-body .uin-auth-modal-content .uin-welcome-login:hover {
+    background: #6f101b;
+}
+
+body.mart-body .uin-auth-modal-content .uin-welcome-register {
+    margin: 20px 0;
+    color: #555555;
+    font-size: 14px;
+    text-align: center;
+}
+
+body.mart-body .uin-auth-modal-content .uin-welcome-register button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #861421;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+body.mart-body .uin-auth-modal-content .uin-welcome-continue {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #861421;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #861421;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+body.mart-body .uin-auth-modal-content .uin-welcome-continue:hover {
+    background: #fff0f1;
+}
+
+/* Perbaikan tombol Masuk pada modal sambutan */
+.uin-auth-modal .uin-welcome-login {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    max-width: 280px !important;
+    min-height: 46px !important;
+
+    margin: 22px auto 16px !important;
+    padding: 12px 24px !important;
+
+    box-sizing: border-box !important;
+    text-align: center !important;
+    text-decoration: none !important;
+
+    border: none !important;
+    border-radius: 10px !important;
+
+    cursor: pointer;
+}
+
+/* Perbaikan tombol Lanjut lihat produk */
+.uin-auth-modal .uin-welcome-continue {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: auto !important;
+    max-width: fit-content !important;
+    min-height: 0 !important;
+
+    margin: 10px auto 0 !important;
+    padding: 9px 18px !important;
+
+    text-align: center !important;
+    white-space: nowrap !important;
+
+    border-radius: 8px !important;
+}
+
+.uin-auth-modal #uinWelcomeModalContent {
+    text-align: center;
+}
+
+/* ==========================================
+   AUTH PAGE - TOMBOL KEMBALI KE DASHBOARD
+   ========================================== */
+
+body.mart-body .um-login-page a.uin-back-home {
+    position: fixed !important;
+    top: 20px !important;
+    right: 24px !important;
+    left: auto !important;
+    bottom: auto !important;
+    z-index: 1000 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid #eadcdd;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #800e19 !important;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+
+    box-shadow: 0 3px 12px rgba(50, 20, 20, 0.08);
+    transition: all 0.2s ease;
+}
+
+body.mart-body .um-login-page a.uin-back-home:hover {
+    background: #800e19;
+    color: #ffffff !important;
+    border-color: #800e19;
+    transform: translateY(-2px);
+}
+
+body.mart-body .um-login-page a.uin-back-home span {
+    font-size: 17px;
+    line-height: 1;
+}
+
+@media (max-width: 600px) {
+    body.mart-body .um-login-page a.uin-back-home {
+        top: 12px !important;
+        right: 12px !important;
+        min-height: 36px;
+        padding: 0 11px;
+        font-size: 11px;
+    }
+}
+
+/* ==========================================
+   AUTH - TOMBOL KEMBALI KE DASHBOARD
+   ========================================== */
+
+body.mart-body .um-login-page a.uin-back-home {
+    position: fixed !important;
+    top: 28px !important;
+    right: 36px !important;
+    left: auto !important;
+    bottom: auto !important;
+    z-index: 1000 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+
+    min-height: 42px !important;
+    padding: 0 18px !important;
+
+    background: #800e19 !important;
+    color: #ffffff !important;
+    border: 1px solid #800e19 !important;
+    border-radius: 8px !important;
+
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+
+    box-shadow: 0 4px 12px rgba(128, 14, 25, 0.16);
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+body.mart-body .um-login-page a.uin-back-home:hover {
+    background: #650a13 !important;
+    border-color: #650a13 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+body.mart-body .um-login-page a.uin-back-home span {
+    color: #ffffff !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+}
+
+@media (max-width: 600px) {
+    body.mart-body .um-login-page a.uin-back-home {
+        top: 14px !important;
+        right: 14px !important;
+        min-height: 37px !important;
+        padding: 0 12px !important;
+        font-size: 11px !important;
+    }
+}
+
+/* PERBAIKAN TOMBOL KEMBALI - AUTH PAGE */
+
+body.mart-body .um-login-page a.uin-back-home {
+    position: fixed !important;
+    top: 24px !important;
+    right: 30px !important;
+    left: auto !important;
+    bottom: auto !important;
+    z-index: 1000 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+
+    height: 40px !important;
+    padding: 0 17px !important;
+
+    background: #ffffff !important;
+    color: #800e19 !important;
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    border-radius: 8px !important;
+
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+
+    box-shadow: 0 3px 10px rgba(40, 0, 0, 0.12) !important;
+    transition: all 0.2s ease !important;
+}
+
+body.mart-body .um-login-page a.uin-back-home:hover {
+    background: #f7e9e9 !important;
+    color: #650a13 !important;
+    border-color: #f7e9e9 !important;
+    transform: translateY(-2px);
+}
+
+body.mart-body .um-login-page a.uin-back-home span {
+    color: #800e19 !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+}
+
+@media (max-width: 600px) {
+    body.mart-body .um-login-page a.uin-back-home {
+        top: 12px !important;
+        right: 12px !important;
+        height: 36px !important;
+        padding: 0 12px !important;
+        font-size: 11px !important;
+    }
+}
+
+/* Koreksi posisi tombol kembali ke dashboard */
+body.mart-body .um-login-page a.uin-back-home {
+    top: 65px !important;
+    right: 30px !important;
+}
+
+@media (max-width: 600px) {
+    body.mart-body .um-login-page a.uin-back-home {
+        top: 50px !important;
+        right: 14px !important;
+    }
+}
+
+/* Penyesuaian akhir posisi tombol kembali */
+body.mart-body .um-login-page a.uin-back-home {
+    top: 45px !important;
+}
+
+@media (max-width: 600px) {
+    body.mart-body .um-login-page a.uin-back-home {
+        top: 25px !important;
+    }
+}
+
+/* FIX POSISI TOMBOL KEMBALI PADA MOBILE */
+@media screen and (max-width: 768px) {
+    body.mart-body .um-login-page a.uin-back-home {
+        position: fixed !important;
+        top: 35px !important;
+        right: 14px !important;
+        left: auto !important;
+        bottom: auto !important;
+        z-index: 9999 !important;
+    }
+}

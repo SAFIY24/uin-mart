@@ -141,7 +141,7 @@
                 <span>Jual Produk</span>
                 <b>›</b>
             </a>
-
+            
 <!-- PESANAN MASUK SELLER -->
 <a href="{{ route('seller.orders.index') }}"
    class="mart-side-item">
@@ -197,7 +197,7 @@
             </a>
         @endif
 
-
+   
         <!-- KERANJANG SAYA -->
         <a href="{{ route('cart.index') }}" class="mart-side-item">
             <svg class="mart-icon">
@@ -208,7 +208,7 @@
         </a>
 
         <!-- PESANAN SAYA -->
-
+ 
 <a href="{{ route('customer.orders.index') }}" class="mart-side-item">
     <svg class="mart-icon"
          viewBox="0 0 24 24"
@@ -228,7 +228,7 @@
 
     @endauth
 
-
+   
 @guest
     {{-- KATEGORI UNTUK PENGUNJUNG --}}
     @foreach($categories as $c)
@@ -332,35 +332,6 @@
             </section>
 
         @endif
-
-
-        <!-- DANH MỤC NỔI BẬT -->
-        <section class="mart-categories"
-                 id="kategori"
-                 aria-label="Kategori pilihan">
-
-            @foreach($categories as $c)
-
-                <a href="{{ route('home', ['category' => $c->id]) }}"
-                   class="mart-category {{ (int) $categoryId === (int) $c->id ? 'active' : '' }}">
-
-                    <span class="mart-category-circle">
-
-                        <svg class="mart-icon">
-                            <use href="#mart-{{ $catIcon($c->name) }}"/>
-                        </svg>
-
-                    </span>
-
-                    <span class="mart-category-name">
-                        {{ $c->name }}
-                    </span>
-
-                </a>
-
-            @endforeach
-
-        </section>
 
 
         <!-- DANH SÁCH SẢN PHẨM -->
@@ -505,12 +476,15 @@
                    value="1">
 
             <button
-                class="mart-add-button"
-                type="submit"
-                title="Tambah ke keranjang"
-                aria-label="Tambah {{ $product->name }} ke keranjang"
-                @disabled($product->stock < 1)
-            >
+    class="mart-add-button"
+    type="{{ auth()->check() ? 'submit' : 'button' }}"
+    @guest
+        data-auth-modal="welcome"
+    @endguest
+    title="Tambah ke keranjang"
+    aria-label="Tambah {{ $product->name }} ke keranjang"
+    @disabled($product->stock < 1)
+>
                 <svg class="mart-icon">
                     <use href="#mart-cart"/>
                 </svg>
@@ -544,11 +518,14 @@
 
         @else
 
-            <a href="{{ $product->stock > 0 ? route('login') : '#' }}"
-               class="mart-buy-button {{ $product->stock < 1 ? 'is-disabled' : '' }}">
-                Beli
-            </a>
-
+            <button
+    type="button"
+    class="mart-buy-button {{ $product->stock < 1 ? 'is-disabled' : '' }}"
+    data-auth-modal="welcome"
+    @disabled($product->stock < 1)
+>
+    Beli
+</button>
         @endauth
 
     @endif

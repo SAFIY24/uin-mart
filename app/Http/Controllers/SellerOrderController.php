@@ -163,7 +163,7 @@ class SellerOrderController extends Controller
             )) {
                 throw ValidationException::withMessages([
                     'delivery' =>
-                        'Pesanan sudah dibatalkan atau selesai.',
+                    'Pesanan sudah dibatalkan atau selesai.',
                 ]);
             }
 
@@ -186,14 +186,28 @@ class SellerOrderController extends Controller
             if (!$fulfillment) {
                 throw ValidationException::withMessages([
                     'delivery' =>
-                        'Data pengiriman belum tersedia untuk pesanan ini.',
+                    'Data pengiriman belum tersedia untuk pesanan ini.',
                 ]);
             }
 
             if ($fulfillment->status !== $from) {
                 throw ValidationException::withMessages([
                     'delivery' =>
-                        'Status pengiriman sudah berubah. Muat ulang halaman.',
+                    'Status pengiriman sudah berubah. Muat ulang halaman.',
+                ]);
+            }
+
+            // Jadwal wajib ditetapkan sebelum produk dinyatakan siap.
+            if (
+                $to === 'ready'
+                && (
+                    empty($fulfillment->scheduled_at)
+                    || $fulfillment->schedule_status !== 'confirmed'
+                )
+            ) {
+                throw ValidationException::withMessages([
+                    'delivery' =>
+                    'Tetapkan jadwal pengiriman atau pengambilan terlebih dahulu sebelum mengubah status menjadi Siap Dikirim / Diambil.',
                 ]);
             }
 
@@ -208,7 +222,7 @@ class SellerOrderController extends Controller
                 ));
         });
 
-         // Respons JSON untuk pembaruan status melalui AJAX.
+        // Respons JSON untuk pembaruan status melalui AJAX.
         if ($request->expectsJson()) {
             return response()->json([
                 'success' => true,
@@ -320,7 +334,7 @@ class SellerOrderController extends Controller
             if (!$fulfillment) {
                 throw ValidationException::withMessages([
                     'scheduled_at' =>
-                        'Data pengiriman tidak ditemukan.',
+                    'Data pengiriman tidak ditemukan.',
                 ]);
             }
 
@@ -343,7 +357,7 @@ class SellerOrderController extends Controller
             ) {
                 throw ValidationException::withMessages([
                     'scheduled_at' =>
-                        'Jadwal tidak dapat diubah pada status ini.',
+                    'Jadwal tidak dapat diubah pada status ini.',
                 ]);
             }
 
@@ -359,7 +373,7 @@ class SellerOrderController extends Controller
                 ]);
         });
 
-           // Respons JSON untuk penyimpanan jadwal melalui AJAX.
+        // Respons JSON untuk penyimpanan jadwal melalui AJAX.
         if ($request->expectsJson()) {
             return response()->json([
                 'success' => true,
@@ -387,7 +401,7 @@ class SellerOrderController extends Controller
     public function confirmPayment(Request $request, Order $order)
     {
 
- // Mencegah konfirmasi pembayaran Midtrans secara manual
+        // Mencegah konfirmasi pembayaran Midtrans secara manual
         // Mencegah konfirmasi pembayaran Midtrans secara manual.
         if (in_array($order->payment_method, [
             'qris',
@@ -403,7 +417,7 @@ class SellerOrderController extends Controller
 
             return back()->withErrors([
                 'payment' =>
-                    'Pembayaran harus diverifikasi otomatis oleh Midtrans.',
+                'Pembayaran harus diverifikasi otomatis oleh Midtrans.',
             ]);
         }
         $this->ensureApprovedSeller($request);
@@ -421,14 +435,14 @@ class SellerOrderController extends Controller
             if ($currentOrder->order_status === 'cancelled') {
                 throw ValidationException::withMessages([
                     'payment' =>
-                        'Pembayaran pesanan yang dibatalkan tidak dapat dikonfirmasi.',
+                    'Pembayaran pesanan yang dibatalkan tidak dapat dikonfirmasi.',
                 ]);
             }
 
             if ($currentOrder->payment_status === 'failed') {
                 throw ValidationException::withMessages([
                     'payment' =>
-                        'Status pembayaran gagal. Hubungi Admin.',
+                    'Status pembayaran gagal. Hubungi Admin.',
                 ]);
             }
 
@@ -460,7 +474,7 @@ class SellerOrderController extends Controller
             ) {
                 throw ValidationException::withMessages([
                     'payment' =>
-                        'Konfirmasi pembayaran tersedia setelah barang diserahkan.',
+                    'Konfirmasi pembayaran tersedia setelah barang diserahkan.',
                 ]);
             }
 
@@ -475,21 +489,21 @@ class SellerOrderController extends Controller
             if (!$payment) {
                 throw ValidationException::withMessages([
                     'payment' =>
-                        'Tagihan Seller belum tersedia. Hubungi Admin.',
+                    'Tagihan Seller belum tersedia. Hubungi Admin.',
                 ]);
             }
 
             if ($payment->status !== 'pending') {
                 throw ValidationException::withMessages([
                     'payment' =>
-                        'Pembayaran sudah dikonfirmasi sebelumnya.',
+                    'Pembayaran sudah dikonfirmasi sebelumnya.',
                 ]);
             }
 
             if ($currentOrder->payment_status === 'paid') {
                 throw ValidationException::withMessages([
                     'payment' =>
-                        'Status pembayaran utama tidak sesuai dengan tagihan Seller.',
+                    'Status pembayaran utama tidak sesuai dengan tagihan Seller.',
                 ]);
             }
 
@@ -501,7 +515,7 @@ class SellerOrderController extends Controller
                 ->get();
 
             $totalAllocated = $allPayments->sum(
-                fn ($row) => (int) $row->amount_due
+                fn($row) => (int) $row->amount_due
             );
 
             $orderTotal = (int) round((float) $currentOrder->total);
@@ -512,7 +526,7 @@ class SellerOrderController extends Controller
             ) {
                 throw ValidationException::withMessages([
                     'payment' =>
-                        'Total tagihan tidak sesuai dengan total pesanan.',
+                    'Total tagihan tidak sesuai dengan total pesanan.',
                 ]);
             }
 
@@ -533,17 +547,17 @@ class SellerOrderController extends Controller
                 ->where('status', '!=', 'paid')
                 ->count();
 
-   if ($remaining === 0) {
-    $currentOrder->payment_status = 'paid';
-    $currentOrder->save();
+            if ($remaining === 0) {
+                $currentOrder->payment_status = 'paid';
+                $currentOrder->save();
 
-    // Sinkronisasi status setelah pembayaran diterima.
-    app(\App\Services\OrderCompletionService::class)
-        ->sync($currentOrder);
-}
+                // Sinkronisasi status setelah pembayaran diterima.
+                app(\App\Services\OrderCompletionService::class)
+                    ->sync($currentOrder);
+            }
         });
 
-           // Respons JSON untuk konfirmasi pembayaran AJAX.
+        // Respons JSON untuk konfirmasi pembayaran AJAX.
         if ($request->expectsJson()) {
             return response()->json([
                 'success' => true,

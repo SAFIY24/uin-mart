@@ -339,6 +339,65 @@
 
 </div>
 
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const modal = document.getElementById('uinAuthModal');
+
+    if (!modal) return;
+
+    const loginContent = document.getElementById('uinLoginModalContent');
+    const registerContent = document.getElementById('uinRegisterModalContent');
+
+    function openAuthModal(type) {
+        modal.classList.add('is-active');
+        modal.setAttribute('aria-hidden', 'false');
+
+        loginContent.hidden = type !== 'login';
+        registerContent.hidden = type !== 'register';
+
+        document.body.classList.add('uin-auth-modal-open');
+
+        const firstInput = modal.querySelector(
+            type === 'login'
+                ? '#uinLoginModalContent input:not([type="hidden"])'
+                : '#uinRegisterModalContent input:not([type="hidden"])'
+        );
+
+        if (firstInput) {
+            setTimeout(() => firstInput.focus(), 100);
+        }
+    }
+
+    function closeAuthModal() {
+        modal.classList.remove('is-active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('uin-auth-modal-open');
+    }
+
+    document.addEventListener('click', function (event) {
+        const authButton = event.target.closest('[data-auth-modal]');
+
+        if (authButton) {
+            event.preventDefault();
+            openAuthModal(authButton.dataset.authModal);
+            return;
+        }
+
+        if (event.target.closest('[data-auth-close]')) {
+            closeAuthModal();
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal.classList.contains('is-active')) {
+            closeAuthModal();
+        }
+    });
+});
+</script>
+
+
 @stack('scripts')
 
 <script src="{{ asset('assets/uin-admin-responsive.js') }}?v=1"

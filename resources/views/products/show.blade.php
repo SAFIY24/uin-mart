@@ -310,6 +310,7 @@ $discountAmount = $pricing->discountAmount($product);
                                 min="1"
                                 max="{{ $quantityMax }}"
                                 step="1"
+                                data-unit-price="{{ (float) $finalPrice }}"
                                 aria-label="Jumlah produk"
                                 required
                                 @disabled(!$available)>
@@ -328,25 +329,41 @@ $discountAmount = $pricing->discountAmount($product);
                         </span>
                     </div>
 
+                    <div class="um-detail-total-box">
+    <span>Total Harga</span>
+    <strong id="umDetailTotalPrice">
+        Rp {{ number_format($finalPrice, 0, ',', '.') }}
+    </strong>
+</div>
+
                     <div class="um-detail-buttons">
 
-                        <button
-                            type="submit"
-                            class="um-detail-add-cart"
-                            @disabled(!$available)>
-                            <span>🛒</span>
-                            Tambah ke Keranjang
-                        </button>
+    <button
+        type="{{ auth()->check() ? 'submit' : 'button' }}"
+        class="um-detail-add-cart"
+        @guest
+            data-auth-modal="welcome"
+        @endguest
+        @disabled(!$available)
+    >
+        <span>🛒</span>
+        Tambah ke Keranjang
+    </button>
 
-                        <button
-                            type="submit"
-                            formaction="{{ route('checkout.buy') }}"
-                            class="um-detail-buy-now"
-                            @disabled(!$available)>
-                            Beli Sekarang →
-                        </button>
+    <button
+        type="{{ auth()->check() ? 'submit' : 'button' }}"
+        @if(auth()->check())
+            formaction="{{ route('checkout.buy') }}"
+        @else
+            data-auth-modal="welcome"
+        @endif
+        class="um-detail-buy-now"
+        @disabled(!$available)
+    >
+        Beli Sekarang →
+    </button>
 
-                    </div>
+</div>
                 </form>
 
                 <p class="um-detail-purchase-note">
@@ -651,11 +668,49 @@ $discountAmount = $pricing->discountAmount($product);
         font-weight: 850;
     }
 
+    .mart-body .um-detail-total-box {
+    padding: 13px 14px;
+    gap: 8px;
+}
+
+.mart-body .um-detail-total-box strong {
+    font-size: 17px;
+}
+
     .mart-body .um-detail-price-box small {
         color: #9a8a90;
         font-size: 11px;
         line-height: 1.6;
     }
+
+    /* TOTAL HARGA BERDASARKAN JUMLAH */
+
+.mart-body .um-detail-total-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 18px 0;
+    padding: 15px 18px;
+    background: #fdf7f8;
+    border: 1px solid #f5e7e9;
+    border-radius: 12px;
+}
+
+.mart-body .um-detail-total-box span {
+    color: #897b80;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mart-body .um-detail-total-box strong {
+    color: #800e19;
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 850;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
 
     /* DESCRIPTION */
 
@@ -1074,37 +1129,59 @@ $discountAmount = $pricing->discountAmount($product);
 </style>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const input = document.getElementById('umQtyInput');
-        const minus = document.getElementById('umQtyMinus');
-        const plus = document.getElementById('umQtyPlus');
+document.addEventListener('DOMContentLoaded', function() {
+    const input = document.getElementById('umQtyInput');
+    const minus = document.getElementById('umQtyMinus');
+    const plus = document.getElementById('umQtyPlus');
+    const totalElement = document.getElementById('umDetailTotalPrice');
 
-        if (!input || !minus || !plus) return;
+    if (!input || !minus || !plus || !totalElement) return;
 
-        const max = Number(input.max) || 1;
+    const max = Number(input.max) || 1;
+    const unitPrice = Number(input.dataset.unitPrice) || 0;
 
-        function normalizeQuantity(value) {
-            let quantity = Number(value);
+    const rupiahFormatter = new Intl.NumberFormat('id-ID', {
+        maximumFractionDigits: 0
+    });
 
-            if (!Number.isFinite(quantity)) quantity = 1;
+    function normalizeQuantity(value) {
+        let quantity = Number(value);
 
-            quantity = Math.floor(quantity);
-
-            return Math.max(1, Math.min(max, quantity));
+        if (!Number.isFinite(quantity)) {
+            quantity = 1;
         }
 
-        minus.addEventListener('click', function() {
-            input.value = normalizeQuantity(Number(input.value) - 1);
-        });
+        quantity = Math.floor(quantity);
 
-        plus.addEventListener('click', function() {
-            input.value = normalizeQuantity(Number(input.value) + 1);
-        });
+        return Math.max(1, Math.min(max, quantity));
+    }
 
-        input.addEventListener('change', function() {
-            input.value = normalizeQuantity(input.value);
-        });
+    function updateTotal() {
+        const quantity = normalizeQuantity(input.value);
+
+        input.value = quantity;
+
+        const total = unitPrice * quantity;
+
+        totalElement.textContent =
+            'Rp ' + rupiahFormatter.format(total);
+    }
+
+    minus.addEventListener('click', function() {
+        input.value = normalizeQuantity(Number(input.value) - 1);
+        updateTotal();
     });
+
+    plus.addEventListener('click', function() {
+        input.value = normalizeQuantity(Number(input.value) + 1);
+        updateTotal();
+    });
+
+    input.addEventListener('input', updateTotal);
+    input.addEventListener('change', updateTotal);
+
+    updateTotal();
+});
 </script>
 
 
