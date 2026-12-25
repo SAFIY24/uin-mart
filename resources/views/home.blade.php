@@ -334,6 +334,36 @@
         @endif
 
 
+        <!-- KATEGORI PILIHAN -->
+        <section class="mart-categories"
+                 id="kategori"
+                 aria-label="Kategori pilihan">
+
+            @foreach($categories as $c)
+
+                <a href="{{ route('home', ['category' => $c->id]) }}"
+                   class="mart-category {{ (int) $categoryId === (int) $c->id ? 'active' : '' }}">
+
+                    <span class="mart-category-circle">
+
+                        <svg class="mart-icon">
+                            <use href="#mart-{{ $catIcon($c->name) }}"/>
+                        </svg>
+
+                    </span>
+
+                    <span class="mart-category-name">
+                        {{ $c->name }}
+                    </span>
+
+                </a>
+
+            @endforeach
+
+        </section>
+
+
+
         <!-- DANH SÁCH SẢN PHẨM -->
         <section id="produk" class="mart-products-section">
 

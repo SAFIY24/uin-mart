@@ -79,12 +79,14 @@
             placeholder="Cari produk, kategori, atau merek..."
             aria-label="Cari produk">
 
-        <button type="submit" aria-label="Cari produk">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="10.5" cy="10.5" r="7.5" />
-                <!-- Pertahankan seluruh isi SVG asli -->
-            </svg>
-        </button>
+     
+<button type="submit" aria-label="Cari produk">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="7.5" />
+        <path d="m16 16 5 5" />
+    </svg>
+</button>
+
     </form>
 @endif
 
@@ -352,7 +354,7 @@
 
     <!-- FOOTER -->
     <footer class="mart-footer">
-        Â© {{ date('Y') }} UIN Mart Â· UIN Imam Bonjol Padang
+        &copy; {{ date('Y') }} UIN Mart &middot; UIN Imam Bonjol Padang
     </footer>
 
 

@@ -3550,12 +3550,6 @@
         overflow-wrap: anywhere;
     }
 
-    .ua-admin-body .seller-admin-table td:nth-child(2) small::before {
-        content: "Email";
-        color: #777777;
-        font-weight: 500;
-    }
-
     /* Kontak */
 
     .ua-admin-body .seller-admin-table td:nth-child(3)::before {
@@ -6857,3 +6851,82 @@ html.is-changing .ua-admin-body .ua-topbar {
         display: flex !important;
     }
 }
+
+/* =========================================================
+   FIX IDENTITAS PEMILIK - PENGAJUAN PENJUAL
+   ========================================================= */
+
+.ua-admin-body .seller-identity-row {
+    display: grid;
+    grid-template-columns: minmax(75px, 0.8fr) minmax(0, 1.5fr);
+    align-items: start;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ua-admin-body .seller-identity-label {
+    color: #777777;
+    font-weight: 500;
+    text-align: left;
+}
+
+.ua-admin-body .seller-identity-value {
+    min-width: 0;
+    color: #333333;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    text-align: left;
+}
+
+.ua-admin-body .seller-ktp-button {
+    display: inline-block;
+    padding: 7px 12px;
+    background: #800e19;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.ua-admin-body .seller-ktp-empty {
+    color: #b42936;
+    font-size: 12px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media screen and (max-width: 767px) {
+
+    .ua-admin-body .seller-admin-table tbody td.seller-identity-cell {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        text-align: left !important;
+        padding: 10px 0 !important;
+    }
+
+    .ua-admin-body .seller-admin-table td.seller-identity-cell::before {
+        content: none !important;
+        display: none !important;
+    }
+
+    .ua-admin-body .seller-identity-row {
+        grid-template-columns: minmax(80px, 0.8fr) minmax(0, 1.5fr);
+        gap: 12px;
+        margin-bottom: 10px;
+        width: 100%;
+    }
+
+    .ua-admin-body .seller-identity-value {
+        text-align: right;
+    }
+
+    .ua-admin-body .seller-identity-row:last-child {
+        margin-bottom: 0;
+    }
+
+}
+

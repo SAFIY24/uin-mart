@@ -212,46 +212,65 @@
                             </strong>
                         </td>
 
-                        <td style="min-width:220px;">
+  
+<td class="seller-identity-cell" style="min-width:220px;">
 
-    <strong>
-        {{ $application->full_name ?: 'Nama belum tersedia' }}
-    </strong>
+    <div class="seller-identity-row">
+        <span class="seller-identity-label">Pemilik</span>
+        <strong class="seller-identity-value">
+            {{ $application->full_name ?: 'Nama belum tersedia' }}
+        </strong>
+    </div>
 
-    <small>
-        Akun: {{ $application->user?->name ?? 'Pengguna tidak ditemukan' }}
-    </small>
+    <div class="seller-identity-row">
+        <span class="seller-identity-label">Nama Akun</span>
+        <span class="seller-identity-value">
+            {{ $application->user?->name ?? 'Pengguna tidak ditemukan' }}
+        </span>
+    </div>
 
-    <small>
-        Email: {{ $application->user?->email ?? '-' }}
-    </small>
+    <div class="seller-identity-row">
+        <span class="seller-identity-label">Email</span>
+        <span class="seller-identity-value">
+            {{ $application->user?->email ?? '-' }}
+        </span>
+    </div>
 
-    <small>
-        <strong>NIK:</strong>
-        {{ $application->nik ?: 'Belum tersedia' }}
-    </small>
+    <div class="seller-identity-row">
+        <span class="seller-identity-label">NIK</span>
+        <span class="seller-identity-value">
+            {{ $application->nik ?: 'Belum tersedia' }}
+        </span>
+    </div>
 
-    <small style="white-space:normal;line-height:1.5;">
-        <strong>Alamat KTP:</strong><br>
-        {{ $application->address ?: 'Belum tersedia' }}
-    </small>
+    <div class="seller-identity-row">
+        <span class="seller-identity-label">Alamat KTP</span>
+        <span class="seller-identity-value">
+            {{ $application->address ?: 'Belum tersedia' }}
+        </span>
+    </div>
 
-    @if($application->ktp_photo)
-        <a
-            href="{{ route('admin.sellers.ktp', $application->id) }}"
-            target="_blank"
-            rel="noopener noreferrer"
-            style="display:inline-block;margin-top:9px;padding:7px 10px;background:#800e19;color:white;border-radius:6px;text-decoration:none;font-size:12px;font-weight:700;"
-        >
-            Lihat Foto KTP
-        </a>
-    @else
-        <small style="color:#b42936;">
-            Foto KTP belum tersedia.
-        </small>
-    @endif
+    <div class="seller-identity-row">
+        <span class="seller-identity-label">Foto KTP</span>
+
+        <div class="seller-identity-value">
+            @if($application->ktp_photo)
+                <a href="{{ route('admin.sellers.ktp', $application->id) }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="seller-ktp-button">
+                    Lihat Foto KTP
+                </a>
+            @else
+                <span class="seller-ktp-empty">
+                    Belum tersedia
+                </span>
+            @endif
+        </div>
+    </div>
 
 </td>
+
 
                         <td>
                             {{ $application->phone }}
