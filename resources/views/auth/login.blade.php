@@ -5,7 +5,8 @@
 
 @section('content')
 
-<section class="um-login-page">
+<section class="um-login-page"
+    style="flex: 1 0 auto !important;">
 
     <div class="um-login-container">
 

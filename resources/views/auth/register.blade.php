@@ -5,10 +5,10 @@
 
 @section('content')
 
-<section class="um-login-page um-register-page">
+<section class="um-login-page"
+    style="flex: 1 0 auto !important;">
 
     <div class="um-login-container">
-
         <!-- CỘT TRÁI: THƯƠNG HIỆU UIN MART -->
         <div class="um-login-brand">
 

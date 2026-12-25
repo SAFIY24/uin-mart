@@ -1,4 +1,4 @@
-﻿                @if ($errors->any())
+                @if ($errors->any())
                     <div class="um-login-error" role="alert">
                         {{ $errors->first() }}
                     </div>

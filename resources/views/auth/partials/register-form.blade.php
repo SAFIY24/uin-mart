@@ -1,4 +1,4 @@
-﻿                <form
+                <form
                     method="POST"
                     action="{{ route('register.submit') }}"
                     class="um-login-form"

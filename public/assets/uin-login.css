@@ -644,123 +644,17 @@ body.mart-body .uin-auth-modal-content .uin-welcome-continue:hover {
    AUTH PAGE - TOMBOL KEMBALI KE DASHBOARD
    ========================================== */
 
-body.mart-body .um-login-page a.uin-back-home {
-    position: fixed !important;
-    top: 20px !important;
-    right: 24px !important;
-    left: auto !important;
-    bottom: auto !important;
-    z-index: 1000 !important;
-
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 8px !important;
-
-    min-height: 40px;
-    padding: 0 16px;
-    border: 1px solid #eadcdd;
-    border-radius: 9px;
-
-    background: #ffffff;
-    color: #800e19 !important;
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none !important;
-
-    box-shadow: 0 3px 12px rgba(50, 20, 20, 0.08);
-    transition: all 0.2s ease;
+body.mart-body .um-login-page {
+    position: relative !important;
 }
-
-body.mart-body .um-login-page a.uin-back-home:hover {
-    background: #800e19;
-    color: #ffffff !important;
-    border-color: #800e19;
-    transform: translateY(-2px);
-}
-
-body.mart-body .um-login-page a.uin-back-home span {
-    font-size: 17px;
-    line-height: 1;
-}
-
-@media (max-width: 600px) {
-    body.mart-body .um-login-page a.uin-back-home {
-        top: 12px !important;
-        right: 12px !important;
-        min-height: 36px;
-        padding: 0 11px;
-        font-size: 11px;
-    }
-}
-
-/* ==========================================
-   AUTH - TOMBOL KEMBALI KE DASHBOARD
-   ========================================== */
 
 body.mart-body .um-login-page a.uin-back-home {
-    position: fixed !important;
-    top: 28px !important;
-    right: 36px !important;
+    position: absolute !important;
+    top: -68px !important;
+    right: 46px !important;
     left: auto !important;
     bottom: auto !important;
-    z-index: 1000 !important;
-
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 9px !important;
-
-    min-height: 42px !important;
-    padding: 0 18px !important;
-
-    background: #800e19 !important;
-    color: #ffffff !important;
-    border: 1px solid #800e19 !important;
-    border-radius: 8px !important;
-
-    font-size: 12px !important;
-    font-weight: 700 !important;
-    text-decoration: none !important;
-
-    box-shadow: 0 4px 12px rgba(128, 14, 25, 0.16);
-    transition:
-        background 0.2s ease,
-        transform 0.2s ease;
-}
-
-body.mart-body .um-login-page a.uin-back-home:hover {
-    background: #650a13 !important;
-    border-color: #650a13 !important;
-    color: #ffffff !important;
-    transform: translateY(-2px);
-}
-
-body.mart-body .um-login-page a.uin-back-home span {
-    color: #ffffff !important;
-    font-size: 18px !important;
-    line-height: 1 !important;
-}
-
-@media (max-width: 600px) {
-    body.mart-body .um-login-page a.uin-back-home {
-        top: 14px !important;
-        right: 14px !important;
-        min-height: 37px !important;
-        padding: 0 12px !important;
-        font-size: 11px !important;
-    }
-}
-
-/* PERBAIKAN TOMBOL KEMBALI - AUTH PAGE */
-
-body.mart-body .um-login-page a.uin-back-home {
-    position: fixed !important;
-    top: 24px !important;
-    right: 30px !important;
-    left: auto !important;
-    bottom: auto !important;
-    z-index: 1000 !important;
+    z-index: 10 !important;
 
     display: inline-flex !important;
     align-items: center !important;
@@ -772,15 +666,16 @@ body.mart-body .um-login-page a.uin-back-home {
 
     background: #ffffff !important;
     color: #800e19 !important;
-    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid #eadcdd !important;
     border-radius: 8px !important;
 
     font-size: 12px !important;
     font-weight: 700 !important;
     text-decoration: none !important;
 
-    box-shadow: 0 3px 10px rgba(40, 0, 0, 0.12) !important;
-    transition: all 0.2s ease !important;
+    box-shadow: 0 3px 10px rgba(40, 0, 0, 0.12);
+    transition: background 0.2s ease,
+                transform 0.2s ease;
 }
 
 body.mart-body .um-login-page a.uin-back-home:hover {
@@ -796,48 +691,34 @@ body.mart-body .um-login-page a.uin-back-home span {
     line-height: 1 !important;
 }
 
-@media (max-width: 600px) {
-    body.mart-body .um-login-page a.uin-back-home {
-        top: 12px !important;
-        right: 12px !important;
-        height: 36px !important;
-        padding: 0 12px !important;
-        font-size: 11px !important;
-    }
-}
 
-/* Koreksi posisi tombol kembali ke dashboard */
-body.mart-body .um-login-page a.uin-back-home {
-    top: 65px !important;
-    right: 30px !important;
-}
+/* MOBILE RESPONSIVE */
 
-@media (max-width: 600px) {
-    body.mart-body .um-login-page a.uin-back-home {
-        top: 50px !important;
-        right: 14px !important;
-    }
-}
-
-/* Penyesuaian akhir posisi tombol kembali */
-body.mart-body .um-login-page a.uin-back-home {
-    top: 45px !important;
-}
-
-@media (max-width: 600px) {
-    body.mart-body .um-login-page a.uin-back-home {
-        top: 25px !important;
-    }
-}
-
-/* FIX POSISI TOMBOL KEMBALI PADA MOBILE */
 @media screen and (max-width: 768px) {
+
     body.mart-body .um-login-page a.uin-back-home {
-        position: fixed !important;
-        top: 35px !important;
+        position: absolute !important;
+        top: -54px !important;
         right: 14px !important;
         left: auto !important;
         bottom: auto !important;
-        z-index: 9999 !important;
+
+        width: fit-content !important;
+        min-height: 32px !important;
+        height: 32px !important;
+        padding: 0 10px !important;
+        margin: 0 !important;
+
+        font-size: 10px !important;
+        gap: 5px !important;
+        white-space: nowrap !important;
+        z-index: 10 !important;
     }
+
+    body.mart-body .um-login-page a.uin-back-home span {
+        font-size: 14px !important;
+    }
+
 }
+
+
