@@ -962,6 +962,3 @@ $paymentLabels = [
 
 @endsection
 
-@push('scripts')
-<script src="{{ asset('assets/uin-order-ajax.js') }}?v=1" defer></script>
-@endpush

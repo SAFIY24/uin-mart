@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -33,13 +33,35 @@
 
 <link rel="stylesheet"
       href="{{ asset('assets/uin-cart-ajax.css') }}?v=2">
-<link rel="stylesheet" href="{{ asset('assets/uin-responsive.css') }}?v=21">
+<link rel="stylesheet" href="{{ asset('assets/uin-responsive.css') }}?v=24">
 
 @vite('resources/js/app.js')
+<style>
+    @media screen and (min-width: 768px) {
+        body.mart-body.mart-auth-body
+        > main#main-content.mart-page {
+            display: flex !important;
+            flex-direction: column !important;
+            flex: 1 0 auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            gap: 0 !important;
+        }
 
+        body.mart-body.mart-auth-body
+        > main#main-content.mart-page
+        > section.um-login-page {
+            flex: 1 0 auto !important;
+            height: auto !important;
+            max-height: none !important;
+            margin: 0 !important;
+        }
+    }
+</style>
 </head>
 
-<body class="mart-body" data-cart-add-url="{{ route('cart.add') }}">
+<body class="mart-body {{ request()->routeIs('login', 'register') ? 'mart-auth-body' : '' }}"
+      data-cart-add-url="{{ route('cart.add') }}">
 
     <!-- HEADER WEBSITE -->
     <header class="mart-header">
@@ -164,7 +186,11 @@
     </header>
 
     <!-- KONTEN WEBSITE -->
-    <main class="mart-page" id="main-content">
+    <main class="mart-page" id="main-content"
+    @if(request()->routeIs('login', 'register'))
+        style="display: flex !important; flex-direction: column !important; flex: 1 0 auto !important;"
+    @endif
+>
 
         @if(session('success'))
         <div class="mart-alert" role="status">
@@ -359,7 +385,7 @@
 
 
 <script src="{{ asset('assets/uin-cart-ajax.js') }}?v=4" defer></script>
-
+<script src="{{ asset('assets/uin-order-ajax.js') }}?v=2" defer></script>
 
 
   
@@ -428,7 +454,7 @@
         });
     });
     </script>
-
+@stack('scripts')
 </body>
 </html>
 
