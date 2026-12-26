@@ -41,6 +41,10 @@ function initAdminNavigation() {
 
     let navigating = false;
 
+    function setNavigating(value) {
+        navigating = Boolean(value);
+    }
+
     function normalizePath(path) {
         return path.replace(/\/+$/, '') || '/';
     }
