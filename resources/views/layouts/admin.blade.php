@@ -17,7 +17,7 @@
 
     <!-- CSS SMOOTH NAVIGATION ADMIN -->
 <link rel="stylesheet"
-      href="{{ asset('assets/uin-smooth.css') }}?v=1">
+      href="{{ asset('assets/uin-smooth.css') }}?v=2">
 
 @stack('styles')
 
@@ -185,7 +185,7 @@
 </a>
 
 <!-- VERIFIKASI REKENING SELLER -->
-@if(app()->environment('local', 'testing') && !config('services.midtrans.is_production'))
+@if(\App\Services\MidtransService::allowsFinanceDemo() && !config('services.midtrans.is_production'))
 
 <a
     class="ua-nav-item {{ request()->routeIs('admin.bank-accounts.*') ? 'active' : '' }}"
@@ -216,7 +216,7 @@
 @endif
   
 <!-- PENCAIRAN DANA SELLER -->
-@if(app()->environment('local', 'testing') && config('services.midtrans.is_production') === false)
+@if(\App\Services\MidtransService::allowsFinanceDemo() && config('services.midtrans.is_production') === false)
 
 <a
     class="ua-nav-item {{ request()->routeIs('admin.withdrawals.*') ? 'active' : '' }}"

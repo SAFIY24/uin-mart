@@ -408,7 +408,7 @@ public function buyNow(Request $request)
     if (
         $data['payment_method'] === 'virtual_account'
         && (
-            !app()->environment('local', 'testing')
+            !\App\Services\MidtransService::allowsSandboxVA()
             || config('services.midtrans.is_production') !== false
         )
     ) {
@@ -728,7 +728,7 @@ public function showVa(Request $request, Order $order)
 
     // Hanya tersedia dalam mode Sandbox
     abort_unless(
-        app()->environment('local', 'testing')
+        \App\Services\MidtransService::allowsSandboxVA()
         && config('services.midtrans.is_production') === false,
         403
     );
@@ -828,7 +828,7 @@ public function vaStatus(Request $request, Order $order)
 
     // Hanya tersedia dalam mode Sandbox
     abort_unless(
-        app()->environment('local', 'testing')
+        \App\Services\MidtransService::allowsSandboxVA()
         && config('services.midtrans.is_production') === false,
         403
     );
@@ -1011,7 +1011,7 @@ public function vaStatus(Request $request, Order $order)
         ], true);
 
     // Mencatat pendapatan seller
-    if ($paymentConfirmed) {
+    if ($paymentConfirmed && \App\Services\MidtransService::allowsFinanceDemo()) {
 
         try {
 
@@ -1195,7 +1195,7 @@ if ($currentOrder->payment_status !== 'pending') {
         // Fitur dompet hanya berjalan dalam mode Sandbox
         if (
             $paymentConfirmed
-            && app()->environment('local', 'testing')
+            && \App\Services\MidtransService::allowsFinanceDemo()
             && !config('services.midtrans.is_production')
         ) {
             try {

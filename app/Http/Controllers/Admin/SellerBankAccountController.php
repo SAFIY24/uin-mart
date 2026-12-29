@@ -20,7 +20,7 @@ class SellerBankAccountController extends Controller
         );
 
         abort_unless(
-            app()->environment('local', 'testing')
+            \App\Services\MidtransService::allowsFinanceDemo()
             && !config('services.midtrans.is_production'),
             403
         );

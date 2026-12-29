@@ -513,11 +513,11 @@
             QRIS — Pembayaran melalui QR Code
         </option>
 
-        @if(config('services.midtrans.is_production') === false)
+        @if(\App\Services\MidtransService::allowsSandboxVA())
 
             <option value="virtual_account"
                 @selected(old('payment_method') === 'virtual_account')>
-                Bank Transfer — Virtual Account (Demo)
+                Virtual Account (SIMULASI - Jangan transfer uang asli)
             </option>
 
         @endif
@@ -532,7 +532,7 @@
 
 </div>
 
-@if(config('services.midtrans.is_production') === false)
+@if(\App\Services\MidtransService::allowsSandboxVA())
 
 <div id="va-bank-field" style="display:none;">
 
@@ -682,9 +682,7 @@ $uinPhoto = static function ($path) {
     if ($path === '') return null;
     if (preg_match('~^https?://~i', $path)) return $path;
     $file = rawurlencode(basename($path));
-    if (app()->environment('production')) {
-        return url('product-image.php') . '?file=' . $file;
-    }
+    if (str_starts_with($path, 'storage/products/')) return asset($path);
     return str_starts_with($path, 'products/')
         ? asset('storage/' . $path)
         : asset('uploads/products/' . $file);
@@ -701,7 +699,7 @@ $uinPhoto = static function ($path) {
         let state = tried.get(img);
         if (!state || state.last !== current.href) {
             if (!name || !/^[a-zA-Z0-9_-]+\.(jpe?g|png|webp|gif|avif)$/i.test(name)) return;
-            const paths = ['/product-image.php?file=', '/storage/products/', '/public/storage/products/', '/public/product-image.php?file=', '/uploads/products/', '/public/uploads/products/'];
+            const paths = ['/storage/products/', '/uploads/products/'];
             state = { urls: paths.map(path => new URL(path + name, location.origin).href).filter(url => url !== current.href) };
             tried.set(img, state);
         }

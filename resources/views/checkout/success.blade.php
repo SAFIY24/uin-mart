@@ -29,7 +29,7 @@
         true
     );
 
-    $isSandbox = app()->environment('local', 'testing')
+    $isSandbox = \App\Services\MidtransService::allowsFinanceDemo()
         && config('services.midtrans.is_production') === false;
 
     // Nama metode pembayaran

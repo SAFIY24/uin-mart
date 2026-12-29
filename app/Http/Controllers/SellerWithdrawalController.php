@@ -15,7 +15,7 @@ class SellerWithdrawalController extends Controller
     private function ensureSeller(Request $request): void
     {
         abort_unless(
-            app()->environment('local', 'testing')
+            \App\Services\MidtransService::allowsFinanceDemo()
             && !config('services.midtrans.is_production', true),
             403
         );

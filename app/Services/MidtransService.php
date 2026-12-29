@@ -10,6 +10,27 @@ use RuntimeException;
 
 class MidtransService
 {
+    public static function allowsFinanceDemo(): bool
+    {
+        return config('services.midtrans.is_production') === false
+            && (app()->environment('local', 'testing')
+                || (config('services.midtrans.finance_demo') === true
+                    && str_starts_with((string) config('services.midtrans.server_key'), 'SB-Mid-server-')));
+    }
+
+    public static function allowsSandboxVA(): bool
+    {
+        if (config('services.midtrans.is_production') !== false) {
+            return false;
+        }
+        if (app()->environment('local', 'testing')) {
+            return true;
+        }
+
+        return config('services.midtrans.va_demo') === true
+            && str_starts_with((string) config('services.midtrans.server_key'), 'SB-Mid-server-');
+    }
+
     /**
      * Mengatur konfigurasi Midtrans.
      */
@@ -141,7 +162,7 @@ class MidtransService
 
         // Hanya diizinkan dalam mode Sandbox
         if (
-            !app()->environment('local', 'testing')
+            !self::allowsSandboxVA()
             || config('services.midtrans.is_production') !== false
         ) {
             throw new RuntimeException(

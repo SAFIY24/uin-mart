@@ -35,6 +35,8 @@ return [
         ],
     ],
     'midtrans' => [
+        'finance_demo' => env('UIN_FINANCE_DEMO', false),
+        'va_demo' => env('UIN_VA_DEMO', false),
         'server_key' => env('MIDTRANS_SERVER_KEY'),
         'client_key' => env('MIDTRANS_CLIENT_KEY'),
         'is_production' => env('MIDTRANS_IS_PRODUCTION', false),

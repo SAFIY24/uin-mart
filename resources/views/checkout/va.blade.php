@@ -4,6 +4,7 @@
 @section('title', 'Virtual Account · UIN Mart')
 
 @section('content')
+<div role="alert" style="padding:16px;background:#fff3cd;color:#652b00;text-align:center"><strong>SIMULASI SANDBOX</strong> — Jangan transfer uang asli. Gunakan simulator Midtrans.</div>
 
 @php
     $banks = [

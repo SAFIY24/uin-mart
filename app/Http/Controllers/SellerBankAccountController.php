@@ -28,7 +28,7 @@ class SellerBankAccountController extends Controller
     private function ensureSeller(Request $request): int
     {
         abort_unless(
-            app()->environment('local', 'testing')
+            \App\Services\MidtransService::allowsFinanceDemo()
             && !config('services.midtrans.is_production'),
             403
         );

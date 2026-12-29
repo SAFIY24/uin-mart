@@ -75,7 +75,7 @@ private function syncCompletedOrderWallet(Order $order): void
 {
     // Sinkronisasi saldo hanya untuk Sandbox
     if (
-        !app()->environment('local', 'testing')
+        !\App\Services\MidtransService::allowsFinanceDemo()
         || config('services.midtrans.is_production')
     ) {
         return;

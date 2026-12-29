@@ -151,7 +151,7 @@
         </a>
 
         <!-- KEUANGAN SELLER -->
-        @if(app()->environment('local', 'testing') && config('services.midtrans.is_production') === false)
+        @if(\App\Services\MidtransService::allowsFinanceDemo() && config('services.midtrans.is_production') === false)
 
         <a href="{{ route('seller.wallet.index') }}"
            class="mart-side-item {{ request()->routeIs('seller.wallet.*', 'seller.bank-accounts.*', 'seller.withdrawals.*') ? 'active' : '' }}">

@@ -1,6 +1,6 @@
 /* Transisi halaman UIN Mart */
 @view-transition {
-    navigation: auto;
+    navigation: none;
 }
 
 /* Mencegah perubahan lebar halaman */

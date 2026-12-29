@@ -22,7 +22,7 @@ class SellerWithdrawalController extends Controller
         );
 
         abort_unless(
-            app()->environment('local', 'testing')
+            \App\Services\MidtransService::allowsFinanceDemo()
             && config('services.midtrans.is_production') === false,
             403
         );

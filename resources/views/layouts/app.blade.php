@@ -17,7 +17,7 @@
 
     <!-- CSS AUTH -->
     <link rel="stylesheet"
-        href="{{ asset('assets/uin-login.css') }}?v=28">
+        href="{{ asset('assets/uin-login.css') }}?v=29">
 
     <link rel="stylesheet"
         href="{{ asset('assets/uin-cart-checkout.css') }}?v=1">
@@ -27,7 +27,7 @@
 
     <!-- CSS SMOOTH NAVIGATION -->
 <link rel="stylesheet"
-      href="{{ asset('assets/uin-smooth.css') }}?v=4">
+      href="{{ asset('assets/uin-smooth.css') }}?v=5">
 
 @stack('styles')
 

@@ -21,7 +21,7 @@ class SellerWalletService
     {
         // Fitur saldo ini hanya untuk pengujian Sandbox
         if (
-            !app()->environment('local', 'testing')
+            !\App\Services\MidtransService::allowsFinanceDemo()
             || config('services.midtrans.is_production') !== false
         ) {
             throw ValidationException::withMessages([
@@ -234,7 +234,7 @@ class SellerWalletService
     {
         // Hanya untuk simulasi Sandbox
         if (
-            !app()->environment('local', 'testing')
+            !\App\Services\MidtransService::allowsFinanceDemo()
             || config('services.midtrans.is_production')
         ) {
             return 0;

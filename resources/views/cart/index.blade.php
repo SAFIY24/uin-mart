@@ -67,9 +67,7 @@
 
         } elseif (str_starts_with($image, 'products/')) {
 
-            $imageUrl = app()->environment('production')
-                ? url('product-image.php') . '?file=' . rawurlencode(basename($image))
-                : asset('storage/' . $image);
+            $imageUrl = asset('storage/' . $image);
 
         } else {
 

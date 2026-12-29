@@ -14,7 +14,7 @@ class SellerWalletController extends Controller
     ) {
         // Memastikan fitur hanya digunakan dalam Sandbox
         abort_unless(
-            app()->environment('local', 'testing')
+            \App\Services\MidtransService::allowsFinanceDemo()
             && !config('services.midtrans.is_production'),
             403
         );

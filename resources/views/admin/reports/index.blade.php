@@ -973,7 +973,7 @@
 
     </section>
 
-    @if(app()->environment('local', 'testing') && $isSandbox)
+    @if(\App\Services\MidtransService::allowsFinanceDemo() && $isSandbox)
 
         <div class="lr-tabs" style="margin-top:22px;">
 
