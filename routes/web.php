@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -38,14 +37,14 @@ Route::middleware('guest')->group(function () {
         ->name('login');
 
     Route::post('/masuk', [AuthController::class, 'login'])
-        ->middleware('throttle:6,1')
+        ->middleware('throttle:10,1')
         ->name('login.submit');
 
     Route::get('/daftar', [AuthController::class, 'registerForm'])
         ->name('register');
 
     Route::post('/daftar', [AuthController::class, 'register'])
-        ->middleware('throttle:6,1')
+        ->middleware('throttle:5,1')
         ->name('register.submit');
 });
 
@@ -54,6 +53,8 @@ Route::middleware('guest')->group(function () {
 | HALAMAN PUBLIK
 |--------------------------------------------------------------------------
 */
+
+Route::get('/katalog', [StoreController::class, 'index'])->name('store.catalog');
 
 Route::get('/', [StoreController::class, 'index'])
     ->name('home');
